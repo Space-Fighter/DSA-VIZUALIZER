@@ -119,23 +119,23 @@ new group   = (1, 2): 4</pre></div></section>
 <div><button id="go" type="button" class="primary">See it run step by step</button></div>
 </main><main id="question" role="tabpanel" aria-labelledby="t-question" hidden>
 <h2>Number of Subarrays With Bitwise AND Equal to GCD I</h2>
-<p class="muted">Restated in our own words. Medium.</p>
-<p>You get a list of whole numbers, <code>nums</code>. Look at every run of one or more neighbouring numbers. For each run, work out two things: the bitwise AND of its numbers, and their greatest common divisor. Count the runs where the two results match.</p>
-<p>Runs are counted by position, so two runs with the same values in different places count twice.</p>
-<h3>Picture: nums = [2, 6, 3]</h3>
-<div style="overflow-x:auto"><svg viewBox="0 0 520 300" style="width:520px;max-width:none;display:block" role="img" aria-label="The six runs of 2, 6, 3. Four match: 2 alone, 6 alone, 3 alone, and 2 with 6. Two do not: 6 with 3, and all three.">
+<p class="muted">Medium. Explained in our own words. <a href="https://leetcode.com/problemset/?search=Bitwise%20AND%20Equal%20to%20GCD" style="color:var(--accent)">Read the original on LeetCode</a></p>
+<p>For an integer array <code>nums</code>, take every non-empty subarray and compute two values from its elements:</p>
+<ul><li>the <b>bitwise AND</b> of all of them</li><li>their <b>GCD</b> (greatest common divisor)</li></ul>
+<p style="margin-top:14px">Count the subarrays where these two values are the same, and return that count.</p>
+<p>A subarray must be contiguous. Subarrays are told apart by their start and end index, so equal values at different positions are counted separately.</p>
+<h3>Diagram: nums = [2,6,3]</h3>
+<div style="overflow-x:auto"><svg viewBox="0 0 560 285" style="width:560px;max-width:none;display:block" role="img" aria-label="The six subarrays of 2, 6, 3. Four are counted: [2], [6], [3] and [2,6]. Two are not: [6,3] and [2,6,3].">
 <g font-family="JetBrains Mono,monospace" font-size="15" fill="var(--ink)" text-anchor="middle">
 <g fill="none" stroke="var(--line)" stroke-width="2"><rect x="10" y="10" width="70" height="42"/><rect x="80" y="10" width="70" height="42"/><rect x="150" y="10" width="70" height="42"/></g>
 <text x="45" y="36">2</text><text x="115" y="36">6</text><text x="185" y="36">3</text>
 <g stroke-width="10" stroke-linecap="round"><g stroke="var(--good)"><path d="M22 85H68M92 120H138M162 155H208M22 190H138"/></g><g stroke="var(--muted)" opacity=".5"><path d="M92 225H208M22 260H208"/></g></g>
-<g text-anchor="start"><text x="250" y="90">AND 2, GCD 2  match</text><text x="250" y="125">AND 6, GCD 6  match</text><text x="250" y="160">AND 3, GCD 3  match</text><text x="250" y="195">AND 2, GCD 2  match</text><text x="250" y="230">AND 2, GCD 3  no</text><text x="250" y="265">AND 2, GCD 1  no</text></g></g></svg></div>
-<h3>Examples</h3>
-<div class="exm"><table><thead><tr><th>nums</th><th>Answer</th><th>Why</th></tr></thead><tbody>
-<tr><td>[2, 6, 3]</td><td>4</td><td>The four green runs above</td></tr>
-<tr><td>[1, 3, 7]</td><td>5</td><td>Each number alone, plus [1, 3] and [1, 3, 7], which both give 1</td></tr>
-<tr><td>[4, 4, 4]</td><td>6</td><td>Every run gives 4 for both, and there are 6 runs</td></tr></tbody></table></div>
-<h3>Limits</h3><ul><li>1 to 100,000 numbers</li><li>Each number is from 1 to 1,000,000,000</li></ul>
-<p><a href="https://leetcode.com/problemset/?search=Bitwise%20AND%20Equal%20to%20GCD" style="color:var(--accent)">Find the original on LeetCode</a></p>
+<g text-anchor="start"><text x="250" y="90">[2]</text><text x="250" y="125">[6]</text><text x="250" y="160">[3]</text><text x="250" y="195">[2,6]</text><text x="250" y="230">[6,3]</text><text x="250" y="265">[2,6,3]</text>
+<text x="335" y="90">AND 2 = GCD 2</text><text x="335" y="125">AND 6 = GCD 6</text><text x="335" y="160">AND 3 = GCD 3</text><text x="335" y="195">AND 2 = GCD 2</text><text x="335" y="230">AND 2 ≠ GCD 3</text><text x="335" y="265">AND 2 ≠ GCD 1</text></g></g></svg></div>
+<h3>Example 1</h3><div class="exm"><p><b>Input:</b> <span class="mono">nums = [2,6,3]</span></p><p><b>Output:</b> <span class="mono">4</span></p><p><b>Explanation:</b> the four green subarrays in the diagram are counted.</p></div>
+<h3>Example 2</h3><div class="exm"><p><b>Input:</b> <span class="mono">nums = [1,3,7]</span></p><p><b>Output:</b> <span class="mono">5</span></p><p><b>Explanation:</b> [1], [3] and [7] always match. [1,3] and [1,3,7] also match, since AND and GCD are both 1. [3,7] fails: its AND is 3 but its GCD is 1.</p></div>
+<h3>Example 3</h3><div class="exm"><p><b>Input:</b> <span class="mono">nums = [4,4,4]</span></p><p><b>Output:</b> <span class="mono">6</span></p><p><b>Explanation:</b> AND and GCD are 4 for each of the 6 subarrays.</p></div>
+<h3>Constraints</h3><ul><li><code>1 &lt;= nums.length &lt;= 10<sup>5</sup></code></li><li><code>1 &lt;= nums[i] &lt;= 10<sup>9</sup></code></li></ul>
 
 </main></div>
 <script>
