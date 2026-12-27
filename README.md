@@ -61,7 +61,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 ## Bits and number theory
 
-- [Number of Subarrays With Bitwise AND Equal to GCD I](https://space-fighter.github.io/DSA-VIZUALIZER/bit-manipulation/number-of-subarrays-with-bitwise-and-equal-to-gcd-i/): Group runs that share the same GCD and AND, and carry only the groups forward.
+- [Number of Subarrays With Bitwise AND Equal to GCD I](https://space-fighter.github.io/DSA-VIZUALIZER/bit-manipulation/number-of-subarrays-with-bitwise-and-equal-to-gcd-i/): Group subarrays that share the same GCD and AND, and carry only the groups forward.
 
 ## Adding one
 

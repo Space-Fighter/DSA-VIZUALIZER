@@ -356,12 +356,14 @@
   "slug": "number-of-subarrays-with-bitwise-and-equal-to-gcd-i",
   "topic": "bit-manipulation",
   "title": "Number of Subarrays With Bitwise AND Equal to GCD I",
-  "idea": "Group runs that share the same GCD and AND, and carry only the groups forward.",
+  "idea": "Group subarrays that share the same GCD and AND, and carry only the groups forward.",
   "tags": [
    "gcd",
-   "dictionary"
+   "dictionary",
+   "LeetCode 4155",
+   "Weekly Contest 534"
   ],
-  "link": "",
+  "link": "https://leetcode.com/problems/number-of-subarrays-with-bitwise-and-equal-to-gcd-i/",
   "date": "2026-12-27"
  }
 ]
