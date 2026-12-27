@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tower of Hanoi — Explicit Stack Trace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #10141a;
+    --bg-2: #0c0f13;
+    --panel: #171d25;
+    --panel-2: #1c232c;
+    --border: #2a323d;
+    --border-soft: #212832;
+    --text: #e7ebef;
+    --text-dim: #8b95a3;
+    --text-faint: #57616e;
+    --accent: #e8a33d;
+    --accent-soft: #e8a33d33;
+    --accent-2: #55c7b6;
+    --accent-2-soft: #55c7b633;
+    --rose: #e2637a;
+    --rose-soft: #e2637a2b;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'Space Grotesk', system-ui, sans-serif;
+    --radius: 10px;
+    color-scheme: dark;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f3f1ec;
+      --bg-2: #e9e6de;
+      --panel: #fffdf9;
+      --panel-2: #f6f3ec;
+      --border: #ddd6c7;
+      --border-soft: #e6e0d2;
+      --text: #211d16;
+      --text-dim: #6b6355;
+      --text-faint: #a49b89;
+      --accent: #c67f1e;
+      --accent-soft: #c67f1e26;
+      --accent-2: #178274;
+      --accent-2-soft: #17827426;
+      --rose: #c23b56;
+      --rose-soft: #c23b5622;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="light"] {
+    --bg: #f3f1ec; --bg-2: #e9e6de; --panel: #fffdf9; --panel-2: #f6f3ec;
+    --border: #ddd6c7; --border-soft: #e6e0d2; --text: #211d16; --text-dim: #6b6355;
+    --text-faint: #a49b89; --accent: #c67f1e; --accent-soft: #c67f1e26;
+    --accent-2: #178274; --accent-2-soft: #17827426; --rose: #c23b56; --rose-soft: #c23b5622;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(circle at 15% 0%, var(--bg-2), transparent 55%),
+      radial-gradient(circle at 100% 100%, var(--bg-2), transparent 45%);
+    color: var(--text);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 22px 56px; }
+
+  header.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border-soft);
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+  }
+  .title-block h1 {
+    font-size: 1.55rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .title-block h1 .dim { color: var(--text-dim); font-weight: 500; }
+  .title-block p {
+    margin: 0;
+    color: var(--text-dim);
+    font-size: 0.92rem;
+    max-width: 52ch;
+    line-height: 1.55;
+  }
+  .theme-toggle {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    border-radius: 999px;
+    padding: 7px 13px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .theme-toggle:hover { color: var(--text); border-color: var(--text-faint); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 880px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+
+  .col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .panel-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-soft);
+    background: var(--panel-2);
+  }
+  .panel-head h2 {
+    font-size: 0.78rem;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+    margin: 0;
+    color: var(--text);
+  }
+  .panel-head span { font-family: var(--mono); font-size: 0.72rem; color: var(--text-faint); }
+
+  /* ---------- Visualization column ---------- */
+  .stage-wrap { padding: 18px 16px 14px; }
+  .stage {
+    position: relative;
+    height: 280px;
+    border-radius: 8px;
+    background:
+      linear-gradient(180deg, transparent 0%, var(--accent-soft) 0%, transparent 0.1%),
+      repeating-linear-gradient(180deg, transparent 0 27px, var(--border-soft) 27px 28px);
+    background-color: var(--bg-2);
+    border: 1px solid var(--border-soft);
+    overflow: hidden;
+  }
+  .base {
+    position: absolute;
+    left: 4%;
+    right: 4%;
+    bottom: 26px;
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+  }
+  .peg-rod {
+    position: absolute;
+    bottom: 26px;
+    width: 6px;
+    height: 200px;
+    background: var(--border);
+    border-radius: 3px 3px 0 0;
+    transform: translateX(-50%);
+  }
+  .peg-rod[data-peg="A"] { left: 16.6%; }
+  .peg-rod[data-peg="B"] { left: 50%; }
+  .peg-rod[data-peg="C"] { left: 83.3%; }
+  .peg-label {
+    position: absolute;
+    bottom: 4px;
+    transform: translateX(-50%);
+    font-family: var(--mono);
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+  }
+  .peg-label[data-peg="A"] { left: 16.6%; }
+  .peg-label[data-peg="B"] { left: 50%; }
+  .peg-label[data-peg="C"] { left: 83.3%; }
+  .peg-label.active { color: var(--text); }
+
+  .disk {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    height: 22px;
+    border-radius: 6px;
+    transform: translate(-50%, 0);
+    transition: left 0.32s cubic-bezier(.4,0,.2,1), bottom 0.32s cubic-bezier(.4,0,.2,1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #14181d;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.25) inset, 0 2px 5px rgba(0,0,0,0.35);
+  }
+  .disk.lifted { z-index: 5; box-shadow: 0 6px 14px rgba(0,0,0,0.4); }
+
+  .move-readout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px 16px;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--text-dim);
+  }
+  .move-readout .count strong { color: var(--text); font-weight: 600; }
+  .move-readout .note { color: var(--accent-2); }
+
+  /* ---------- Stack frames panel ---------- */
+  .frames { padding: 12px 14px 16px; display: flex; flex-direction: column-reverse; gap: 6px; max-height: 220px; overflow-y: auto; }
+  .frame {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    border: 1px solid var(--border-soft);
+    background: var(--panel-2);
+    border-radius: 7px;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--text-dim);
+  }
+  .frame.top { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
+  .frame .task { color: var(--text-dim); font-weight: 500; }
+  .frame.top .task { color: var(--text); font-weight: 600; }
+  .frame .stage-chip {
+    font-size: 0.66rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    color: var(--text-faint);
+  }
+  .frame.top .stage-chip { border-color: var(--accent-2); color: var(--accent-2); }
+  .frames-empty { padding: 24px 14px; text-align: center; color: var(--text-faint); font-family: var(--mono); font-size: 0.78rem; }
+
+  /* ---------- Controls column ---------- */
+  .controls { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label {
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+  }
+  .field label .val { color: var(--accent); }
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--border);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 15px; height: 15px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  input[type="range"]::-moz-range-thumb {
+    width: 15px; height: 15px; border-radius: 50%;
+    background: var(--accent); cursor: pointer; border: 2px solid var(--bg);
+  }
+  .stepper {
+    display: flex;
+    align-items: stretch;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    overflow: hidden;
+    width: fit-content;
+  }
+  .stepper button {
+    background: var(--panel-2);
+    border: none;
+    color: var(--text);
+    width: 32px;
+    font-family: var(--mono);
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .stepper button:hover { background: var(--border-soft); }
+  .stepper .n-display {
+    width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    flex: 1;
+    min-width: 80px;
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 9px 10px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--panel-2);
+    color: var(--text);
+    cursor: pointer;
+    transition: transform 0.08s ease, border-color 0.15s ease;
+  }
+  .btn:hover { border-color: var(--text-faint); }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary { background: var(--accent); color: #1a1305; border-color: var(--accent); }
+  .btn.primary:hover { border-color: var(--accent); filter: brightness(1.06); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+  .code-panel .panel-head span.tag {
+    font-family: var(--mono);
+    color: var(--accent-2);
+  }
+  pre.code {
+    margin: 0;
+    padding: 12px 0;
+    max-height: 340px;
+    overflow-y: auto;
+    font-family: var(--mono);
+    font-size: 0.735rem;
+    line-height: 1.62;
+    background: var(--bg-2);
+  }
+  .code-line {
+    display: block;
+    padding: 0 14px 0 44px;
+    position: relative;
+    white-space: pre;
+    color: var(--text-dim);
+    border-left: 2px solid transparent;
+  }
+  .code-line::before {
+    content: attr(data-ln);
+    position: absolute;
+    left: 0;
+    width: 32px;
+    text-align: right;
+    color: var(--text-faint);
+    opacity: 0.55;
+  }
+  .code-line .kw { color: var(--accent-2); }
+  .code-line .tp { color: #9f8fd6; }
+  .code-line .str { color: #8fc97a; }
+  .code-line .cm { color: var(--text-faint); font-style: italic; }
+  .code-line.active {
+    color: var(--text);
+    background: var(--accent-soft);
+    border-left-color: var(--accent);
+  }
+  .code-line.active::before { color: var(--accent); opacity: 1; }
+
+  .log-panel .log-body {
+    max-height: 150px;
+    overflow-y: auto;
+    padding: 10px 14px 12px;
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 4px;
+  }
+  .log-body .entry span { color: var(--accent); }
+  .log-body .entry.move span.arrow { color: var(--accent-2); }
+
+  footer.note {
+    margin-top: 20px;
+    color: var(--text-faint);
+    font-size: 0.76rem;
+    line-height: 1.6;
+    font-family: var(--mono);
+  }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  :focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    .disk { transition: none; }
+  }
+</style>
+</head>
+<body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<div class="wrap">
+
+  <header class="top">
+    <div class="title-block">
+      <h1>Tower of Hanoi <span class="dim">— thinking in stack, not recursion</span></h1>
+      <p>Picture a stack of <strong>to-do tasks</strong>, each one "move N disks from peg X to peg Y." Pop the top task. One disk? Just move it. More than one? Don't move anything yet — split it into three smaller tasks and push them back on, in the order they must happen. That's the whole algorithm.</p>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button">◐ theme: auto</button>
+  </header>
+
+  <div class="grid">
+
+    <!-- LEFT: visualization -->
+    <div class="col">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Pegs</h2>
+          <span id="diskCountLabel">n = 4</span>
+        </div>
+        <div class="stage-wrap">
+          <div class="stage" id="stage">
+            <div class="peg-rod" data-peg="A"></div>
+            <div class="peg-rod" data-peg="B"></div>
+            <div class="peg-rod" data-peg="C"></div>
+            <div class="base"></div>
+            <div class="peg-label" data-peg="A">A · from</div>
+            <div class="peg-label" data-peg="B">B · aux</div>
+            <div class="peg-label" data-peg="C">C · to</div>
+          </div>
+        </div>
+        <div class="move-readout">
+          <span class="count">moves <strong id="moveCount">0</strong> / <span id="moveTotal">15</span></span>
+          <span class="note" id="stateNote">ready</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Task stack (top → bottom)</h2>
+          <span id="stackDepth">1 task</span>
+        </div>
+        <div class="frames" id="frames"></div>
+      </div>
+    </div>
+
+    <!-- RIGHT: controls + code -->
+    <div class="col">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Controls</h2>
+          <span id="stepCounter">step 0</span>
+        </div>
+        <div class="controls">
+
+          <div class="field">
+            <label>disks
+              <span class="stepper">
+                <button type="button" id="diskDown" aria-label="fewer disks">−</button>
+                <span class="n-display" id="diskDisplay">4</span>
+                <button type="button" id="diskUp" aria-label="more disks">+</button>
+              </span>
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn" id="prevBtn" type="button">◀ Previous</button>
+            <button class="btn primary" id="nextBtn" type="button">Next ▶</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel code-panel">
+        <div class="panel-head">
+          <h2>towerOfHanoi() — iterative</h2>
+          <span class="tag" id="lineTag">line —</span>
+        </div>
+        <pre class="code" id="codeBody"></pre>
+      </div>
+
+      <div class="panel log-panel">
+        <div class="panel-head">
+          <h2>Trace log</h2>
+          <span>latest first</span>
+        </div>
+        <div class="log-body" id="logBody"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="note">Colour of each disk maps to its size (teal = smallest, amber = largest) — it's data, not decoration. The task stack on the left is exactly what the C array-backed <code>Stack</code> holds — nothing here is a hidden function call.</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------- code lines (matches the loop body of towerOfHanoi) ----------
+  const CODE = [
+    {ln:1,  tag:null,          h:'kw', text:'void towerOfHanoi(int n, char from, char aux, char to) {'},
+    {ln:2,  tag:null,          text:'    Stack *s = createStack(2 * n + 10);'},
+    {ln:3,  tag:null,          text:''},
+    {ln:4,  tag:null,          text:'    Frame initial = {n, from, aux, to, 0};'},
+    {ln:5,  tag:null,          text:'    push(s, initial);'},
+    {ln:6,  tag:null,          text:''},
+    {ln:7,  tag:null,          text:'    while (!isEmpty(s)) {'},
+    {ln:8,  tag:'peek',        text:'        Frame *cur = peek(s);'},
+    {ln:9,  tag:null,          text:''},
+    {ln:10, tag:'base-check',  text:'        if (cur->n == 0) {          // empty task'},
+    {ln:11, tag:'base-pop',    text:'            pop(s);'},
+    {ln:12, tag:null,          text:'            continue;'},
+    {ln:13, tag:null,          text:'        }'},
+    {ln:14, tag:null,          text:''},
+    {ln:15, tag:'stage0-check',text:'        if (cur->stage == 0) {       // task not split yet'},
+    {ln:16, tag:'stage0-mark', text:'            cur->stage = 1;'},
+    {ln:17, tag:null,          text:'            Frame left = {cur->n-1, cur->from, cur->to, cur->aux, 0};'},
+    {ln:18, tag:'stage0-push', text:'            push(s, left);      // push task: n-1 disks from→aux'},
+    {ln:19, tag:null,          text:'        }'},
+    {ln:20, tag:'stage1-check',text:'        else if (cur->stage == 1) {  // small task moved out of the way'},
+    {ln:21, tag:'stage1-print',text:'            printf("Move disk %d from %c to %c\\n", cur->n, cur->from, cur->to);'},
+    {ln:22, tag:'stage1-mark', text:'            cur->stage = 2;'},
+    {ln:23, tag:null,          text:'            Frame right = {cur->n-1, cur->aux, cur->from, cur->to, 0};'},
+    {ln:24, tag:'stage1-push', text:'            push(s, right);     // push task: n-1 disks aux→to'},
+    {ln:25, tag:null,          text:'        }'},
+    {ln:26, tag:'stage2-else', text:'        else {                    // both smaller tasks are done'},
+    {ln:27, tag:'stage2-pop',  text:'            pop(s);              // this task is fully complete'},
+    {ln:28, tag:null,          text:'        }'},
+    {ln:29, tag:null,          text:'    }'},
+    {ln:30, tag:null,          text:''},
+    {ln:31, tag:null,          text:'    free(s->data); free(s);'},
+    {ln:32, tag:null,          text:'}'},
+  ];
+
+  function highlightSyntax(text){
+    let t = text
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    t = t.replace(/(\/\/.*$)/, '<span class="cm">$1</span>');
+    t = t.replace(/(&quot;.*?&quot;|"(?:[^"\\]|\\.)*")/g, m => '<span class="str">'+m+'</span>');
+    t = t.replace(/\b(while|if|else|continue|void|return)\b/g, '<span class="kw">$1</span>');
+    t = t.replace(/\b(int|char|Stack|Frame)\b/g, '<span class="tp">$1</span>');
+    return t;
+  }
+
+  const codeBody = document.getElementById('codeBody');
+  CODE.forEach(line => {
+    const div = document.createElement('span');
+    div.className = 'code-line';
+    div.dataset.tag = line.tag || '';
+    div.dataset.ln = line.ln;
+    div.innerHTML = highlightSyntax(line.text || ' ');
+    codeBody.appendChild(div);
+  });
+
+  function setActiveLine(tag){
+    document.querySelectorAll('.code-line').forEach(el => el.classList.remove('active'));
+    if(!tag) return;
+    const el = codeBody.querySelector('.code-line[data-tag="'+tag+'"]');
+    if(el){
+      el.classList.add('active');
+      el.scrollIntoView({block:'nearest', behavior:'smooth'});
+      document.getElementById('lineTag').textContent = 'line ' + el.dataset.ln;
+    }
+  }
+
+  // ---------- state ----------
+  const PEG_X = {A: 16.6, B: 50, C: 83.3};
+  let n = 4, stack = [], pegs = {A:[], B:[], C:[]};
+  let moveCount = 0, totalMoves = 0, finished = false;
+  let stepIndex = 0, history = []; // snapshot taken before each forward step, indexed by stepIndex
+  const MICRO = 70; // ms between code-line flashes within one engine step
+
+  const diskDisplay = document.getElementById('diskDisplay');
+  const diskCountLabel = document.getElementById('diskCountLabel');
+  const moveCountEl = document.getElementById('moveCount');
+  const moveTotalEl = document.getElementById('moveTotal');
+  const stateNote = document.getElementById('stateNote');
+  const framesEl = document.getElementById('frames');
+  const stackDepthEl = document.getElementById('stackDepth');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const stepCounter = document.getElementById('stepCounter');
+  const logBody = document.getElementById('logBody');
+  const stage = document.getElementById('stage');
+
+  function diskColor(size, nn){
+    const t = nn <= 1 ? 1 : (size - 1) / (nn - 1); // 0..1, 1 = largest
+    const hue = 168 - t * 130; // teal(168) -> amber(38)
+    const sat = 58 + t * 8;
+    const light = 52 + (1-t) * 6;
+    return 'hsl(' + hue.toFixed(0) + 'deg ' + sat.toFixed(0) + '% ' + light.toFixed(0) + '%)';
+  }
+
+  function buildDisks(){
+    stage.querySelectorAll('.disk').forEach(d => d.remove());
+    for(let size = n; size >= 1; size--){
+      const d = document.createElement('div');
+      d.className = 'disk';
+      d.id = 'disk-' + size;
+      const minW = 34, maxW = 132;
+      const w = minW + (maxW - minW) * ((size-1)/Math.max(1,n-1));
+      d.style.width = w + 'px';
+      d.style.background = diskColor(size, n);
+      d.textContent = size;
+      stage.appendChild(d);
+    }
+    positionAllDisks(true);
+  }
+
+  function positionAllDisks(instant){
+    ['A','B','C'].forEach(peg => {
+      pegs[peg].forEach((size, idx) => {
+        const el = document.getElementById('disk-' + size);
+        if(!el) return;
+        if(instant) el.style.transition = 'none';
+        el.style.left = PEG_X[peg] + '%';
+        el.style.bottom = (32 + idx * 26) + 'px';
+        if(instant){ void el.offsetHeight; el.style.transition = ''; }
+      });
+    });
+  }
+
+  function reset(){
+    n = clamp(parseInt(diskDisplay.textContent, 10) || 4, 1, 8);
+    stack = [{n:n, from:'A', aux:'B', to:'C', stage:0}];
+    pegs = {A: [], B: [], C: []};
+    for(let s = n; s >= 1; s--) pegs.A.push(s);
+    moveCount = 0;
+    totalMoves = Math.pow(2, n) - 1;
+    finished = false;
+    stepIndex = 0;
+    history = [];
+    diskCountLabel.textContent = 'n = ' + n;
+    moveCountEl.textContent = '0';
+    moveTotalEl.textContent = totalMoves;
+    stateNote.textContent = 'ready';
+    document.getElementById('lineTag').textContent = 'line —';
+    stepCounter.textContent = 'step 0';
+    logBody.innerHTML = '';
+    setActiveLine(null);
+    buildDisks();
+    renderFrames();
+    updateNavButtons();
+  }
+
+  function snapshot(){
+    return {
+      stack: JSON.parse(JSON.stringify(stack)),
+      pegs: JSON.parse(JSON.stringify(pegs)),
+      moveCount: moveCount,
+      finished: finished,
+      logHTML: logBody.innerHTML,
+      noteText: stateNote.textContent,
+      lineTagText: document.getElementById('lineTag').textContent,
+      activeTag: (codeBody.querySelector('.code-line.active') || {}).dataset ? codeBody.querySelector('.code-line.active').dataset.tag : null
+    };
+  }
+
+  function restore(snap){
+    stack = JSON.parse(JSON.stringify(snap.stack));
+    pegs = JSON.parse(JSON.stringify(snap.pegs));
+    moveCount = snap.moveCount;
+    finished = snap.finished;
+    logBody.innerHTML = snap.logHTML;
+    stateNote.textContent = snap.noteText;
+    document.getElementById('lineTag').textContent = snap.lineTagText;
+    moveCountEl.textContent = moveCount;
+    setActiveLine(snap.activeTag || null);
+    renderFrames();
+    positionAllDisks(true);
+    updateNavButtons();
+  }
+
+  function clamp(v, lo, hi){ return Math.max(lo, Math.min(hi, v)); }
+
+  function frameNextLabel(f){
+    if(f.n === 0) return 'empty — discard';
+    if(f.stage === 0) return 'split it';
+    if(f.stage === 1) return 'place disk ' + f.n;
+    return 'clear it';
+  }
+
+  function renderFrames(){
+    stackDepthEl.textContent = stack.length + ' task' + (stack.length === 1 ? '' : 's');
+    if(stack.length === 0){
+      framesEl.innerHTML = '<div class="frames-empty">stack empty — solved</div>';
+      return;
+    }
+    framesEl.innerHTML = '';
+    stack.forEach((f, i) => {
+      const div = document.createElement('div');
+      div.className = 'frame' + (i === stack.length - 1 ? ' top' : '');
+      const task = f.n === 0 ? 'nothing to move' : ('move ' + f.n + ' disk' + (f.n === 1 ? '' : 's') + ': ' + f.from + ' → ' + f.to);
+      div.innerHTML =
+        '<span><span class="task">' + task + '</span></span>' +
+        '<span class="stage-chip">' + frameNextLabel(f) + '</span>';
+      framesEl.appendChild(div);
+    });
+  }
+
+  function log(text, isMove){
+    const div = document.createElement('div');
+    div.className = 'entry' + (isMove ? ' move' : '');
+    div.innerHTML = text;
+    logBody.appendChild(div);
+    while(logBody.children.length > 60) logBody.removeChild(logBody.firstChild);
+  }
+
+  function animateMove(from, to, size){
+    const el = document.getElementById('disk-' + size);
+    if(!el) return;
+    el.classList.add('lifted');
+    const liftHeight = 32 + Math.max(pegs.A.length, pegs.B.length, pegs.C.length, n) * 26 + 14;
+    el.style.bottom = liftHeight + 'px';
+    window.setTimeout(() => {
+      el.style.left = PEG_X[to] + '%';
+      window.setTimeout(() => {
+        const restIdx = pegs[to].length - 1;
+        el.style.bottom = (32 + restIdx * 26) + 'px';
+        window.setTimeout(() => el.classList.remove('lifted'), 320);
+      }, 260);
+    }, 20);
+  }
+
+  // ---------- engine: mirrors the C loop, one call = one pass of the while-loop ----------
+  function engineStep(){
+    if(finished || stack.length === 0){
+      finished = true;
+      return null;
+    }
+    const cur = stack[stack.length - 1];
+
+    if(cur.n === 0){
+      stack.pop();
+      renderFrames();
+      return {seq:['peek','base-check','base-pop'], note:'empty task — nothing to move, pop it off.'};
+    }
+
+    if(cur.stage === 0){
+      cur.stage = 1;
+      const left = {n: cur.n - 1, from: cur.from, aux: cur.to, to: cur.aux, stage: 0};
+      stack.push(left);
+      renderFrames();
+      const rest = cur.n === 1 ? 'nothing left to clear first' : ('push task "move ' + (cur.n - 1) + ' disks ' + cur.from + '→' + cur.aux + '" — do that first');
+      return {seq:['peek','stage0-check','stage0-mark','stage0-push'],
+        note:'task is bigger than 1 disk — ' + rest + '.'};
+    }
+
+    if(cur.stage === 1){
+      const from = cur.from, to = cur.to, size = cur.n;
+      pegs[from].pop();
+      pegs[to].push(size);
+      moveCount++;
+      moveCountEl.textContent = moveCount;
+      animateMove(from, to, size);
+      cur.stage = 2;
+      const right = {n: cur.n - 1, from: cur.aux, aux: cur.from, to: cur.to, stage: 0};
+      stack.push(right);
+      renderFrames();
+      log('<span>#' + moveCount + '</span> disk ' + size + ':  ' + from + ' <span class="arrow">→</span> ' + to, true);
+      const rest = cur.n === 1 ? 'nothing left to clear after' : ('push task "move ' + (cur.n - 1) + ' disks ' + cur.aux + '→' + cur.to + '" for after');
+      return {seq:['peek','stage1-check','stage1-print','stage1-mark','stage1-push'],
+        note:'the way is clear — move disk ' + size + ':  ' + from + ' → ' + to + '. ' + rest + '.', move:{from, to, size}};
+    }
+
+    stack.pop();
+    renderFrames();
+    return {seq:['peek','stage2-else','stage2-pop'], note:'both smaller tasks are done — this task is complete, pop it off.'};
+  }
+
+  function runSequence(seq, onDone){
+    let i = 0;
+    (function tick(){
+      if(i >= seq.length){ onDone && onDone(); return; }
+      setActiveLine(seq[i]);
+      i++;
+      window.setTimeout(tick, MICRO);
+    })();
+  }
+
+  function goNext(){
+    if(finished || stack.length === 0){
+      finished = true;
+      updateNavButtons();
+      return;
+    }
+    history[stepIndex] = snapshot();
+    const result = engineStep();
+    if(!result){
+      finished = true;
+      stateNote.textContent = 'solved ✓';
+      setActiveLine(null);
+      document.getElementById('lineTag').textContent = 'done';
+      updateNavButtons();
+      return;
+    }
+    stepIndex++;
+    stepCounter.textContent = 'step ' + stepIndex;
+    stateNote.textContent = result.note;
+    nextBtn.disabled = true;
+    runSequence(result.seq, () => {
+      if(stack.length === 0){
+        finished = true;
+        stateNote.textContent = 'solved ✓';
+      }
+      updateNavButtons();
+    });
+  }
+
+  function goPrevious(){
+    if(stepIndex === 0) return;
+    stepIndex--;
+    stepCounter.textContent = 'step ' + stepIndex;
+    restore(history[stepIndex]);
+  }
+
+  function updateNavButtons(){
+    prevBtn.disabled = stepIndex === 0;
+    nextBtn.disabled = finished;
+  }
+
+  // ---------- wiring ----------
+  document.getElementById('diskUp').addEventListener('click', () => {
+    const v = clamp(parseInt(diskDisplay.textContent, 10) + 1, 1, 8);
+    diskDisplay.textContent = v;
+    reset();
+  });
+  document.getElementById('diskDown').addEventListener('click', () => {
+    const v = clamp(parseInt(diskDisplay.textContent, 10) - 1, 1, 8);
+    diskDisplay.textContent = v;
+    reset();
+  });
+
+  prevBtn.addEventListener('click', goPrevious);
+  nextBtn.addEventListener('click', goNext);
+  resetBtn.addEventListener('click', reset);
+
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowRight'){ e.preventDefault(); goNext(); }
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); goPrevious(); }
+  });
+
+  const themeToggle = document.getElementById('themeToggle');
+  let themeMode = 'auto';
+  themeToggle.addEventListener('click', () => {
+    themeMode = themeMode === 'auto' ? 'dark' : themeMode === 'dark' ? 'light' : 'auto';
+    if(themeMode === 'auto'){
+      document.documentElement.removeAttribute('data-theme');
+      themeToggle.textContent = '◐ theme: auto';
+    } else {
+      document.documentElement.setAttribute('data-theme', themeMode);
+      themeToggle.textContent = (themeMode === 'dark' ? '● ' : '○ ') + 'theme: ' + themeMode;
+    }
+  });
+
+  reset();
+})();
+</script>
+</body>
+</html>

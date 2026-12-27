@@ -1,0 +1,465 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>Bellman-Ford Cycle Detector</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: controls on top, graph with live narration on the left, state (passes, distances, edges) on the right. */
+:root {
+  --bg: #F2F5F7;
+  --panel: #FFFFFF;
+  --fg: #13202B;
+  --muted: #586876;
+  --line: #D6DFE6;
+  --line-strong: #9DAFBD;
+  --accent: #2457D6;
+  --good: #0C8A5B;
+  --bad: #CF2F3F;
+  --warn: #A8700F;
+  --node: #FFFFFF;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1319; --panel: #141D25; --fg: #E6EDF2; --muted: #93A3B0; --line: #25323D;
+    --line-strong: #4A5E6D; --accent: #6C97FF; --good: #3DD6A0; --bad: #FF6B7A; --warn: #E3B04B; --node: #1B2731;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1319; --panel: #141D25; --fg: #E6EDF2; --muted: #93A3B0; --line: #25323D;
+  --line-strong: #4A5E6D; --accent: #6C97FF; --good: #3DD6A0; --bad: #FF6B7A; --warn: #E3B04B; --node: #1B2731;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 44px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4.2vw, 38px); line-height: 1.1; letter-spacing: -0.01em; margin: 0 0 8px; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 64ch; margin: 0 0 20px; }
+code { font-family: var(--font-mono); font-size: 0.92em; background: color-mix(in srgb, var(--line) 55%, transparent); padding: 1px 5px; border-radius: 4px; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.preset { font-size: 14px; padding: 8px 14px; border: 1px solid var(--line-strong); background: var(--panel); border-radius: 999px; cursor: pointer; }
+.preset[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.blurb { margin: 0 0 16px; color: var(--muted); }
+
+.lab { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; min-width: 0; }
+.panel h2 { font-family: var(--font-display); font-size: 15px; font-weight: 600; margin: 0 0 10px; color: var(--muted); letter-spacing: 0.02em; }
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+svg.graph { display: block; width: 100%; height: auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--accent); }
+.legend i.g { border-color: var(--good); }
+.legend i.r { border-color: var(--bad); }
+.legend i.w { border-top: 3px dashed var(--warn); }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.btn { font-size: 14px; padding: 7px 14px; border: 1px solid var(--line-strong); background: var(--panel); border-radius: 8px; cursor: pointer; min-width: 64px; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+:root[data-theme="dark"] .btn.primary { color: #08111c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .btn.primary { color: #08111c; } }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.scrub { flex: 1 1 140px; min-width: 0; accent-color: var(--accent); }
+.count { font-family: var(--font-mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.narration { margin-top: 14px; padding: 12px 14px; border-radius: 8px; min-height: 4.1em; background: color-mix(in srgb, var(--accent) 8%, var(--panel)); border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line)); }
+.narration.bad { background: color-mix(in srgb, var(--bad) 9%, var(--panel)); border-color: color-mix(in srgb, var(--bad) 30%, var(--line)); }
+
+.tag { display: inline-block; font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; padding: 3px 8px; border-radius: 4px; font-weight: 600; }
+.tag.run { background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); }
+.tag.bad { background: color-mix(in srgb, var(--bad) 14%, transparent); color: var(--bad); }
+.tag.good { background: color-mix(in srgb, var(--good) 14%, transparent); color: var(--good); }
+.tag.warn { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+.status-text { margin: 8px 0 0; color: var(--fg); }
+
+.passes { display: flex; flex-wrap: wrap; gap: 6px; }
+.pp { font-family: var(--font-mono); font-size: 12px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
+.pp.done { color: var(--fg); border-color: var(--line-strong); }
+.pp.on { color: var(--fg); border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.pp.bad { color: var(--bad); border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
+.pp.good { color: var(--good); border-color: var(--good); }
+
+table.dist { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+table.dist th { text-align: left; font-weight: 400; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; padding: 0 8px 6px; }
+table.dist td { padding: 6px 8px; border-top: 1px solid var(--line); }
+table.dist tr.ch td { background: color-mix(in srgb, var(--good) 14%, transparent); }
+table.dist tr.cyc td { background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.srcb { font-family: var(--font-body); font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 4px; margin-left: 6px; }
+
+.elist { display: flex; flex-wrap: wrap; gap: 6px; }
+.el { font-family: var(--font-mono); font-size: 12.5px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--muted); }
+.el b { color: var(--fg); font-weight: 600; }
+.el.neg b { color: var(--bad); }
+.el.cur { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--fg); }
+.el.up { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); color: var(--fg); }
+.el.bad { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 12%, transparent); color: var(--fg); }
+
+.edge { fill: none; stroke: var(--line-strong); stroke-width: 1.75; }
+.arrow { fill: var(--line-strong); }
+.edge.cur { stroke: var(--accent); stroke-width: 3; } .arrow.cur { fill: var(--accent); }
+.edge.up { stroke: var(--good); stroke-width: 3; } .arrow.up { fill: var(--good); }
+.edge.bad { stroke: var(--bad); stroke-width: 3; } .arrow.bad { fill: var(--bad); }
+.edge.hid { stroke: var(--warn); stroke-width: 2; stroke-dasharray: 5 4; } .arrow.hid { fill: var(--warn); }
+.node { fill: var(--node); stroke: var(--line-strong); stroke-width: 1.75; }
+.node.src { stroke: var(--accent); stroke-width: 3; }
+.node.up { fill: color-mix(in srgb, var(--good) 18%, var(--node)); stroke: var(--good); stroke-width: 3; }
+.node.bad { fill: color-mix(in srgb, var(--bad) 14%, var(--node)); stroke: var(--bad); stroke-width: 3.5; }
+.node.hid { stroke: var(--warn); stroke-dasharray: 4 3; }
+.nm { font-family: var(--font-display); font-weight: 700; font-size: 17px; fill: var(--fg); text-anchor: middle; dominant-baseline: central; }
+.dv { font-family: var(--font-mono); font-size: 13px; fill: var(--muted); text-anchor: middle; }
+.dv.ch { fill: var(--good); font-weight: 600; }
+.wt { font-family: var(--font-mono); font-size: 13px; fill: var(--fg); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+.wt.neg { fill: var(--bad); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .edge.dash { stroke-dasharray: 7 5; animation: flow 1s linear infinite; }
+  @keyframes flow { to { stroke-dashoffset: -12; } }
+}
+
+@media (max-width: 860px) {
+  .lab { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<div class="wrap">
+  <h1>Bellman-Ford Cycle Detector</h1>
+  <p class="lede">Bellman-Ford relaxes every edge V−1 times. Then it does one more pass. If an edge still improves a distance, a negative cycle exists. Step through it below.</p>
+
+  <div class="presets" id="presets" role="group" aria-label="Example graph"></div>
+  <p class="blurb" id="blurb"></p>
+
+  <div class="lab">
+    <section class="panel" aria-label="Graph and steps">
+      <svg class="graph" id="graph" viewBox="0 0 640 360" role="img" aria-label="Example graph with edge weights"></svg>
+      <div class="legend">
+        <span><i></i>edge being checked</span>
+        <span><i class="g"></i>distance improved</span>
+        <span><i class="r"></i>still improves / cycle</span>
+        <span><i class="w"></i>cycle the source cannot reach</span>
+      </div>
+      <div class="narration" id="narration" aria-live="polite"></div>
+      <div class="controls">
+        <button class="btn" id="back" type="button">Back</button>
+        <button class="btn primary" id="next" type="button">Next</button>
+        <button class="btn" id="play" type="button">Play</button>
+        <button class="btn" id="restart" type="button">Restart</button>
+        <input class="scrub" id="scrub" type="range" min="0" max="0" value="0" aria-label="Step">
+        <span class="count" id="count"></span>
+      </div>
+    </section>
+
+    <div class="side">
+      <section class="panel" aria-label="Status">
+        <h2>Status</h2>
+        <span class="tag run" id="tag">Ready</span>
+        <p class="status-text" id="statusText"></p>
+      </section>
+      <section class="panel" aria-label="Passes">
+        <h2>Passes</h2>
+        <div class="passes" id="passes"></div>
+      </section>
+      <section class="panel" aria-label="Distances">
+        <h2>Distances</h2>
+        <table class="dist">
+          <thead><tr><th>Node</th><th>d</th><th>Parent</th></tr></thead>
+          <tbody id="dist"></tbody>
+        </table>
+      </section>
+      <section class="panel" aria-label="Edge order">
+        <h2>Edge order</h2>
+        <div class="elist" id="elist"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var PRESETS = [
+    { id: 'ok', label: 'No negative cycle', src: 0,
+      nodes: [{ n: 'A', x: 80, y: 180 }, { n: 'B', x: 280, y: 75 }, { n: 'C', x: 280, y: 290 }, { n: 'D', x: 530, y: 180 }],
+      edges: [[0, 1, 4], [0, 2, 5], [1, 2, -3], [1, 3, 6], [2, 3, 2]],
+      blurb: 'One negative edge (B→C) but no negative cycle, so the check pass finds nothing.' },
+    { id: 'cycle', label: 'Negative cycle', src: 0,
+      nodes: [{ n: 'S', x: 80, y: 200 }, { n: 'A', x: 250, y: 90 }, { n: 'B', x: 490, y: 90 }, { n: 'C', x: 370, y: 290 }],
+      edges: [[0, 1, 1], [1, 2, 2], [2, 3, -4], [3, 1, 1]],
+      blurb: 'A→B→C→A adds up to −1, so every lap makes the distances smaller again.' },
+    { id: 'undirected', label: 'Undirected −2 edge', src: 0,
+      nodes: [{ n: 'A', x: 170, y: 180 }, { n: 'B', x: 470, y: 180 }],
+      edges: [[0, 1, -2], [1, 0, -2]],
+      blurb: 'An undirected edge of weight −2 is stored as A→B and B→A. That pair is already a negative cycle.' },
+    { id: 'hidden', label: 'Cycle the source cannot reach', src: 0,
+      nodes: [{ n: 'S', x: 90, y: 100 }, { n: 'T', x: 340, y: 100 }, { n: 'X', x: 190, y: 290 }, { n: 'Y', x: 500, y: 290 }],
+      edges: [[0, 1, 3], [2, 3, -2], [3, 2, 1]], hidden: [2, 3],
+      blurb: 'X↔Y is a negative cycle, but S cannot reach it, so the check pass stays quiet.' }
+  ];
+
+  var R = 24;
+  var state = { p: 1, step: 0, steps: [], timer: null };
+
+  function el(id) { return document.getElementById(id); }
+  function f(n) { return n === Infinity ? '∞' : (n < 0 ? '−' + (-n) : String(n)); }
+  function fw(n) { return n < 0 ? '(' + f(n) + ')' : f(n); }
+
+  function simulate(p) {
+    var V = p.nodes.length, E = p.edges;
+    var nm = function (i) { return p.nodes[i].n; };
+    var dist = []; var par = [];
+    for (var i = 0; i < V; i++) { dist.push(Infinity); par.push(-1); }
+    dist[p.src] = 0;
+    var steps = [];
+    function snap(o) {
+      var base = { dist: dist.slice(), par: par.slice(), pass: 0, edge: -1, changed: -1, anchor: -1, cycle: [] };
+      for (var k in o) base[k] = o[k];
+      steps.push(base);
+    }
+    snap({ kind: 'init', text: 'Set <code>d[' + nm(p.src) + '] = 0</code> and every other distance to ∞. No parents yet.' });
+
+    for (var pass = 1; pass < V; pass++) {
+      for (var ei = 0; ei < E.length; ei++) {
+        var u = E[ei][0], v = E[ei][1], w = E[ei][2];
+        var lab = '<b>' + nm(u) + '→' + nm(v) + '</b>';
+        if (dist[u] === Infinity) {
+          snap({ kind: 'skip', pass: pass, edge: ei, text: lab + ': <code>d[' + nm(u) + '] = ∞</code>, so there is nothing to relax.' });
+          continue;
+        }
+        var c = dist[u] + w, old = dist[v];
+        if (c < old) {
+          dist[v] = c; par[v] = u;
+          snap({ kind: 'relax', pass: pass, edge: ei, changed: v, text: lab + ': <code>' + f(dist[u]) + ' + ' + fw(w) + ' = ' + f(c) + ' &lt; ' + f(old) + '</code>, so set <code>d[' + nm(v) + '] = ' + f(c) + '</code>.' });
+        } else {
+          snap({ kind: 'keep', pass: pass, edge: ei, text: lab + ': <code>' + f(dist[u]) + ' + ' + fw(w) + ' = ' + f(c) + ' &ge; ' + f(old) + '</code>, no change.' });
+        }
+      }
+    }
+
+    var hit = -1;
+    for (var ci = 0; ci < E.length; ci++) {
+      var cu = E[ci][0], cv = E[ci][1], cw = E[ci][2];
+      var clab = '<b>' + nm(cu) + '→' + nm(cv) + '</b>';
+      if (dist[cu] === Infinity) {
+        snap({ kind: 'check', pass: V, edge: ci, text: clab + ': <code>d[' + nm(cu) + '] = ∞</code>, skipped.' });
+        continue;
+      }
+      var cc = dist[cu] + cw, cold = dist[cv];
+      if (cc < cold) {
+        dist[cv] = cc; par[cv] = cu; hit = ci;
+        snap({ kind: 'violation', pass: V, edge: ci, changed: cv, text: clab + ': <code>' + f(dist[cu]) + ' + ' + fw(cw) + ' = ' + f(cc) + ' &lt; ' + f(cold) + '</code>. After V−1 passes this cannot happen, so a negative cycle exists.' });
+        break;
+      }
+      snap({ kind: 'check', pass: V, edge: ci, text: clab + ': <code>' + f(dist[cu]) + ' + ' + fw(cw) + ' = ' + f(cc) + ' &ge; ' + f(cold) + '</code>, no improvement.' });
+    }
+
+    if (hit >= 0) {
+      var tv = E[hit][1], x = tv;
+      for (var k = 0; k < V; k++) x = par[x];
+      snap({ kind: 'walk', pass: V, edge: hit, anchor: x, text: 'Follow <code>parent</code> back ' + V + ' times from <b>' + nm(tv) + '</b>. That lands on <b>' + nm(x) + '</b>, which is on the cycle.' });
+      var cyc = []; var y = x;
+      do { cyc.push(y); y = par[y]; } while (y !== x);
+      cyc.reverse();
+      var tot = 0;
+      for (var j = 0; j < cyc.length; j++) {
+        var a = cyc[j], b = cyc[(j + 1) % cyc.length];
+        for (var q = 0; q < E.length; q++) if (E[q][0] === a && E[q][1] === b) { tot += E[q][2]; break; }
+      }
+      var path = cyc.concat([cyc[0]]).map(nm).join(' → ');
+      snap({ kind: 'cycle', pass: V, anchor: x, cycle: cyc, text: 'Keep following <code>parent</code> until you are back at <b>' + nm(x) + '</b>. Cycle: <b>' + path + '</b>. Its edges add up to <code>' + f(tot) + '</code>, so each lap makes it cheaper.' });
+    } else {
+      var extra = '';
+      if (p.hidden) {
+        var ht = 0;
+        for (var h = 0; h < E.length; h++) if (p.hidden.indexOf(E[h][0]) >= 0 && p.hidden.indexOf(E[h][1]) >= 0) ht += E[h][2];
+        extra = ' A negative cycle (' + nm(p.hidden[0]) + ' ↔ ' + nm(p.hidden[1]) + ', total <code>' + f(ht) + '</code>) does exist, but ' + nm(p.src) + ' cannot reach it, so it is never seen. To catch it, start every distance at 0.';
+      }
+      snap({ kind: 'clean', pass: V, text: 'The check pass changed nothing, so the distances are final.' + extra });
+    }
+    return steps;
+  }
+
+  function norm(x, y) { var l = Math.hypot(x, y) || 1; return [x / l, y / l]; }
+
+  function geom(p, e) {
+    var u = e[0], v = e[1], a = p.nodes[u], b = p.nodes[v];
+    var rev = p.edges.some(function (z) { return z[0] === v && z[1] === u; });
+    var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
+    var nx = -uy, ny = ux, off = rev ? 44 : 0;
+    var cx = (a.x + b.x) / 2 + nx * off, cy = (a.y + b.y) / 2 + ny * off;
+    var n0 = norm(cx - a.x, cy - a.y), n1 = norm(b.x - cx, b.y - cy);
+    var sx = a.x + n0[0] * (R + 3), sy = a.y + n0[1] * (R + 3);
+    var tx = b.x - n1[0] * (R + 3), ty = b.y - n1[1] * (R + 3);
+    var ex = tx - n1[0] * 9, ey = ty - n1[1] * 9;
+    var d = 'M' + sx.toFixed(1) + ' ' + sy.toFixed(1) + 'Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + ey.toFixed(1);
+    var px = -n1[1], py = n1[0];
+    var arrow = tx.toFixed(1) + ',' + ty.toFixed(1) + ' ' + (ex + px * 5).toFixed(1) + ',' + (ey + py * 5).toFixed(1) + ' ' + (ex - px * 5).toFixed(1) + ',' + (ey - py * 5).toFixed(1);
+    var mx = 0.25 * sx + 0.5 * cx + 0.25 * ex, my = 0.25 * sy + 0.5 * cy + 0.25 * ey;
+    var side = off ? 1 : -1;
+    return { d: d, arrow: arrow, lx: mx + nx * 14 * side, ly: my + ny * 14 * side };
+  }
+
+  function renderGraph(p, s) {
+    var cyc = {}, hid = {}, i;
+    if (s.cycle.length) {
+      for (i = 0; i < s.cycle.length; i++) {
+        var u = s.cycle[i], v = s.cycle[(i + 1) % s.cycle.length];
+        for (var k = 0; k < p.edges.length; k++) if (p.edges[k][0] === u && p.edges[k][1] === v) cyc[k] = true;
+      }
+    }
+    if (p.hidden) {
+      for (i = 0; i < p.edges.length; i++) if (p.hidden.indexOf(p.edges[i][0]) >= 0 && p.hidden.indexOf(p.edges[i][1]) >= 0) hid[i] = true;
+    }
+    var out = '';
+    p.edges.forEach(function (e, idx) {
+      var g = geom(p, e), cls = '';
+      if (cyc[idx]) cls = 'bad dash';
+      else if (idx === s.edge) cls = s.kind === 'violation' || s.kind === 'walk' ? 'bad' : (s.kind === 'relax' ? 'up' : 'cur');
+      else if (hid[idx]) cls = 'hid';
+      var ac = cls.split(' ')[0];
+      out += '<path class="edge ' + cls + '" d="' + g.d + '"/><polygon class="arrow ' + ac + '" points="' + g.arrow + '"/>';
+      out += '<text class="wt' + (e[2] < 0 ? ' neg' : '') + '" x="' + g.lx.toFixed(1) + '" y="' + g.ly.toFixed(1) + '">' + f(e[2]) + '</text>';
+    });
+    p.nodes.forEach(function (n, idx) {
+      var cls = '';
+      if (idx === p.src) cls += ' src';
+      if (p.hidden && p.hidden.indexOf(idx) >= 0) cls += ' hid';
+      if (s.kind === 'relax' && idx === s.changed) cls += ' up';
+      if (s.cycle.indexOf(idx) >= 0 || ((s.kind === 'violation') && idx === s.changed) || idx === s.anchor) cls += ' bad';
+      var changed = (s.kind === 'relax' || s.kind === 'violation') && idx === s.changed;
+      out += '<circle class="node' + cls + '" cx="' + n.x + '" cy="' + n.y + '" r="' + R + '"/>';
+      out += '<text class="nm" x="' + n.x + '" y="' + n.y + '">' + n.n + '</text>';
+      out += '<text class="dv' + (changed ? ' ch' : '') + '" x="' + n.x + '" y="' + (n.y + R + 18) + '">d=' + f(s.dist[idx]) + '</text>';
+    });
+    el('graph').innerHTML = out;
+  }
+
+  function statusFor(p, s) {
+    var V = p.nodes.length;
+    switch (s.kind) {
+      case 'init': return ['Ready', 'run', 'Run ' + (V - 1) + ' relaxation pass' + (V - 1 > 1 ? 'es' : '') + ', then one check pass.'];
+      case 'relax': case 'keep': case 'skip': return ['Pass ' + s.pass + ' of ' + (V - 1), 'run', 'Relax every edge once, in the order listed.'];
+      case 'check': return ['Check pass', 'run', 'If any edge still improves a distance, there is a negative cycle.'];
+      case 'violation': return ['Edge still improves', 'bad', 'Negative cycle detected.'];
+      case 'walk': return ['Locating the cycle', 'bad', 'Walking the parent pointers.'];
+      case 'cycle': return ['Negative cycle found', 'bad', 'Distances along this cycle have no lower limit (−∞).'];
+      default: return p.hidden ? ['Nothing detected', 'warn', 'A negative cycle exists but is not reachable from the source.'] : ['No negative cycle', 'good', 'Every distance is final.'];
+    }
+  }
+
+  function renderSide(p, s) {
+    var V = p.nodes.length, st = statusFor(p, s);
+    var tag = el('tag'); tag.textContent = st[0]; tag.className = 'tag ' + st[1];
+    el('statusText').textContent = st[2];
+
+    var phase = 0;
+    if (s.kind === 'relax' || s.kind === 'keep' || s.kind === 'skip') phase = s.pass;
+    else if (s.kind !== 'init') phase = V;
+    var ps = '';
+    for (var n = 1; n <= V; n++) {
+      var label = n < V ? 'Pass ' + n : 'Check';
+      var cls = 'pp';
+      if (n < phase) cls += ' done';
+      else if (n === phase) {
+        if (n === V && s.kind === 'clean') cls += p.hidden ? ' done' : ' good';
+        else if (n === V && (s.kind === 'violation' || s.kind === 'walk' || s.kind === 'cycle')) cls += ' bad';
+        else cls += ' on';
+      }
+      ps += '<span class="' + cls + '">' + label + '</span>';
+    }
+    el('passes').innerHTML = ps;
+
+    var rows = '';
+    p.nodes.forEach(function (nd, i) {
+      var cls = '';
+      if (s.cycle.indexOf(i) >= 0) cls = 'cyc';
+      else if (i === s.changed) cls = 'ch';
+      rows += '<tr class="' + cls + '"><td>' + nd.n + (i === p.src ? '<span class="srcb">source</span>' : '') + '</td><td>' + f(s.dist[i]) + '</td><td>' + (s.par[i] >= 0 ? p.nodes[s.par[i]].n : '–') + '</td></tr>';
+    });
+    el('dist').innerHTML = rows;
+
+    var es = '';
+    p.edges.forEach(function (e, i) {
+      var cls = 'el' + (e[2] < 0 ? ' neg' : '');
+      if (i === s.edge) cls += s.kind === 'relax' ? ' up' : (s.kind === 'violation' || s.kind === 'walk' ? ' bad' : ' cur');
+      es += '<span class="' + cls + '">' + p.nodes[e[0]].n + '→' + p.nodes[e[1]].n + ' <b>' + f(e[2]) + '</b></span>';
+    });
+    el('elist').innerHTML = es;
+  }
+
+  function render() {
+    var p = PRESETS[state.p], s = state.steps[state.step], last = state.steps.length - 1;
+    renderGraph(p, s);
+    renderSide(p, s);
+    var nar = el('narration');
+    nar.innerHTML = s.text;
+    nar.className = 'narration' + (s.kind === 'violation' || s.kind === 'walk' || s.kind === 'cycle' ? ' bad' : '');
+    el('count').textContent = 'Step ' + (state.step + 1) + ' / ' + (last + 1);
+    el('scrub').max = String(last);
+    el('scrub').value = String(state.step);
+    el('back').disabled = state.step === 0;
+    el('next').disabled = state.step === last;
+    el('play').textContent = state.timer ? 'Pause' : 'Play';
+    el('graph').setAttribute('aria-label', 'Graph with ' + p.nodes.length + ' nodes and ' + p.edges.length + ' edges. ' + p.blurb);
+  }
+
+  function stop() { if (state.timer) { clearInterval(state.timer); state.timer = null; } }
+  function go(n) {
+    state.step = Math.max(0, Math.min(state.steps.length - 1, n));
+    if (state.step === state.steps.length - 1) stop();
+    render();
+  }
+
+  function loadPreset(i, startAt) {
+    stop();
+    state.p = i;
+    state.steps = simulate(PRESETS[i]);
+    el('blurb').textContent = PRESETS[i].blurb;
+    var btns = el('presets').children;
+    for (var k = 0; k < btns.length; k++) btns[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
+    state.step = 0;
+    if (startAt === 'violation') {
+      for (var j = 0; j < state.steps.length; j++) if (state.steps[j].kind === 'violation') { state.step = j; break; }
+    }
+    render();
+  }
+
+  var pres = '';
+  PRESETS.forEach(function (p, i) { pres += '<button class="preset" type="button" data-i="' + i + '" aria-pressed="false">' + p.label + '</button>'; });
+  el('presets').innerHTML = pres;
+  el('presets').addEventListener('click', function (e) {
+    var b = e.target.closest('.preset');
+    if (b) loadPreset(Number(b.getAttribute('data-i')));
+  });
+  el('next').addEventListener('click', function () { stop(); go(state.step + 1); });
+  el('back').addEventListener('click', function () { stop(); go(state.step - 1); });
+  el('restart').addEventListener('click', function () { stop(); go(0); });
+  el('scrub').addEventListener('input', function (e) { stop(); go(Number(e.target.value)); });
+  el('play').addEventListener('click', function () {
+    if (state.timer) { stop(); render(); return; }
+    if (state.step === state.steps.length - 1) state.step = 0;
+    state.timer = setInterval(function () { go(state.step + 1); }, 900);
+    render();
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target && e.target.tagName;
+    if (t === 'INPUT' || t === 'TEXTAREA' || t === 'SELECT') return;
+    if (e.key === 'ArrowRight') { stop(); go(state.step + 1); }
+    if (e.key === 'ArrowLeft') { stop(); go(state.step - 1); }
+  });
+
+  loadPreset(1, 'violation');
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,697 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>One-Pass Tree Traversals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: judge-style split. Problem + learning tabs on the left, editor + testcases on the right; stacks on phones. */
+:root{
+  --bg:#f3f4f7; --panel:#ffffff; --sunk:#eceef3; --line:#dcdfe6; --line-strong:#b9bfcb;
+  --fg:#191c23; --muted:#5a6271; --accent:#2b54c4; --accent-soft:#e3e9fb;
+  --pre:#6b4ed6; --pre-soft:#ece7fd; --in:#0d8573; --in-soft:#dcf3ee; --post:#b8620f; --post-soft:#fbecd9;
+  --ok:#1a7f45; --ok-soft:#ddf3e5; --bad:#c2352b; --bad-soft:#fbe3e1;
+  --kw:#8a3fb8; --str:#1a7f45; --num:#b8620f; --com:#7d8595; --ty:#2b54c4;
+  --ui:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#101216; --panel:#181b21; --sunk:#0d0f13; --line:#2a2f39; --line-strong:#454c5a;
+  --fg:#e5e8ee; --muted:#98a1b1; --accent:#8aa5ff; --accent-soft:#1f2740;
+  --pre:#a891ff; --pre-soft:#2a2346; --in:#43c9b5; --in-soft:#14332e; --post:#f2a453; --post-soft:#3a2a16;
+  --ok:#4fd18a; --ok-soft:#14301f; --bad:#ff7a6e; --bad-soft:#3b1a17;
+  --kw:#d199ff; --str:#7fdc9f; --num:#f2a453; --com:#7c8597; --ty:#8aa5ff; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#101216; --panel:#181b21; --sunk:#0d0f13; --line:#2a2f39; --line-strong:#454c5a;
+  --fg:#e5e8ee; --muted:#98a1b1; --accent:#8aa5ff; --accent-soft:#1f2740;
+  --pre:#a891ff; --pre-soft:#2a2346; --in:#43c9b5; --in-soft:#14332e; --post:#f2a453; --post-soft:#3a2a16;
+  --ok:#4fd18a; --ok-soft:#14301f; --bad:#ff7a6e; --bad-soft:#3b1a17;
+  --kw:#d199ff; --str:#7fdc9f; --num:#f2a453; --com:#7c8597; --ty:#8aa5ff; color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:14px;line-height:1.55;display:flex;flex-direction:column;
+  padding-left:max(12px, env(safe-area-inset-left,0px));padding-right:max(12px, env(safe-area-inset-right,0px));padding-block:10px}
+@media (max-width:600px){ body{padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px))} }
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,.mono{font-family:var(--mono);font-size:.92em}
+
+header.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:10px}
+.crumb{font-size:12px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex:1;min-width:0}
+h1{font-size:19px;margin:0;font-weight:700;text-wrap:balance}
+.chip{font-size:12px;padding:2px 9px;border-radius:999px;background:var(--sunk);color:var(--muted);font-weight:500;white-space:nowrap}
+.chip.med{background:var(--post-soft);color:var(--post);font-weight:600}
+.solved{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 11px;font-size:13px;font-weight:500}
+.solved[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.solved .box{width:13px;height:13px;border-radius:3px;border:1.5px solid currentColor;display:grid;place-items:center;font-size:10px;line-height:1}
+
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:10px}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.right{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+@media (max-width:960px){
+  html,body{height:auto}
+  main{grid-template-columns:minmax(0,1fr)}
+  .pane{max-height:none}
+  .left .pane-body{max-height:none}
+}
+
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:6px 6px 0;background:var(--sunk);overflow-x:auto;flex-shrink:0}
+.tab{border:0;background:transparent;padding:7px 12px 8px;border-radius:7px 7px 0 0;font-size:13px;font-weight:500;color:var(--muted);white-space:nowrap}
+.tab[aria-selected="true"]{background:var(--panel);color:var(--fg);box-shadow:0 -2px 0 var(--accent) inset}
+.pane-body{overflow:auto;padding:16px 18px 22px;flex:1;min-height:0}
+.pane-body h2{font-size:15px;margin:20px 0 8px}
+.pane-body h2:first-child{margin-top:0}
+.pane-body p{margin:0 0 10px;max-width:68ch}
+.pane-body ul{margin:0 0 10px;padding-left:20px}
+.ex{background:var(--sunk);border-radius:8px;padding:10px 12px;font-family:var(--mono);font-size:12.5px;line-height:1.7;margin:0 0 12px;overflow-x:auto;white-space:pre}
+.ex b{font-family:var(--ui);font-size:13px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:6px 0 12px;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot.pre{background:var(--pre)} .dot.in{background:var(--in)} .dot.post{background:var(--post)}
+
+table.states{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0 14px}
+.states th,.states td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+.states th{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.st{display:inline-block;font-family:var(--mono);font-weight:600;font-size:12px;padding:1px 7px;border-radius:5px}
+.st.s1{background:var(--pre-soft);color:var(--pre)} .st.s2{background:var(--in-soft);color:var(--in)} .st.s3{background:var(--post-soft);color:var(--post)}
+.tablewrap{overflow-x:auto}
+
+details.hint{border:1px solid var(--line);border-radius:8px;margin-bottom:8px}
+details.hint summary{padding:10px 12px;cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between}
+details.hint summary::after{content:"Show";font-weight:500;color:var(--accent);font-size:12px}
+details.hint[open] summary::after{content:"Hide"}
+details.hint div{padding:0 12px 12px;color:var(--fg)}
+
+.seg{display:inline-flex;background:var(--sunk);border-radius:8px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:4px 12px;border-radius:6px;font-size:13px;font-weight:500;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+
+pre.code{background:var(--sunk);border-radius:8px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.6;overflow-x:auto;margin:8px 0 14px;tab-size:4}
+.tok-k{color:var(--kw)} .tok-s{color:var(--str)} .tok-n{color:var(--num)} .tok-c{color:var(--com);font-style:italic} .tok-t{color:var(--ty)}
+.cx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.cx div{background:var(--sunk);border-radius:8px;padding:10px 12px}
+.cx small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.cx strong{font-family:var(--mono);font-size:15px}
+
+/* editor */
+.editor-pane{flex:1.4;min-height:340px}
+.toolbar{display:flex;align-items:center;gap:8px;padding:7px 8px;border-bottom:1px solid var(--line);background:var(--sunk);flex-wrap:wrap;flex-shrink:0}
+.toolbar .spacer{flex:1}
+.ghost{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:4px 10px;font-size:12.5px;font-weight:500}
+.ghost:hover{border-color:var(--line-strong)}
+.primary{border:0;background:var(--accent);color:var(--panel);border-radius:7px;padding:6px 14px;font-size:13px;font-weight:600}
+.edwrap{flex:1;display:flex;min-height:0;position:relative;font-family:var(--mono);font-size:13px;line-height:1.6}
+.gutter{padding:10px 8px 10px 0;text-align:right;color:var(--com);user-select:none;min-width:42px;background:var(--panel);border-right:1px solid var(--line);overflow:hidden;font-variant-numeric:tabular-nums;white-space:pre}
+textarea#code{flex:1;min-width:0;border:0;resize:none;outline:none;background:var(--panel);color:var(--fg);font:inherit;line-height:inherit;padding:10px 12px;tab-size:4;white-space:pre;overflow:auto}
+@media (max-width:960px){ .edwrap{height:360px;flex:none} }
+.ed-foot{font-size:12px;color:var(--muted);padding:6px 12px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;flex-shrink:0}
+
+.test-pane{flex:1;min-height:260px}
+.test-body{padding:12px 14px 16px;overflow:auto;flex:1;min-height:0}
+.casebar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.case{border:1px solid var(--line);background:var(--panel);border-radius:7px;padding:3px 11px;font-size:12.5px;font-weight:500;color:var(--muted)}
+.case[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+label.lbl{display:block;font-size:12px;color:var(--muted);font-weight:600;margin:0 0 4px}
+input.field,textarea.field{width:100%;box-sizing:border-box;background:var(--sunk);border:1px solid var(--line);border-radius:7px;padding:8px 10px;font-family:var(--mono);font-size:13px;color:var(--fg)}
+textarea.field{min-height:64px;resize:vertical}
+.out{background:var(--sunk);border-radius:7px;padding:8px 10px;font-family:var(--mono);font-size:13px;margin:4px 0 10px;overflow-x:auto;white-space:pre}
+.err{color:var(--bad);font-size:12.5px;margin:4px 0 8px}
+.rowline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px}
+.verdict{border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px}
+.verdict.ok{background:var(--ok-soft);color:var(--ok)}
+.verdict.bad{background:var(--bad-soft);color:var(--bad)}
+.verdict strong{font-size:15px;display:block;margin-bottom:2px}
+.verdict .mono{color:var(--fg);display:block;margin-top:4px;white-space:pre-wrap}
+
+/* visualizer */
+.viz-ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.viz-ctl .count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-left:auto}
+.treebox{background:var(--sunk);border-radius:8px;overflow-x:auto;padding:6px}
+.treebox svg{display:block;margin:0 auto;max-width:none}
+.treebox line{stroke:var(--line-strong);stroke-width:1.5}
+.treebox circle{fill:var(--panel);stroke:var(--line-strong);stroke-width:1.5}
+.treebox circle.v1{fill:var(--pre-soft);stroke:var(--pre)}
+.treebox circle.v2{fill:var(--in-soft);stroke:var(--in)}
+.treebox circle.v3{fill:var(--post-soft);stroke:var(--post)}
+.treebox circle.cur{stroke-width:3.5}
+.treebox text{fill:var(--fg);font-family:var(--mono);font-size:12px;font-weight:600;text-anchor:middle;dominant-baseline:central}
+.action{margin:10px 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:0 7px 7px 0;font-size:13px;min-height:42px}
+.viz-grid{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px}
+@media (max-width:520px){ .viz-grid{grid-template-columns:minmax(0,1fr)} }
+.outs{display:flex;flex-direction:column;gap:8px}
+.outs .row{display:flex;gap:8px;align-items:center;min-width:0}
+.outs .name{width:74px;flex-shrink:0;font-size:12px;font-weight:600}
+.outs .vals{display:flex;gap:4px;flex-wrap:wrap;min-width:0}
+.val{font-family:var(--mono);font-size:12px;font-weight:600;padding:2px 7px;border-radius:5px}
+.r-pre .name{color:var(--pre)} .r-pre .val{background:var(--pre-soft);color:var(--pre)}
+.r-in .name{color:var(--in)} .r-in .val{background:var(--in-soft);color:var(--in)}
+.r-post .name{color:var(--post)} .r-post .val{background:var(--post-soft);color:var(--post)}
+.stackcol h3{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 6px}
+.stack{display:flex;flex-direction:column;gap:4px;border:1px dashed var(--line-strong);border-radius:7px;padding:6px;min-height:40px}
+.stack .item{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:5px;padding:3px 8px;font-family:var(--mono);font-size:12px}
+.stack .item:first-child{border-color:var(--accent)}
+.stack .empty{color:var(--muted);font-size:12px;text-align:center;padding:6px}
+.hidden{display:none}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+
+<header class="top">
+  <div class="title-row">
+    <div style="min-width:0">
+      <div class="crumb">Striver · Binary Trees</div>
+      <h1>Preorder, Inorder and Postorder in One Traversal</h1>
+    </div>
+    <span class="chip med">Medium</span>
+    <span class="chip">Binary Tree</span>
+    <span class="chip">Stack</span>
+    <span class="chip">DFS</span>
+  </div>
+  <button class="solved" id="solvedBtn" aria-pressed="false"><span class="box" id="solvedBox"></span><span id="solvedTxt">Mark solved</span></button>
+</header>
+
+<main>
+  <section class="pane left">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="desc">Description</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="hints">Hints</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="viz">Visualizer</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="sol">Solution</button>
+    </div>
+
+    <div class="pane-body" id="tab-desc">
+<p>You get the <code>root</code> of a binary tree. Walk the tree <b>once</b>, and in that one walk collect three lists of its values. Return them together as <code>[preorder, inorder, postorder]</code>.</p>
+<p>Walking the tree three times, once per list, is not allowed.</p>
+<div class="legend"><span><i class="dot pre"></i>Preorder: node, left, right</span><span><i class="dot in"></i>Inorder: left, node, right</span><span><i class="dot post"></i>Postorder: left, right, node</span></div>
+<h2>Picture</h2>
+<svg viewBox="0 0 300 190" style="width:300px;max-width:100%;display:block" role="img" aria-label="Tree: 1 has children 2 and 3. 2 has children 4 and 5. 3 has only a right child, 6."><g fill="none" stroke="currentColor" stroke-width="2"><path d="M150 25L85 90M150 25L215 90M85 90L45 160M85 90L125 160M215 90L255 160" opacity=".45"/></g><g fill="var(--surface,Canvas)" stroke="currentColor" stroke-width="2"><circle cx="150" cy="25" r="18"/><circle cx="85" cy="90" r="18"/><circle cx="215" cy="90" r="18"/><circle cx="45" cy="160" r="18"/><circle cx="125" cy="160" r="18"/><circle cx="255" cy="160" r="18"/></g><g fill="currentColor" font-size="15" text-anchor="middle"><text x="150" y="30">1</text><text x="85" y="95">2</text><text x="215" y="95">3</text><text x="45" y="165">4</text><text x="125" y="165">5</text><text x="255" y="165">6</text></g></svg>
+<h2>Examples</h2>
+<div class="ex"><b>The tree above:</b> [1,2,3,4,5,null,6]
+[[1,2,4,5,3,6],[4,2,5,1,3,6],[4,5,2,6,3,1]]</div>
+<div class="ex"><b>A bent chain:</b> [1,null,2,3]
+[[1,2,3],[1,3,2],[3,2,1]]</div>
+<div class="ex"><b>No tree:</b> []
+[[],[],[]]</div>
+<h2>Limits</h2><ul><li>0 to 100,000 nodes, with values from -100,000 to 100,000</li><li>Trees are written level by level, with <code>null</code> where a child is missing</li></ul>
+<h2>Next challenge</h2><p>Do it without recursion: one stack, three visits per node.</p>
+
+</div>
+
+    <div class="pane-body hidden" id="tab-hints">
+      <details class="hint"><summary>Hint 1</summary><div><p>Think about the recursive DFS. Every node is "visited" at three moments: before its left subtree, between its subtrees, and after its right subtree. Those three moments are exactly preorder, inorder and postorder.</p></div></details>
+      <details class="hint"><summary>Hint 2</summary><div><p>In an iterative version, the stack has to remember which of those three moments comes next for each node. Store a pair: the node and a number from 1 to 3.</p></div></details>
+      <details class="hint"><summary>Hint 3</summary><div><p>A node only leaves the stack at its third visit. At visits 1 and 2, update its number in place and push one child on top of it.</p></div></details>
+      <details class="hint"><summary>Hint 4 (C only)</summary><div><p>In C you build the answer yourself: three malloced arrays, <code>*returnSize = 3</code>, and a malloced <code>*returnColumnSizes</code> with one length per array. Use <code>(*returnColumnSizes)[k]++</code>, with the parentheses.</p></div></details>
+    </div>
+
+    <div class="pane-body hidden" id="tab-viz">
+      <p style="color:var(--muted)">Steps through the single-stack algorithm on the tree from the current testcase. Change the testcase on the right to try your own tree.</p>
+      <div class="viz-ctl">
+        <button class="ghost" id="vFirst">Reset</button>
+        <button class="ghost" id="vPrev">Back</button>
+        <button class="primary" id="vPlay">Play</button>
+        <button class="ghost" id="vNext">Step</button>
+        <span class="count" id="vCount"></span>
+      </div>
+      <div class="treebox" id="treebox"></div>
+      <div class="action" id="vAction"></div>
+      <div class="viz-grid">
+        <div class="outs">
+          <div class="row r-pre"><span class="name">Preorder</span><div class="vals" id="oPre"></div></div>
+          <div class="row r-in"><span class="name">Inorder</span><div class="vals" id="oIn"></div></div>
+          <div class="row r-post"><span class="name">Postorder</span><div class="vals" id="oPost"></div></div>
+        </div>
+        <div class="stackcol"><h3>Stack (top first)</h3><div class="stack" id="vStack"></div></div>
+      </div>
+    </div>
+
+    <div class="pane-body hidden" id="tab-sol">
+      <h2>Approach: one stack with visit states</h2>
+      <p>Push each node with a state number that says which visit comes next. Look at the top of the stack every iteration and act on its state:</p>
+      <div class="tablewrap"><table class="states">
+        <tr><th>State</th><th>Add value to</th><th>Then</th></tr>
+        <tr><td><span class="st s1">1</span></td><td>preorder</td><td>Set state to 2. Push left child with state 1.</td></tr>
+        <tr><td><span class="st s2">2</span></td><td>inorder</td><td>Set state to 3. Push right child with state 1.</td></tr>
+        <tr><td><span class="st s3">3</span></td><td>postorder</td><td>Pop the node. It's finished.</td></tr>
+      </table></div>
+      <p>The node stays on the stack under its children, so after a whole subtree finishes, it's back on top with the next state. This is the recursive call stack, written out by hand.</p>
+      <div class="cx"><div><small>Time</small><strong>O(n)</strong></div><div><small>Space</small><strong>O(h)</strong></div></div>
+      <p style="color:var(--muted);font-size:13px">Each node is pushed once and visited three times. The stack holds at most one path from root to leaf, so its size is the tree height h (n for a skewed tree).</p>
+      <div class="rowline" style="justify-content:space-between">
+        <div class="seg" id="solLang"></div>
+        <button class="ghost" id="copySol">Copy</button>
+      </div>
+      <pre class="code" id="solCode"></pre>
+      <h2>Recursive version</h2>
+      <p>Same idea using the call stack. Add the node to a different list at each of the three moments:</p>
+      <pre class="code" id="recCode"></pre>
+    </div>
+  </section>
+
+  <div class="right">
+    <section class="pane editor-pane">
+      <div class="toolbar">
+        <div class="seg" id="edLang"></div>
+        <span class="spacer"></span>
+        <button class="ghost" id="resetBtn">Reset to template</button>
+        <button class="ghost" id="copyBtn">Copy code</button>
+      </div>
+      <div class="edwrap">
+        <div class="gutter" id="gutter">1</div>
+        <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Code editor"></textarea>
+      </div>
+      <div class="ed-foot"><span id="saveNote">Draft saved in this browser</span><span>Code isn't compiled here. Run it on your judge, then paste the output below to check.</span></div>
+    </section>
+
+    <section class="pane test-pane">
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-ttab="case">Testcase</button>
+        <button class="tab" role="tab" aria-selected="false" data-ttab="check">Check output</button>
+      </div>
+      <div class="test-body" id="ttab-case">
+        <div class="casebar" id="casebar"></div>
+        <label class="lbl" for="tcInput">root</label>
+        <input class="field" id="tcInput" value="[1,2,3,4,5,null,6]">
+        <div class="err" id="tcErr"></div>
+        <label class="lbl">Expected output</label>
+        <div class="out" id="tcExpected"></div>
+        <div class="rowline"><button class="ghost" id="toViz">Step through in Visualizer</button></div>
+      </div>
+      <div class="test-body hidden" id="ttab-check">
+        <label class="lbl" for="userOut">Paste your program's output for the current testcase</label>
+        <textarea class="field" id="userOut" placeholder="[[1,2,4,5,3,6],[4,2,5,1,3,6],[4,5,2,6,3,1]]"></textarea>
+        <div class="rowline"><button class="primary" id="checkBtn">Check</button><span style="font-size:12px;color:var(--muted)" id="checkFor"></span></div>
+        <div id="verdict"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+(function(){
+const store = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
+  set(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+};
+
+/* ---------- code ---------- */
+const TEMPLATES = {
+c:`/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     struct TreeNode *left;
+ *     struct TreeNode *right;
+ * };
+ */
+/**
+ * Return an array of 3 arrays: preorder, inorder, postorder.
+ * Set *returnSize to 3 and store each array's length in *returnColumnSizes.
+ * Note: all returned arrays must be malloced, assume caller calls free().
+ */
+int** treeTraversal(struct TreeNode* root, int* returnSize, int** returnColumnSizes) {
+
+}
+`,
+cpp:`/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ * };
+ */
+class Solution {
+public:
+    // Return {preorder, inorder, postorder}
+    vector<vector<int>> treeTraversal(TreeNode* root) {
+
+    }
+};
+`,
+py:`# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+class Solution:
+    # Return [preorder, inorder, postorder]
+    def treeTraversal(self, root: Optional[TreeNode]) -> List[List[int]]:
+
+`};
+
+const SOLUTIONS = {
+c:`typedef struct {
+    struct TreeNode* node;
+    int state;               // 1 = preorder next, 2 = inorder next, 3 = postorder next
+} Pair;
+
+int** treeTraversal(struct TreeNode* root, int* returnSize, int** returnColumnSizes) {
+    *returnSize = 3;
+    *returnColumnSizes = malloc(3 * sizeof(int));
+    int** res = malloc(3 * sizeof(int*));
+    for (int k = 0; k < 3; k++) {
+        res[k] = malloc(100000 * sizeof(int));
+        (*returnColumnSizes)[k] = 0;
+    }
+    if (root == NULL) return res;
+
+    Pair* stack = malloc(100000 * sizeof(Pair));
+    int top = -1;
+    stack[++top] = (Pair){root, 1};
+
+    while (top >= 0) {
+        Pair* cur = &stack[top];
+        struct TreeNode* node = cur->node;
+
+        if (cur->state == 1) {
+            res[0][(*returnColumnSizes)[0]++] = node->val;   // preorder
+            cur->state = 2;
+            if (node->left) stack[++top] = (Pair){node->left, 1};
+        } else if (cur->state == 2) {
+            res[1][(*returnColumnSizes)[1]++] = node->val;   // inorder
+            cur->state = 3;
+            if (node->right) stack[++top] = (Pair){node->right, 1};
+        } else {
+            res[2][(*returnColumnSizes)[2]++] = node->val;   // postorder
+            top--;
+        }
+    }
+    free(stack);
+    return res;
+}`,
+cpp:`class Solution {
+public:
+    vector<vector<int>> treeTraversal(TreeNode* root) {
+        vector<int> pre, in, post;
+        if (!root) return {pre, in, post};
+
+        stack<pair<TreeNode*, int>> st;     // (node, state)
+        st.push({root, 1});
+
+        while (!st.empty()) {
+            auto& [node, state] = st.top();
+
+            if (state == 1) {
+                pre.push_back(node->val);
+                state = 2;
+                if (node->left) st.push({node->left, 1});
+            } else if (state == 2) {
+                in.push_back(node->val);
+                state = 3;
+                if (node->right) st.push({node->right, 1});
+            } else {
+                post.push_back(node->val);
+                st.pop();
+            }
+        }
+        return {pre, in, post};
+    }
+};`,
+py:`class Solution:
+    def treeTraversal(self, root):
+        pre, ino, post = [], [], []
+        if not root:
+            return [pre, ino, post]
+
+        stack = [[root, 1]]                 # [node, state]
+        while stack:
+            top = stack[-1]
+            node, state = top
+
+            if state == 1:
+                pre.append(node.val)
+                top[1] = 2
+                if node.left:
+                    stack.append([node.left, 1])
+            elif state == 2:
+                ino.append(node.val)
+                top[1] = 3
+                if node.right:
+                    stack.append([node.right, 1])
+            else:
+                post.append(node.val)
+                stack.pop()
+
+        return [pre, ino, post]`};
+
+const RECURSIVE = {
+c:`void dfs(struct TreeNode* node, int** res, int* sizes) {
+    if (node == NULL) return;
+    res[0][sizes[0]++] = node->val;     // first visit: preorder
+    dfs(node->left, res, sizes);
+    res[1][sizes[1]++] = node->val;     // second visit: inorder
+    dfs(node->right, res, sizes);
+    res[2][sizes[2]++] = node->val;     // third visit: postorder
+}
+// call: dfs(root, res, *returnColumnSizes);`,
+cpp:`void dfs(TreeNode* node, vector<int>& pre, vector<int>& in, vector<int>& post) {
+    if (!node) return;
+    pre.push_back(node->val);           // first visit
+    dfs(node->left, pre, in, post);
+    in.push_back(node->val);            // second visit
+    dfs(node->right, pre, in, post);
+    post.push_back(node->val);          // third visit
+}`,
+py:`def dfs(node, pre, ino, post):
+    if not node:
+        return
+    pre.append(node.val)                # first visit
+    dfs(node.left, pre, ino, post)
+    ino.append(node.val)                # second visit
+    dfs(node.right, pre, ino, post)
+    post.append(node.val)               # third visit`};
+
+const LANGS = [["c","C"],["cpp","C++"],["py","Python"]];
+const KW = {
+  c:"int|void|return|if|else|while|for|struct|typedef|sizeof|NULL|break|continue|char|long|const|static|unsigned",
+  cpp:"int|void|return|if|else|while|for|struct|class|public|private|auto|const|nullptr|sizeof|new|delete|vector|stack|pair|queue|bool|true|false|break|continue",
+  py:"def|return|if|elif|else|while|for|in|not|and|or|class|self|None|True|False|import|from|pass|break|continue"
+};
+const TYPES = /^(TreeNode|Pair|Solution|Optional|List)$/;
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function hl(code, lang){
+  const com = lang==="py" ? "#.*$" : "\\/\\/.*$|\\/\\*[\\s\\S]*?\\*\\/";
+  const re = new RegExp("("+com+")|(\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*')|\\b(\\d+)\\b|\\b("+KW[lang]+")\\b|\\b([A-Z][A-Za-z]*)\\b","gm");
+  let out="", last=0, m;
+  while((m=re.exec(code))){
+    out += esc(code.slice(last,m.index));
+    const t = m[0];
+    if(m[1]) out += '<span class="tok-c">'+esc(t)+'</span>';
+    else if(m[2]) out += '<span class="tok-s">'+esc(t)+'</span>';
+    else if(m[3]) out += '<span class="tok-n">'+t+'</span>';
+    else if(m[4]) out += '<span class="tok-k">'+t+'</span>';
+    else if(m[5] && TYPES.test(t)) out += '<span class="tok-t">'+t+'</span>';
+    else out += esc(t);
+    last = re.lastIndex;
+  }
+  return out + esc(code.slice(last));
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function showTab(name){
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===name));
+  ["desc","hints","viz","sol"].forEach(t=>document.getElementById("tab-"+t).classList.toggle("hidden", t!==name));
+  store.set("opt-tab", name);
+}
+document.querySelectorAll("[data-ttab]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-ttab]").forEach(x=>x.setAttribute("aria-selected", x===b));
+  ["case","check"].forEach(t=>document.getElementById("ttab-"+t).classList.toggle("hidden", t!==b.dataset.ttab));
+}));
+
+/* ---------- solved ---------- */
+const solvedBtn = document.getElementById("solvedBtn");
+function paintSolved(on){
+  solvedBtn.setAttribute("aria-pressed", on);
+  document.getElementById("solvedBox").textContent = on ? "✓" : "";
+  document.getElementById("solvedTxt").textContent = on ? "Solved" : "Mark solved";
+}
+paintSolved(store.get("opt-solved")==="1");
+solvedBtn.addEventListener("click",()=>{ const on = solvedBtn.getAttribute("aria-pressed")!=="true"; paintSolved(on); store.set("opt-solved", on?"1":"0"); });
+
+/* ---------- editor ---------- */
+const ta = document.getElementById("code"), gutter = document.getElementById("gutter");
+let lang = store.get("opt-lang") || "c";
+function segment(el, onPick){
+  el.innerHTML = LANGS.map(([k,n])=>`<button data-l="${k}" aria-pressed="false">${n}</button>`).join("");
+  el.addEventListener("click", e=>{ const b=e.target.closest("button"); if(b) onPick(b.dataset.l); });
+}
+function paintSeg(el,l){ el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.l===l)); }
+const edLang = document.getElementById("edLang"), solLang = document.getElementById("solLang");
+segment(edLang, setLang); segment(solLang, setLang);
+function lines(){ const n = ta.value.split("\n").length; let s=""; for(let i=1;i<=n;i++) s += i+"\n"; gutter.textContent = s; }
+function setLang(l){
+  lang = l; store.set("opt-lang", l);
+  ta.value = store.get("opt-draft-"+l) ?? TEMPLATES[l];
+  lines(); paintSeg(edLang,l); paintSeg(solLang,l);
+  document.getElementById("solCode").innerHTML = hl(SOLUTIONS[l], l);
+  document.getElementById("recCode").innerHTML = hl(RECURSIVE[l], l);
+}
+ta.addEventListener("input",()=>{ lines(); const ok = store.set("opt-draft-"+lang, ta.value); document.getElementById("saveNote").textContent = ok ? "Draft saved in this browser" : "Drafts can't be saved in this browser"; });
+ta.addEventListener("scroll",()=>{ gutter.scrollTop = ta.scrollTop; });
+ta.addEventListener("keydown", e=>{
+  if(e.key==="Tab"){ e.preventDefault(); const s=ta.selectionStart, en=ta.selectionEnd; ta.value = ta.value.slice(0,s)+"    "+ta.value.slice(en); ta.selectionStart=ta.selectionEnd=s+4; ta.dispatchEvent(new Event("input")); }
+  else if(e.key==="Enter"){
+    const s=ta.selectionStart, before=ta.value.slice(0,s), lineStart=before.lastIndexOf("\n")+1, cur=before.slice(lineStart);
+    let ind = cur.match(/^\s*/)[0]; if(/[{:]\s*$/.test(cur)) ind += "    ";
+    e.preventDefault(); ta.value = before+"\n"+ind+ta.value.slice(ta.selectionEnd); ta.selectionStart=ta.selectionEnd=s+1+ind.length; ta.dispatchEvent(new Event("input"));
+  }
+});
+let resetArmed=false; const resetBtn=document.getElementById("resetBtn");
+resetBtn.addEventListener("click",()=>{
+  if(!resetArmed){ resetArmed=true; resetBtn.textContent="Click again to erase draft"; setTimeout(()=>{resetArmed=false; resetBtn.textContent="Reset to template";},3000); return; }
+  resetArmed=false; resetBtn.textContent="Reset to template"; ta.value = TEMPLATES[lang]; ta.dispatchEvent(new Event("input"));
+});
+function copy(text, btn){
+  const done = ()=>{ const t=btn.textContent; btn.textContent="Copied"; setTimeout(()=>btn.textContent=t,1200); };
+  try{ navigator.clipboard.writeText(text).then(done, ()=>{ ta.focus(); ta.select(); }); }catch(e){ ta.focus(); ta.select(); }
+}
+document.getElementById("copyBtn").addEventListener("click", e=>copy(ta.value, e.currentTarget));
+document.getElementById("copySol").addEventListener("click", e=>copy(SOLUTIONS[lang], e.currentTarget));
+
+/* ---------- tree logic ---------- */
+function parseTree(str){
+  let s = str.trim();
+  if(s.startsWith("[")) s = s.slice(1); if(s.endsWith("]")) s = s.slice(0,-1);
+  s = s.trim();
+  if(s==="") return {root:null, count:0};
+  const toks = s.split(",").map(t=>t.trim());
+  const vals = toks.map(t=>{
+    if(/^null$/i.test(t)) return null;
+    if(!/^-?\d+$/.test(t)) throw new Error(`"${t}" isn't a number or null. Use a format like [1,2,3,null,4].`);
+    return parseInt(t,10);
+  });
+  if(vals[0]===null) return {root:null, count:0};
+  let id=0; const mk=v=>({val:v,left:null,right:null,id:id++});
+  const root = mk(vals[0]); const q=[root]; let i=1;
+  while(q.length && i<vals.length){
+    const n=q.shift();
+    if(i<vals.length && vals[i]!==null){ n.left=mk(vals[i]); q.push(n.left); } i++;
+    if(i<vals.length && vals[i]!==null){ n.right=mk(vals[i]); q.push(n.right); } i++;
+  }
+  if(i<vals.length && vals.slice(i).some(v=>v!==null)) throw new Error("Some values have no parent. Check the nulls in your input.");
+  return {root, count:id};
+}
+function traverse(root){
+  const pre=[],ino=[],post=[]; if(!root) return [pre,ino,post];
+  const st=[[root,1]];
+  while(st.length){ const t=st[st.length-1], n=t[0];
+    if(t[1]===1){ pre.push(n.val); t[1]=2; if(n.left) st.push([n.left,1]); }
+    else if(t[1]===2){ ino.push(n.val); t[1]=3; if(n.right) st.push([n.right,1]); }
+    else { post.push(n.val); st.pop(); } }
+  return [pre,ino,post];
+}
+const fmt = r => "[" + r.map(a=>"["+a.join(",")+"]").join(",") + "]";
+
+/* ---------- testcases ---------- */
+const CASES = ["[1,2,3,4,5,null,6]","[1,null,2,3]","[]"];
+const casebar=document.getElementById("casebar"), tcInput=document.getElementById("tcInput");
+casebar.innerHTML = CASES.map((c,i)=>`<button class="case" data-c="${i}" aria-pressed="${i===0}">Case ${i+1}</button>`).join("") + `<button class="case" data-c="custom" aria-pressed="false">Custom</button>`;
+casebar.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.c!=="custom") tcInput.value = CASES[+b.dataset.c]; else tcInput.focus();
+  markCase(b.dataset.c); update(); });
+function markCase(c){ casebar.querySelectorAll(".case").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===String(c))); }
+let current = null;
+function update(){
+  const err=document.getElementById("tcErr"), exp=document.getElementById("tcExpected");
+  try{ const t=parseTree(tcInput.value); current=t; err.textContent=""; exp.textContent = fmt(traverse(t.root)); loadViz(t); }
+  catch(e){ current=null; err.textContent=e.message; exp.textContent="—"; }
+  document.getElementById("checkFor").textContent = "Testcase: root = " + tcInput.value.trim();
+}
+tcInput.addEventListener("input",()=>{ const i=CASES.indexOf(tcInput.value.trim()); markCase(i>=0?i:"custom"); update(); });
+document.getElementById("toViz").addEventListener("click",()=>showTab("viz"));
+
+/* ---------- check output ---------- */
+document.getElementById("checkBtn").addEventListener("click",()=>{
+  const v=document.getElementById("verdict");
+  if(!current){ v.innerHTML='<div class="verdict bad"><strong>Fix the testcase first</strong>The current testcase input isn\'t valid.</div>'; return; }
+  const want = traverse(current.root);
+  let got;
+  try{
+    got = JSON.parse(document.getElementById("userOut").value.trim().replace(/\s+/g,""));
+    if(!Array.isArray(got) || got.length!==3 || !got.every(a=>Array.isArray(a))) throw 0;
+  }catch(e){ v.innerHTML='<div class="verdict bad"><strong>Can\'t read that output</strong>Paste three lists in one pair of brackets, like [[1,2],[2,1],[2,1]].</div>'; return; }
+  const names=["Preorder","Inorder","Postorder"];
+  const bad = names.filter((n,k)=> got[k].join(",")!==want[k].join(","));
+  if(!bad.length) v.innerHTML='<div class="verdict ok"><strong>Accepted</strong>All three traversals match for this testcase.</div>';
+  else v.innerHTML='<div class="verdict bad"><strong>Wrong answer</strong>'+bad.join(", ")+' '+(bad.length>1?'don\'t':'doesn\'t')+' match.<span class="mono">Output:   '+esc(fmt(got))+'\nExpected: '+esc(fmt(want))+'</span></div>';
+});
+
+/* ---------- visualizer ---------- */
+let frames=[], fi=0, pos={}, edges=[], nodes=[], timer=null, W=0, H=0;
+function simulate(root){
+  const F=[], pre=[], ino=[], post=[], visits={};
+  const snap=(cur,phase,act,st)=>F.push({cur,phase,act,stack:st.slice().reverse().map(p=>({v:p.n.val,s:p.s})),pre:pre.slice(),ino:ino.slice(),post:post.slice(),visits:Object.assign({},visits)});
+  if(!root){ snap(null,0,"The tree is empty, so all three lists stay empty.",[]); return F; }
+  const st=[{n:root,s:1}];
+  snap(null,0,`Push (${root.val}, state 1). Every node starts in state 1.`,st);
+  while(st.length){
+    const t=st[st.length-1], n=t.n;
+    if(t.s===1){ pre.push(n.val); visits[n.id]=1; t.s=2;
+      let a=`Top is ${n.val} in state 1: add ${n.val} to preorder and change its state to 2. `;
+      if(n.left){ st.push({n:n.left,s:1}); a+=`Push its left child ${n.left.val}.`; } else a+="It has no left child.";
+      snap(n.id,1,a,st);
+    } else if(t.s===2){ ino.push(n.val); visits[n.id]=2; t.s=3;
+      let a=`Top is ${n.val} in state 2: add ${n.val} to inorder and change its state to 3. `;
+      if(n.right){ st.push({n:n.right,s:1}); a+=`Push its right child ${n.right.val}.`; } else a+="It has no right child.";
+      snap(n.id,2,a,st);
+    } else { post.push(n.val); visits[n.id]=3; st.pop();
+      snap(n.id,3,`Top is ${n.val} in state 3: add ${n.val} to postorder and pop it. Both subtrees are done.`,st);
+    }
+  }
+  F.push(Object.assign({},F[F.length-1],{cur:null,phase:0,act:"The stack is empty. All three traversals are complete."}));
+  return F;
+}
+function layout(root){
+  pos={}; edges=[]; nodes=[]; let idx=0, maxD=0;
+  (function walk(n,d){ if(!n) return; walk(n.left,d+1); pos[n.id]={x:24+idx*40,y:24+d*54}; idx++; maxD=Math.max(maxD,d); nodes.push(n); walk(n.right,d+1); })(root,0);
+  nodes.forEach(n=>{ if(n.left) edges.push([n.id,n.left.id]); if(n.right) edges.push([n.id,n.right.id]); });
+  W = Math.max(48, 8+idx*40); H = 48+maxD*54;
+}
+function loadViz(t){
+  stop();
+  const box=document.getElementById("treebox");
+  if(t.count>63){ box.innerHTML='<p style="padding:14px;color:var(--muted);margin:0">This tree has '+t.count+' nodes, too many to draw. Use 63 or fewer to step through it.</p>'; frames=simulate(null); frames[0].act="Tree too large to animate."; fi=0; paint(); return; }
+  layout(t.root); frames=simulate(t.root); fi=0; paint();
+}
+function chips(el,arr){ el.innerHTML = arr.length ? arr.map(v=>`<span class="val">${v}</span>`).join("") : '<span style="color:var(--muted);font-size:12px">empty</span>'; }
+function paint(){
+  const f=frames[fi], box=document.getElementById("treebox");
+  if(nodes.length && !box.querySelector("p")){
+    const phaseColor = ["var(--accent)","var(--pre)","var(--in)","var(--post)"][f.phase];
+    let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Binary tree">`;
+    edges.forEach(([a,b])=>{ s+=`<line x1="${pos[a].x}" y1="${pos[a].y}" x2="${pos[b].x}" y2="${pos[b].y}"/>`; });
+    nodes.forEach(n=>{ const v=f.visits[n.id]||0, cur=f.cur===n.id;
+      s+=`<circle cx="${pos[n.id].x}" cy="${pos[n.id].y}" r="16" class="${v?'v'+v:''}${cur?' cur':''}" ${cur?`style="stroke:${phaseColor}"`:''}/>`;
+      s+=`<text x="${pos[n.id].x}" y="${pos[n.id].y}">${n.val}</text>`; });
+    box.innerHTML = s+"</svg>";
+  } else if(!nodes.length && !box.querySelector("p")) box.innerHTML='<p style="padding:14px;color:var(--muted);margin:0">Empty tree.</p>';
+  document.getElementById("vAction").textContent=f.act;
+  document.getElementById("vCount").textContent=`Step ${fi+1} of ${frames.length}`;
+  chips(document.getElementById("oPre"),f.pre); chips(document.getElementById("oIn"),f.ino); chips(document.getElementById("oPost"),f.post);
+  document.getElementById("vStack").innerHTML = f.stack.length ? f.stack.map(p=>`<div class="item"><span>${p.v}</span><span class="st s${p.s}">${p.s}</span></div>`).join("") : '<div class="empty">empty</div>';
+  document.getElementById("vPrev").disabled = fi===0; document.getElementById("vNext").disabled = fi===frames.length-1;
+}
+function stop(){ if(timer){ clearInterval(timer); timer=null; } document.getElementById("vPlay").textContent="Play"; }
+document.getElementById("vNext").addEventListener("click",()=>{ stop(); if(fi<frames.length-1){fi++;paint();} });
+document.getElementById("vPrev").addEventListener("click",()=>{ stop(); if(fi>0){fi--;paint();} });
+document.getElementById("vFirst").addEventListener("click",()=>{ stop(); fi=0; paint(); });
+document.getElementById("vPlay").addEventListener("click",e=>{
+  if(timer){ stop(); return; }
+  if(fi>=frames.length-1) fi=0;
+  e.currentTarget.textContent="Pause";
+  timer=setInterval(()=>{ if(fi<frames.length-1){fi++;paint();} else stop(); }, 900);
+});
+
+/* ---------- boot ---------- */
+setLang(LANGS.some(([k])=>k===lang)?lang:"c");
+update();
+const t = store.get("opt-tab"); if(["desc","hints","viz","sol"].includes(t)) showTab(t);
+})();
+</script>
+
+</body></html>

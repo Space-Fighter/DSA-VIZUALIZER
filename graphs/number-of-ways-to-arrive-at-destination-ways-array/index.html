@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Number of Ways to Arrive at Destination (the ways[] fix)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F141F; --surface:#161D2B; --surface-2:#1D2536; --border:#2B3448;
+    --text:#E7EAF2; --muted:#8B94AC;
+    --amber:#E8A33D; --green:#4FB286; --red:#E76A5E; --blue:#5B8DEF;
+    --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --sans: 'IBM Plex Sans', system-ui, sans-serif;
+    box-sizing:border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#F5F4F0; --surface:#FFFFFF; --surface-2:#F0EFEA;
+      --border:#DEDBD2; --text:#1B1E27; --muted:#6B6F80;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0F141F; --surface:#161D2B; --surface-2:#1D2536; --border:#2B3448; --text:#E7EAF2; --muted:#8B94AC;
+  }
+  html{scroll-padding-top: env(safe-area-inset-top, 0px);}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{ background:var(--bg); color:var(--text); font-family:var(--sans); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:2.5rem 1.5rem 4rem; }
+  header{ margin-bottom:2.25rem; max-width:660px; }
+  .kicker{ font-family:var(--mono); font-size:0.78rem; color:var(--amber); letter-spacing:0.02em; margin-bottom:0.6rem; }
+  h1{ font-size:1.75rem; font-weight:700; letter-spacing:-0.01em; margin-bottom:0.85rem; }
+  header p{ color:var(--muted); font-size:0.98rem; max-width:58ch; }
+  header p code{ font-family:var(--mono); background:var(--surface-2); padding:0.1rem 0.35rem; border-radius:4px; font-size:0.88em; color:var(--text); }
+
+  .board{ display:grid; grid-template-columns: 1.2fr 1fr; gap:1.25rem; align-items:start; }
+  @media (max-width: 900px){ .board{ grid-template-columns: 1fr; } }
+
+  .panel{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:1.25rem; }
+  .graph-panel svg{ width:100%; height:auto; display:block; overflow:visible; }
+
+  .node-circle{ fill:var(--surface-2); stroke:var(--border); stroke-width:2; transition: all 0.35s ease; }
+  .node-circle.tight-side{ stroke:var(--green); }
+  .node-label{ font-family:var(--mono); font-weight:600; font-size:15px; fill:var(--text); text-anchor:middle; dominant-baseline:central; pointer-events:none; }
+  .node-dist{ font-family:var(--mono); font-size:11px; fill:var(--amber); text-anchor:middle; }
+  .node-tag{ font-family:var(--mono); font-size:10px; fill:var(--muted); text-anchor:middle; }
+
+  .edge{ stroke:var(--border); stroke-width:2.5; fill:none; transition: all 0.4s ease; }
+  .edge.tight{ stroke:var(--green); stroke-width:3.5; }
+  .edge.slack{ stroke:var(--red); stroke-width:2.5; stroke-dasharray:5 5; opacity:0.55; }
+  .edge.fadeout{ opacity:0.08; }
+  .edge-weight{ font-family:var(--mono); font-size:11px; fill:var(--muted); }
+  .edge-weight.tight-label{ fill:var(--green); }
+  .edge-weight.slack-label{ fill:var(--red); }
+
+  .check-label{
+    font-family:var(--mono); font-size:11px; fill:var(--muted); opacity:0; transition:opacity 0.4s ease;
+  }
+  .check-label.show{ opacity:1; }
+  .check-label.pass{ fill:var(--green); }
+  .check-label.fail{ fill:var(--red); }
+
+  .step-nav{ display:flex; align-items:center; gap:0.6rem; margin-top:1.3rem; }
+  .step-nav button{
+    font-family:var(--mono); font-size:0.82rem; background:var(--surface-2); border:1px solid var(--border);
+    color:var(--text); padding:0.55rem 0.9rem; border-radius:7px; cursor:pointer; transition: all 0.15s ease;
+  }
+  .step-nav button:hover:not(:disabled){ border-color:var(--amber); }
+  .step-nav button:disabled{ opacity:0.35; cursor:not-allowed; }
+  .step-counter{ font-family:var(--mono); font-size:0.8rem; color:var(--muted); margin-left:auto; }
+
+  .narration{
+    margin-top:1.1rem; padding:0.9rem 1rem; background:var(--surface-2);
+    border-left:3px solid var(--amber); border-radius:0 6px 6px 0; font-size:0.92rem; min-height:4.4em;
+  }
+  .narration.g{ border-left-color:var(--green); }
+  .narration.r{ border-left-color:var(--red); }
+
+  .state-title{ font-family:var(--mono); font-size:0.78rem; color:var(--muted); margin-bottom:0.75rem; }
+  .order-track{
+    display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; font-family:var(--mono); font-size:0.85rem;
+  }
+  .order-chip{
+    padding:0.35rem 0.6rem; border-radius:6px; background:var(--surface-2); border:1px solid var(--border);
+    opacity:0.3; transition:all 0.35s ease;
+  }
+  .order-chip.on{ opacity:1; border-color:var(--green); color:var(--green); }
+  .order-arrow{ color:var(--muted); }
+
+  .divider{ height:1px; background:var(--border); margin:1.1rem 0; }
+
+  .fact{
+    display:flex; gap:0.6rem; padding:0.7rem 0.75rem; border-radius:8px; background:var(--surface-2);
+    margin-bottom:0.6rem; font-size:0.87rem; opacity:0.3; transition:opacity 0.4s ease;
+  }
+  .fact.on{ opacity:1; }
+  .fact b{ color:var(--amber); font-family:var(--mono); font-weight:600; }
+
+  .dag-formula{
+    font-family:var(--mono); font-size:0.92rem; background:var(--surface-2); border-radius:8px;
+    padding:0.9rem 1rem; margin-top:0.9rem; border:1px solid var(--border); opacity:0.3; transition:opacity 0.4s ease;
+  }
+  .dag-formula.on{ opacity:1; border-color:var(--green); }
+  .dag-formula .op{ color:var(--muted); }
+  .dag-formula .term{ color:var(--green); }
+
+  footer{ margin-top:2rem; font-size:0.82rem; color:var(--muted); max-width:64ch; }
+  footer code{ font-family:var(--mono); background:var(--surface-2); padding:0.05rem 0.3rem; border-radius:4px; }
+
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<div class="wrap">
+
+  <header>
+    <div class="kicker">why the fix is correct, not just why the bug happens</div>
+    <h1>Number of Ways to Arrive at Destination (the ways[] fix)</h1>
+    <p>
+      Same graph, one extra decoy edge. Step through to see what "tight" actually means, why
+      only tight edges matter for counting, and why processing nodes in <code>dist</code> order
+      is exactly the ordering that DP needs.
+    </p>
+  </header>
+
+  <div class="board">
+
+    <div class="panel graph-panel">
+      <svg id="graphSvg" viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" aria-label="Graph diagram">
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"></path>
+          </marker>
+          <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--green)"></path>
+          </marker>
+          <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--red)"></path>
+          </marker>
+        </defs>
+
+        <g id="edges">
+          <path class="edge" id="e-0-1" d="M85,200 L195,125" marker-end="url(#arrow)"></path>
+          <path class="edge" id="e-0-2" d="M85,200 L195,275" marker-end="url(#arrow)"></path>
+          <path class="edge" id="e-1-3" d="M245,125 L355,195" marker-end="url(#arrow)"></path>
+          <path class="edge" id="e-2-3" d="M245,275 L355,205" marker-end="url(#arrow)"></path>
+          <path class="edge" id="e-3-4" d="M405,200 L475,200" marker-end="url(#arrow)"></path>
+          <path class="edge" id="e-0-3" d="M68,178 C140,15 300,15 372,178" marker-end="url(#arrow)"></path>
+        </g>
+
+        <g id="weights">
+          <text class="edge-weight" id="wt-0-1" x="122" y="152">1</text>
+          <text class="edge-weight" id="wt-0-2" x="122" y="252">1</text>
+          <text class="edge-weight" id="wt-1-3" x="292" y="150">1</text>
+          <text class="edge-weight" id="wt-2-3" x="292" y="252">1</text>
+          <text class="edge-weight" id="wt-3-4" x="435" y="190">1</text>
+          <text class="edge-weight" id="wt-0-3" x="220" y="45">5</text>
+        </g>
+
+        <g id="checks">
+          <text class="check-label" id="chk-0-1" x="122" y="168">0+1=1 ✓</text>
+          <text class="check-label" id="chk-0-2" x="122" y="268">0+1=1 ✓</text>
+          <text class="check-label" id="chk-1-3" x="292" y="166">1+1=2 ✓</text>
+          <text class="check-label" id="chk-2-3" x="292" y="268">1+1=2 ✓</text>
+          <text class="check-label" id="chk-3-4" x="435" y="206">2+1=3 ✓</text>
+          <text class="check-label" id="chk-0-3" x="220" y="65">0+5=5 ≠ 2 ✗</text>
+        </g>
+
+        <g id="node-0"><circle class="node-circle" cx="60" cy="200" r="26"></circle><text class="node-label" x="60" y="200">0</text><text class="node-dist" x="60" y="236">dist 0</text></g>
+        <g id="node-1"><circle class="node-circle" cx="220" cy="120" r="26"></circle><text class="node-label" x="220" y="120">1</text><text class="node-dist" x="220" y="156">dist 1</text></g>
+        <g id="node-2"><circle class="node-circle" cx="220" cy="280" r="26"></circle><text class="node-label" x="220" y="280">2</text><text class="node-dist" x="220" y="316">dist 1</text></g>
+        <g id="node-3"><circle class="node-circle" cx="380" cy="200" r="26"></circle><text class="node-label" x="380" y="200">3</text><text class="node-dist" x="380" y="236">dist 2</text></g>
+        <g id="node-4"><circle class="node-circle" cx="500" cy="200" r="26"></circle><text class="node-label" x="500" y="200">4</text><text class="node-dist" x="500" y="236">dist 3</text></g>
+      </svg>
+
+      <div class="step-nav">
+        <button id="prevBtn">&larr; back</button>
+        <button id="nextBtn">next &rarr;</button>
+        <button id="resetBtn">reset</button>
+        <span class="step-counter" id="stepCounter">step 0 / 0</span>
+      </div>
+
+      <div class="narration" id="narration"></div>
+    </div>
+
+    <div class="panel">
+      <div class="state-title">tightness check per edge — dist[u] + w(u,v) == dist[v] ?</div>
+      <div class="fact" id="fact-0-3"><b>0→3 (w=5):</b>&nbsp;0+5=5, but dist[3]=2. Not tight — this edge is never on a shortest path, no matter when Dijkstra visits it.</div>
+      <div class="fact" id="fact-unit"><b>0→1, 0→2, 1→3, 2→3, 3→4:</b>&nbsp;each satisfies dist[u]+1 = dist[v] exactly. All five are tight.</div>
+
+      <div class="divider"></div>
+
+      <div class="state-title">Dijkstra's pop order = a topological order of the tight-edge graph</div>
+      <div class="order-track" id="orderTrack">
+        <span class="order-chip" data-n="0">0 (d=0)</span>
+        <span class="order-arrow">→</span>
+        <span class="order-chip" data-n="1">1 (d=1)</span>
+        <span class="order-chip" data-n="2">2 (d=1)</span>
+        <span class="order-arrow">→</span>
+        <span class="order-chip" data-n="3">3 (d=2)</span>
+        <span class="order-arrow">→</span>
+        <span class="order-chip" data-n="4">4 (d=3)</span>
+      </div>
+
+      <div class="dag-formula" id="formula">
+        <span class="op">ways[v] =</span> <span class="op">Σ</span> <span class="term">ways[u]</span> <span class="op">for every tight edge (u → v)</span>
+      </div>
+
+      <div class="divider"></div>
+      <p style="font-size:0.85rem; color:var(--muted);" id="closing">
+        This is precisely the standard "count paths in a DAG" DP, computed in topological order.
+        Dijkstra doesn't just find distances — its relaxation check (<code style="font-family:var(--mono); background:var(--surface-2); padding:0.05rem 0.3rem; border-radius:4px;">&lt;</code> vs
+        <code style="font-family:var(--mono); background:var(--surface-2); padding:0.05rem 0.3rem; border-radius:4px;">==</code>) is simultaneously discovering which edges are tight and handing you them in a safe order to sum over.
+      </p>
+    </div>
+
+  </div>
+
+  <footer>
+    Positive edge weights are what make this airtight: if <code>u→v</code> is tight, then
+    <code>dist[v] = dist[u] + w</code> with <code>w &gt; 0</code>, so <code>dist[v] &gt; dist[u]</code> always.
+    The tight-edge subgraph can never contain a cycle, and sorting by <code>dist</code> — exactly what the
+    min-heap gives you — is therefore guaranteed to be a valid topological order for it. That's the whole
+    proof: no node's <code>ways[]</code> is ever read before every tight edge feeding it has already
+    contributed.
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  const edgeIds = ['e-0-1','e-0-2','e-1-3','e-2-3','e-3-4','e-0-3'];
+  const weightIds = ['wt-0-1','wt-0-2','wt-1-3','wt-2-3','wt-3-4','wt-0-3'];
+  const checkIds = ['chk-0-1','chk-0-2','chk-1-3','chk-2-3','chk-3-4','chk-0-3'];
+  const unitEdges = ['e-0-1','e-0-2','e-1-3','e-2-3','e-3-4'];
+  const unitWeights = ['wt-0-1','wt-0-2','wt-1-3','wt-2-3','wt-3-4'];
+  const unitChecks = ['chk-0-1','chk-0-2','chk-1-3','chk-2-3','chk-3-4'];
+
+  function el(id){ return document.getElementById(id); }
+  const fact03 = el('fact-0-3'), factUnit = el('fact-unit');
+  function resetAllVisuals(){
+    edgeIds.forEach(id=>{ el(id).classList.remove('tight','slack','fadeout'); });
+    weightIds.forEach(id=>{ el(id).classList.remove('tight-label','slack-label'); });
+    checkIds.forEach(id=>{ el(id).classList.remove('show','pass','fail'); });
+    document.querySelectorAll('.node-circle').forEach(c=>c.classList.remove('tight-side'));
+    document.querySelectorAll('.order-chip').forEach(c=>c.classList.remove('on'));
+    fact03.classList.remove('on'); factUnit.classList.remove('on');
+    formula.classList.remove('on');
+  }
+
+  const steps = [
+    {
+      text: "Here's the finished dist[] array from Dijkstra, on a graph with one extra decoy edge: a direct 0→3 shortcut of weight 5. Every node shows its final shortest distance.",
+      run: ()=>{}
+    },
+    {
+      text: "Check the decoy edge 0→3: dist[0] + 5 = 5, but dist[3] is actually 2. This edge is 'slack' — it doesn't sit on any shortest path, regardless of the order Dijkstra happens to visit things in.",
+      cls:'r',
+      run: ()=>{
+        el('chk-0-3').classList.add('show','fail');
+        el('e-0-3').classList.add('slack');
+        el('wt-0-3').classList.add('slack-label');
+        fact03.classList.add('on');
+      }
+    },
+    {
+      text: "Now check the five unit edges one by one: dist[u] + 1 equals dist[v] exactly, every time. These are all 'tight' — each one lies on at least one shortest path.",
+      cls:'g',
+      run: ()=>{
+        el('chk-0-3').classList.add('show','fail');
+        el('e-0-3').classList.add('slack');
+        el('wt-0-3').classList.add('slack-label');
+        unitChecks.forEach(id=> el(id).classList.add('show','pass'));
+        unitEdges.forEach(id=> el(id).classList.add('tight'));
+        unitWeights.forEach(id=> el(id).classList.add('tight-label'));
+        factUnit.classList.add('on');
+      }
+    },
+    {
+      text: "Fade out everything that isn't tight. What's left is the shortest-path DAG — the exact set of edges ways[] needs to sum over. The decoy edge simply never enters the calculation, which is why the strict-improvement branch is safe to overwrite through it if it's ever seen first.",
+      cls:'g',
+      run: ()=>{
+        el('e-0-3').classList.add('fadeout');
+        el('wt-0-3').classList.add('fadeout');
+        el('chk-0-3').classList.remove('show');
+        unitChecks.forEach(id=> el(id).classList.remove('show'));
+        unitEdges.forEach(id=> el(id).classList.add('tight'));
+        unitWeights.forEach(id=> el(id).classList.add('tight-label'));
+        document.querySelectorAll('.node-circle').forEach(c=>c.classList.add('tight-side'));
+      }
+    },
+    {
+      text: "Positive weights force dist to strictly increase along every tight edge: dist[v] = dist[u] + w > dist[u]. So this DAG has levels — 0, then {1,2}, then 3, then 4 — and sorting by distance can never put a node before something that feeds into it.",
+      cls:'g',
+      run: ()=>{
+        el('e-0-3').classList.add('fadeout');
+        el('wt-0-3').classList.add('fadeout');
+        unitEdges.forEach(id=> el(id).classList.add('tight'));
+        unitWeights.forEach(id=> el(id).classList.add('tight-label'));
+        document.querySelectorAll('.node-circle').forEach(c=>c.classList.add('tight-side'));
+        [0,1,2,3,4].forEach(n=>{
+          document.querySelector('.order-chip[data-n="'+n+'"]').classList.add('on');
+        });
+      }
+    },
+    {
+      text: "That's the whole argument: Dijkstra's min-heap pop order is, for free, a valid topological order of the tight-edge DAG. So ways[v] = Σ ways[u] over tight in-edges, computed in that order, is just the standard DAG path-count DP — every predecessor's count is guaranteed final before you need to read it.",
+      cls:'g',
+      run: ()=>{
+        el('e-0-3').classList.add('fadeout');
+        el('wt-0-3').classList.add('fadeout');
+        unitEdges.forEach(id=> el(id).classList.add('tight'));
+        unitWeights.forEach(id=> el(id).classList.add('tight-label'));
+        document.querySelectorAll('.node-circle').forEach(c=>c.classList.add('tight-side'));
+        [0,1,2,3,4].forEach(n=>{
+          document.querySelector('.order-chip[data-n="'+n+'"]').classList.add('on');
+        });
+        formula.classList.add('on');
+      }
+    }
+  ];
+
+  let i = 0;
+  function render(){
+    resetAllVisuals();
+    const s = steps[i];
+    s.run();
+    const narr = document.getElementById('narration');
+    narr.textContent = s.text;
+    narr.className = 'narration' + (s.cls ? ' '+s.cls : '');
+    stepCounter.textContent = 'step ' + i + ' / ' + (steps.length-1);
+    prevBtn.disabled = (i===0);
+    nextBtn.disabled = (i===steps.length-1);
+  }
+
+  prevBtn.addEventListener('click', ()=>{ if(i>0){ i--; render(); }});
+  nextBtn.addEventListener('click', ()=>{ if(i<steps.length-1){ i++; render(); }});
+  resetBtn.addEventListener('click', ()=>{ i=0; render(); });
+
+  render();
+})();
+</script>
+
+</body>
+</html>

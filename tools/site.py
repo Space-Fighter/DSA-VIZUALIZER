@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Add visualizers to the site and rebuild its home page. Standard library only.
+
+  python3 tools/site.py add page.html --topic graphs --slug redundant-connection \\
+      --title "Redundant Connection" --idea "One plain sentence." \\
+      [--tags "union find,cycle"] [--link https://leetcode.com/problems/...] \\
+      [--question question.html] [--date 2026-12-27] [--replace]
+  python3 tools/site.py build     rebuild index.html and README.md
+  python3 tools/site.py check     verify catalog and files agree
+"""
+import argparse, datetime, html, json, re, sys
+from html.parser import HTMLParser
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CATALOG = ROOT / "catalog.json"
+TOPICS = {  # folder: heading, in home page order
+    "arrays": "Arrays", "strings": "Strings", "sorting": "Sorting", "searching": "Searching",
+    "linked-lists": "Linked lists", "stacks-queues": "Stacks and queues", "recursion": "Recursion",
+    "trees": "Trees", "heaps": "Heaps", "graphs": "Graphs", "union-find": "Union find",
+    "dynamic-programming": "Dynamic programming", "greedy": "Greedy",
+    "bit-manipulation": "Bits and number theory", "math": "Math", "misc": "Everything else",
+}
+BAR = ('<!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}'
+       '@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style>'
+       '<a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;'
+       'padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;'
+       'background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->')
+VOID = set("area base br col embed hr img input link meta source track wbr".split())
+
+
+class Finder(HTMLParser):
+    """Finds the character range inside the element with a given id."""
+    def __init__(self, text, want):
+        super().__init__(convert_charrefs=False)
+        self.want, self.tag, self.depth, self.start, self.end = want, None, 0, None, None
+        self.lines = [0]
+        for m in re.finditer("\n", text):
+            self.lines.append(m.end())
+        self.feed(text)
+
+    def at(self):
+        line, col = self.getpos()
+        return self.lines[line - 1] + col
+
+    def handle_starttag(self, tag, attrs):
+        if self.start is None:
+            if dict(attrs).get("id") == self.want and tag not in VOID:
+                self.tag, self.depth, self.start = tag, 1, self.at() + len(self.get_starttag_text())
+        elif self.end is None and tag == self.tag:
+            self.depth += 1
+
+    def handle_endtag(self, tag):
+        if self.start is not None and self.end is None and tag == self.tag:
+            self.depth -= 1
+            if not self.depth:
+                self.end = self.at()
+
+
+def load():
+    return json.loads(CATALOG.read_text("utf8")) if CATALOG.exists() else []
+
+
+def add(a):
+    if a.topic not in TOPICS:
+        sys.exit(f"Unknown topic {a.topic!r}. Use one of: {', '.join(TOPICS)}")
+    if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", a.slug):
+        sys.exit("The slug must be lowercase words joined by hyphens.")
+    if a.link and not a.link.startswith("https://"):
+        sys.exit("The link must start with https://")
+    items = load()
+    old = next((x for x in items if x["slug"] == a.slug), None)
+    if old and not a.replace:
+        sys.exit(f"{a.slug} already exists. Pick a new slug, or pass --replace to update it.")
+    page = Path(a.page).read_text("utf8")
+    q = Finder(page, a.question_id)
+    if a.question:
+        if q.end is None:
+            sys.exit(f"No element with id={a.question_id!r} to put the question in.")
+        page = page[:q.start] + "\n" + Path(a.question).read_text("utf8") + "\n" + page[q.end:]
+    elif q.end is not None:
+        sys.exit("This page has a Question tab. Pass --question with the problem restated in our own words.")
+    page = re.sub(r"<!--site-bar-->.*?<!--/site-bar-->", "", page, flags=re.S)
+    page, n = re.subn(r"(<body[^>]*>)", lambda m: m[1] + BAR, page, count=1)
+    if not n:
+        sys.exit("The page has no <body> tag.")
+    if old:
+        items.remove(old)
+        if old["topic"] != a.topic:
+            (ROOT / old["topic"] / a.slug / "index.html").unlink(missing_ok=True)
+    out = ROOT / a.topic / a.slug / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page, "utf8")
+    items.append({"slug": a.slug, "topic": a.topic, "title": a.title, "idea": a.idea,
+                  "tags": [t.strip() for t in a.tags.split(",") if t.strip()], "link": a.link,
+                  "date": a.date or (old or {}).get("date") or datetime.date.today().isoformat()})
+    items.sort(key=lambda x: (list(TOPICS).index(x["topic"]), x["title"].lower()))
+    CATALOG.write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n", "utf8")
+    build()
+    print(f"Added {out.relative_to(ROOT)}")
+
+
+def build():
+    items, e = load(), html.escape
+    groups = [(k, name, [x for x in items if x["topic"] == k]) for k, name in TOPICS.items()]
+    groups = [g for g in groups if g[2]]
+    body = []
+    for k, name, xs in groups:
+        rows = "".join(
+            f'<li data-s="{e((x["title"] + " " + x["idea"] + " " + " ".join(x["tags"]) + " " + name).lower())}">'
+            f'<a class="t" href="{k}/{x["slug"]}/">{e(x["title"])}</a><p>{e(x["idea"])}</p>'
+            f'<div class="m">{"".join(f"<span>{e(t)}</span>" for t in x["tags"])}'
+            + (f'<a href="{e(x["link"])}" rel="noopener">Original problem<i class="vh"> for {e(x["title"])}</i></a>' if x["link"] else "")
+            + "</div></li>" for x in xs)
+        body.append(f'<section id="{k}"><h2>{e(name)} <small>{len(xs)}</small></h2><ul>{rows}</ul></section>')
+    nav = "".join(f'<a href="#{k}">{e(name)}</a>' for k, name, _ in groups)
+    page = (ROOT / "tools" / "home.html").read_text("utf8")
+    for key, val in {"NAV": nav, "BODY": "\n".join(body), "COUNT": str(len(items))}.items():
+        page = page.replace("{{" + key + "}}", val)
+    (ROOT / "index.html").write_text(page, "utf8")
+    md = ["# DSA Viz", "",
+          "Step through data structure and algorithm solutions one line at a time.", "",
+          "Open `index.html` for the searchable home page. Every visualizer is one self-contained HTML file.", ""]
+    for k, name, xs in groups:
+        md += [f"## {name}", ""] + [f'- [{x["title"]}]({k}/{x["slug"]}/index.html): {x["idea"]}' for x in xs] + [""]
+    md += ["## Adding one", "", "```", "python3 tools/site.py add page.html --topic graphs --slug my-problem \\",
+           '  --title "My Problem" --idea "One plain sentence."', "```", "",
+           "`index.html` and this file are generated from `catalog.json`; do not edit them by hand.", ""]
+    (ROOT / "README.md").write_text("\n".join(md), "utf8")
+
+
+def check():
+    want = {f'{x["topic"]}/{x["slug"]}/index.html' for x in load()}
+    have = {p.relative_to(ROOT).as_posix() for p in ROOT.glob("*/*/index.html")}
+    if want != have:
+        sys.exit(f"Missing files: {sorted(want - have)}\nNot in catalog: {sorted(have - want)}")
+    print(f"{len(want)} visualizers, all present")
+
+
+p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+s = p.add_subparsers(dest="cmd", required=True)
+n = s.add_parser("add")
+n.add_argument("page")
+for f in ("topic", "slug", "title", "idea"):
+    n.add_argument("--" + f, required=True)
+for f in ("tags", "link", "question", "date"):
+    n.add_argument("--" + f, default="")
+n.add_argument("--question-id", default="question")
+n.add_argument("--replace", action="store_true")
+s.add_parser("build"); s.add_parser("check")
+a = p.parse_args()
+{"add": lambda: add(a), "build": build, "check": check}[a.cmd]()

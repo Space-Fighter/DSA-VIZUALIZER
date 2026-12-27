@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Best Time to Buy and Sell Stock II</title>
+<meta name="claude:search" content="Step-by-step visualizer for LeetCode 122, Best Time to Buy and Sell Stock II, in Python. Compares three styles of dynamic programming solution, with recursion trees, call stacks, memo and dp tables and a price chart. A Concept tab explains the states, choices and loop order with diagrams.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f6f5;--surface:#fff;--ink:#17242c;--muted:#5a6973;--line:#d5dde0;--accent:#1f6f9a;--root:#8a5a00;--danger:#b3372f;--good:#1b7f4d;--good-bg:#d3f0df;--cur:#fbe59a;--one:#dbe7ec;--c1:#1c6fc4;--c2:#c4540f;--c3:#8a3fb5;--btn:#e3f0f7;--btn-t:#1f6f9a;--p1:#2a85b5;--p2:#1f6f9a;--p-t:#fff;--code-panel:#f6f8fa;--code-txt:#1f2933;--code-kw:#1f63b8;--code-num:#c45a12;--code-cm:#697583;--code-ln:#8a96a3;--code-on:#fbefc4;--code-soft:#fdf7e1;--code-edge:#1f63b8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f161b;--surface:#18222a;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#5fb2dd;--root:#f0c060;--danger:#ff938a;--good:#6bd69d;--good-bg:#1c4a34;--cur:#665417;--one:#2a3a45;--c1:#6fb3ff;--c2:#ff9d5c;--c3:#d59bf5;--btn:#1f3a4a;--btn-t:#a8dbf3;--p1:#74c0e6;--p2:#5fb2dd;--p-t:#0c1418;--code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f161b;--surface:#18222a;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#5fb2dd;--root:#f0c060;--danger:#ff938a;--good:#6bd69d;--good-bg:#1c4a34;--cur:#665417;--one:#2a3a45;--c1:#6fb3ff;--c2:#ff9d5c;--c3:#d59bf5;--btn:#1f3a4a;--btn-t:#a8dbf3;--p1:#74c0e6;--p2:#5fb2dd;--p-t:#0c1418;--code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:22px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.mono,code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:contextual;font-feature-settings:"calt" 1}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px;font-weight:600}
+button,select,textarea{font:inherit;font-size:16px}
+button{background:var(--btn);color:var(--btn-t);border:1px solid transparent;border-radius:8px;padding:7px 14px;min-height:44px;font-weight:500;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+button.pri{background:linear-gradient(var(--p1),var(--p2));color:var(--p-t);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar--><div class="wrap">
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:16px}header>div:first-child{flex:1 1 380px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0 0 6px}header p{margin:0;color:var(--muted);max-width:64ch}
+.tools,.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.tabs{margin-bottom:10px;align-items:center}.tabs>span{font-size:14px;color:var(--muted);width:66px}
+label{font-size:14px;color:var(--muted);display:grid;gap:3px}
+select,input{font:inherit;font-size:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+[hidden]{display:none!important}.tabs button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--p-t);font-weight:600}
+#own{width:240px}#err{color:var(--danger)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;margin-top:6px}
+.code{background:var(--code-panel);padding:14px 0}.code h2{padding:0 16px;display:flex;justify-content:space-between;gap:10px}.code h2 span{color:var(--muted);font-weight:500;font-size:14px}
+.scroll{overflow-x:auto}#code{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}
+#code li{white-space:pre;padding-right:14px;border-left:3px solid transparent}#code li.on{background:var(--code-on);border-color:var(--code-edge)}#code li.soft{background:var(--code-soft)}
+#code i.n{display:inline-block;width:32px;margin-right:12px;text-align:right;color:var(--code-ln);font-style:normal;user-select:none}
+.kw{color:var(--code-kw)}.num{color:var(--code-num)}.cm{color:var(--code-cm);font-style:italic}
+#ctl{position:relative}@media(min-height:640px){#ctl{position:sticky;top:0;z-index:5;box-shadow:0 6px 14px -10px #0008}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#cnt{margin-right:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.prog{height:6px;border-radius:3px;background:var(--line);margin:12px 0;overflow:hidden}#fill{height:100%;background:var(--accent)}
+#phase{font-size:13px;font-weight:600;text-transform:uppercase;color:var(--accent)}#note{margin:2px 0 10px;min-height:4.5em}
+#vars{display:flex;flex-wrap:wrap;gap:6px}#vars span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+#chart{display:flex;gap:6px;align-items:end;height:150px}#chart>div{flex:1;max-width:60px;display:flex;flex-direction:column;justify-content:end;text-align:center;height:100%;font-size:13px}
+#chart i{display:block;background:var(--one);border:2px solid transparent;border-radius:4px 4px 0 0}#chart .now i{background:var(--cur);border-color:var(--ink)}#chart .own i{border-color:var(--c2);border-style:dashed}#chart small{color:var(--muted)}
+table{border-collapse:collapse;font-size:14px;text-align:center}th,td{border:1px solid var(--line);min-width:42px;height:32px;padding:0 6px}th{color:var(--muted);font-weight:500;white-space:nowrap}
+td.now{background:var(--cur);font-weight:600}td.new{background:var(--good-bg);font-weight:600}td.read{box-shadow:inset 0 0 0 3px var(--c1);font-weight:600}td.na{color:var(--muted);opacity:.55}
+#tables h3{font-size:14px;margin:12px 0 6px;color:var(--muted);font-weight:500}#tables h3:first-child{margin-top:0}
+#tbox{height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}#tree{display:block;margin:auto}
+#tree text{font:500 12px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#tree .n{cursor:pointer}#tree rect{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+#tree .done rect{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5}#tree .base rect{stroke:var(--line)}#tree .memo rect{stroke:var(--root);stroke-dasharray:5 3}#tree .now rect{fill:var(--cur);stroke:var(--ink)}#tree .now text{fill:var(--ink)}
+#tree path{fill:none;stroke-width:2.5}#tree .el{font-size:11px;fill:var(--muted)}
+#stk{list-style:none;margin:0;padding:0;font-size:13px}#stk li{border:1px solid var(--line);border-radius:8px;padding:5px 10px;margin-top:6px}#stk li:last-child{background:var(--cur);border-color:transparent;font-weight:600}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0}#thead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#thead h2{margin:0}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.right{order:-1}}
+</style>
+<header><div><h1>Best Time to Buy and Sell Stock II</h1><p id="how"></p></div><div class="tools" id="tools"><label for="ex">Prices<select id="ex"></select></label><label for="own" id="ownl" hidden>Up to 8 days, commas<input id="own" value="2,4,1,7" inputmode="numeric"></label><button id="run" class="pri" type="button" hidden>Run</button><span id="err" role="alert"></span></div><button id="theme" type="button">Dark theme</button></header>
+<nav class="tabs" aria-label="Whose solution"><span>Whose</span><div class="tabs" style="margin:0" id="who"></div></nav>
+<nav class="tabs" aria-label="Method" id="metnav"><span>Method</span><div class="tabs" style="margin:0" id="met"></div></nav>
+<main>
+<div><section class="panel code"><h2><b id="ctitle"></b><span>Python</span></h2><div class="scroll"><ol id="code" class="mono"></ol></div></section>
+<section class="panel" id="stkw"><h2>Call stack</h2><ol id="stk" class="mono"></ol><p class="cap">The newest call is at the bottom.</p></section></div>
+<div class="right">
+<section class="panel" id="ctl"><div class="bar"><span id="cnt"></span><button id="rs" type="button">Restart</button><button id="pv" type="button">Previous</button><button id="nx" type="button" class="pri">Next</button><button id="sk" type="button">Finish call</button></div><div class="prog"><div id="fill"></div></div><div id="phase"></div><p id="note" aria-live="polite"></p><div id="vars" class="mono"></div></section>
+<section class="panel"><h2>Prices</h2><div id="chart" class="mono"></div><p class="cap">Yellow is today. A dashed orange border is the day you bought.</p></section>
+<section class="panel" id="treew"><div id="thead"><h2>Recursion tree</h2><button id="fit" type="button" aria-pressed="false">Fit tree to box</button></div><div id="tbox"><svg id="tree" role="img" aria-label="Recursion tree. The call stack panel lists the waiting calls as text."></svg></div><p class="cap" id="tcap">Yellow is running, blue is waiting, green has returned, dashed is a memo hit, grey is past the last day. Click a box to jump to it.</p></section>
+<section class="panel"><h2 id="tname">Table</h2><div class="scroll mono" id="tables"></div><p class="cap" id="tablecap"></p></section>
+</div></main>
+<style>
+#con h2{font-size:22px;line-height:1.2;margin-bottom:6px}#con h3{font-size:17px;margin:0 0 6px}#con p{max-width:70ch;margin:0 0 12px}#con svg{display:block;max-width:100%;height:auto}
+#con svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#con svg .m{fill:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.cols>div{border:1px solid var(--line);border-radius:10px;padding:14px}
+#con pre{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:13px;line-height:1.8;overflow-x:auto}
+#con table{margin:4px 0}#con .big{font-size:19px;font-weight:600;color:var(--good)}#con li{margin-bottom:6px;max-width:75ch}
+</style>
+<div id="con" hidden>
+<section class="panel"><h2>Take every trade that pays, one stock at a time</h2><p>You may buy and sell as often as you like, even on the same day, but you can hold only one stock. For <code>[7, 1, 5, 3, 6, 4]</code> the best plan makes two trades.</p><div id="d1"></div><p class="big mono">(5 − 1) + (6 − 3) = 7</p><p>Problem 121 allows one trade only, so its answer for the same prices is 5.</p></section>
+<section class="panel"><h2>Every day you are in one of two situations</h2><p>Either you own nothing, or you own a stock. Each day you pick an arrow. That is the whole problem.</p><div id="d2"></div></section>
+<section class="panel"><h2>The one difference: when do you count the money?</h2><p>Buy at 2 and sell at 9. Both ways end with 7.</p><div class="cols"><div><h3>Yours: count at selling time</h3><div id="d3a"></div><p>To work out <code>9 − 2</code> later, the state must remember <b>which day</b> you bought. So there are n + 1 states.</p></div><div><h3>Striver's and mine: count as it happens</h3><div id="d3b"></div><p>The 2 is paid at once and can be forgotten. So there are only 2 states.</p></div></div></section>
+<section class="panel"><h2>That decides the table size</h2><p>Each box is one subproblem, for 6 days.</p><div class="cols"><div><h3>Yours: about n × n / 2 useful boxes</h3><div class="scroll" id="d4a"></div><p>At n = 30,000 that is about 450 million. Too slow on LeetCode.</p></div><div><h3>Two states: n × 2 boxes</h3><div class="scroll" id="d4b"></div><p>At n = 30,000 that is 60,000. Easily fast enough.</p></div></div></section>
+<section class="panel"><h2>Why "sell and rebuy today" adds nothing</h2><p><code>b</code> is the buy price, <code>p</code> today's price, <code>s</code> the final sale price.</p><div id="d5"></div><p>Keep holding earns <code>s − b</code>. Selling and rebuying earns <code>(p − b) + (s − p) = s − b</code>. So <code>keep</code> already covers it. The same split shows that any long trade is a chain of one-day trades.</p></section>
+<section class="panel"><h2>Recursion asks, memo remembers</h2><p>A call asks each choice for the best future profit, then takes the max. Different paths reach the same <code>(day, state)</code>, and memo answers the second visit at once.</p><div id="d6"></div></section>
+<section class="panel"><h2>Loops run from the last day to the first</h2><p>Today's answer needs tomorrow's. So tomorrow must be filled first, starting from the zero row past the end.</p><div id="d7"></div><p>With two numbers: <code>free</code> is the best from here owning nothing, <code>hold</code> the best while owning.</p><pre class="mono">free = max(free, -p + hold)     # skip, or buy
+hold = max(hold,  p + free)     # keep, or sell
+# update together, so both right sides are tomorrow's values</pre></section>
+<section class="panel"><h2>Inside your loop</h2><p>Your array has one slot per state and is overwritten in place. Slot <code>n</code> (own nothing) is updated first.</p><div id="d8"></div><ul><li><code>dp[i]</code>, not <code>dp[i+1]</code>: state <code>i</code> means "bought today". With <code>i+1</code> you could only buy tomorrow.</li><li>The holding states then read the <b>new</b> <code>dp[n]</code>. That is safe: it equals "sell today", or "sell and rebuy today", which are both real moves.</li><li>Return <code>dp[0]</code> or <code>dp[n]</code>: on day 0 both give the answer. <code>dp[n]</code> says what you mean.</li></ul></section>
+<section class="panel"><h2>Seven ways, one answer</h2><div class="scroll"><table><tr><th>Solution</th><th>State</th><th>Time</th><th>Extra space</th></tr><tr><th>Your DFS</th><td>day, buy day</td><td>O(n²)</td><td>O(n²)</td></tr><tr><th>Your loop</th><td>buy day</td><td>O(n²)</td><td>O(n)</td></tr><tr><th>My DFS</th><td>day, holding</td><td>O(n)</td><td>O(n)</td></tr><tr><th>My loop</th><td>free, hold</td><td>O(n)</td><td>O(1)</td></tr><tr><th>Striver DFS</th><td>ind, buy</td><td>O(n)</td><td>O(n)</td></tr><tr><th>Striver table</th><td>ind, buy</td><td>O(n)</td><td>O(n)</td></tr><tr><th>Striver two arrays</th><td>buy</td><td>O(n)</td><td>O(1)</td></tr></table></div></section>
+<section class="panel"><h2>Easy ways to slip</h2><ul><li>Python stops recursion at about 1,000 calls deep, so long inputs can crash a DFS. Submit a loop.</li><li>Striver's <code>buy = 1</code> means "you may buy". My <code>holding = True</code> means the opposite.</li><li>Past the last day, a stock you still hold earns nothing, so every base value is 0.</li></ul><p class="cap">Striver's code here is a Python version written from text write-ups of the solution, not from the video.</p></section>
+</div>
+
+</div>
+<script>{
+const CODE={"u_dfs": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        '''\n        state = own(the ind of stock own) or not own(-1) any stock\n        if not own stock only option is we can buy\n        if own stock only option is to sell\n        '''\n        n = len(prices)\n        # dp = [[-1] * (n+1) for _ in range(n+1)]\n        dp = {}\n        def dfs(i, state):\n            if (i == n): return 0\n            if (i, state) in dp: return dp[(i, state)]\n            if state == n:\n                dp[(i, state)] = max(dfs(i+1, n), dfs(i+1, i)) # buy stock and go to next stock\n            else:\n                profit = prices[i] - prices[state]\n                dp[(i, state)] = max(profit + dfs(i+1, n), profit + dfs(i+1, i), dfs(i+1, state))\n            return dp[(i, state)]\n        return dfs(0, n)\n", "u_it": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        '''\n        state = own(the ind of stock own) or not own(-1) any stock\n        if not own stock only option is we can buy\n        if own stock only option is to sell\n        '''\n        n = len(prices)\n        dp = [0] * (n+1)\n        for i in range(n-1, -1, -1):\n            for state in range(n, -1, -1):\n                if state == n:\n                    dp[state] = max(dp[n], dp[i])\n                else:\n                    profit = prices[i] - prices[state]\n                    dp[state] = max(profit + dp[n], dp[state])\n        return dp[0]\n", "m_dfs": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        dp = {}\n        def dfs(i, holding):\n            if i == n: return 0\n            if (i, holding) in dp: return dp[(i, holding)]\n            skip = dfs(i+1, holding)\n            if holding:\n                sell = prices[i] + dfs(i+1, False)\n                dp[(i, holding)] = max(skip, sell)\n            else:\n                buy = -prices[i] + dfs(i+1, True)\n                dp[(i, holding)] = max(skip, buy)\n            return dp[(i, holding)]\n        return dfs(0, False)\n", "m_it": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        free, hold = 0, 0          # past the last day, nothing left to earn\n\n        for i in range(n-1, -1, -1):\n            p = prices[i]\n            free, hold = (\n                max(free, -p + hold),   # skip, or buy\n                max(hold,  p + free),   # keep, or sell\n            )\n\n        return free                # day 0, owning nothing\n", "s_dfs": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        dp = [[-1] * 2 for _ in range(n)]\n        def f(ind, buy):\n            if ind == n: return 0\n            if dp[ind][buy] != -1: return dp[ind][buy]\n            if buy:\n                profit = max(-prices[ind] + f(ind+1, 0), f(ind+1, 1))\n            else:\n                profit = max(prices[ind] + f(ind+1, 1), f(ind+1, 0))\n            dp[ind][buy] = profit\n            return profit\n        return f(0, 1)\n", "s_tab": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        dp = [[0] * 2 for _ in range(n+1)]\n\n        for ind in range(n-1, -1, -1):\n            for buy in range(2):\n                if buy:\n                    dp[ind][buy] = max(-prices[ind] + dp[ind+1][0], dp[ind+1][1])\n                else:\n                    dp[ind][buy] = max(prices[ind] + dp[ind+1][1], dp[ind+1][0])\n\n        return dp[0][1]\n", "s_opt": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        ahead = [0, 0]\n\n        for ind in range(n-1, -1, -1):\n            cur = [0, 0]\n            cur[0] = max(prices[ind] + ahead[1], ahead[0])\n            cur[1] = max(-prices[ind] + ahead[0], ahead[1])\n            ahead = cur\n\n        return ahead[1]\n"},CASES={"ex": [[7, 1, 5, 3, 6, 4], [1, 2, 3, 4, 5], [7, 6, 4, 3, 1]]};
+function concept(){
+ const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px" role="img" aria-label="${label}">${body}</svg>`;
+ const box=(x,y,w,t,c='var(--surface)',s='var(--accent)')=>`<rect x="${x}" y="${y}" width="${w}" height="38" rx="8" fill="${c}" stroke="${s}" stroke-width="2"/><text x="${x+w/2}" y="${y+24}">${t}</text>`;
+ const ln=(d,c,dash='')=>`<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="2.5" ${dash?'stroke-dasharray="5 4"':''}/>`;
+ const txt=(x,y,t,c='')=>`<text x="${x}" y="${y}" class="${c}">${t}</text>`;
+ const price=[7,1,5,3,6,4],px=i=>40+i*76,py=p=>190-p*22;
+ $('d1').innerHTML=svg(460,225,ln('M'+price.map((p,i)=>px(i)+' '+py(p)).join('L'),'line')+ln(`M${px(1)} ${py(1)}L${px(2)} ${py(5)}`,'good')+ln(`M${px(3)} ${py(3)}L${px(4)} ${py(6)}`,'good')+price.map((p,i)=>`<circle cx="${px(i)}" cy="${py(p)}" r="6" fill="var(--${i===1||i===3?'c2':i===2||i===4?'good':'muted'})"/>`+txt(px(i),py(p)-12,p)+txt(px(i),215,'day '+i,'m')).join('')+txt(px(1),py(1)+22,'buy')+txt(px(2),py(5)-28,'sell')+txt(px(3),py(3)+22,'buy')+txt(px(4),py(6)-28,'sell'),'Price line with two trades: buy at 1, sell at 5, then buy at 3, sell at 6');
+ $('d2').innerHTML=svg(440,190,box(30,75,120,'own nothing')+box(290,75,120,'own a stock','var(--cur)')+ln('M120 75C160 25 280 25 320 75','c2')+txt(220,30,'buy: −price')+ln('M320 113C280 163 160 163 120 113','c3')+txt(220,170,'sell: +price')+ln('M45 75C20 30 100 30 85 75','c1')+txt(60,32,'skip')+ln('M335 75C320 30 400 30 385 75','c1')+txt(372,32,'keep'),'Two situations joined by buy and sell arrows, each with a stay arrow');
+ const tl=(a,b,note)=>svg(300,100,ln('M40 40H260','line')+box(10,20,70,a)+box(220,20,70,b)+note,'Buy and sell timeline');
+ $('d3a').innerHTML=tl('buy 2','sell 9',txt(45,80,'+0','m')+txt(255,80,'+(9−2)'));
+ $('d3b').innerHTML=tl('buy 2','sell 9',txt(45,80,'−2')+txt(255,80,'+9'));
+ const grid=(head,rows,f)=>`<table class="mono"><tr><th></th>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map((r,y)=>`<tr><th>${r}</th>${head.map((h,x)=>`<td class="${f(x,y)}"></td>`).join('')}</tr>`).join('')}</table>`;
+ const days=['0','1','2','3','4','5'];
+ $('d4a').innerHTML=grid(days,['own none','bought 0','bought 1','bought 2','bought 3','bought 4'],(x,y)=>y===0||x>y-1?'new':'na');
+ $('d4b').innerHTML=grid(days,['own none','holding'],(x,y)=>y===0||x>0?'new':'na');
+ $('d5').innerHTML=svg(440,170,ln('M60 130L220 80L380 30','c1')+ln('M60 142L220 92','c2',1)+ln('M220 92L380 42','c3',1)+[[60,130,'buy b=2'],[220,80,'today p=5'],[380,30,'sell s=9']].map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="6" fill="var(--ink)"/>`+txt(x,y-14,t)).join('')+txt(165,135,'p − b = 3')+txt(335,85,'s − p = 4')+txt(100,40,'s − b = 7'),'One long trade split into two shorter trades with the same total');
+ $('d6').innerHTML=svg(520,230,box(200,8,120,'(0, free)','var(--cur)')+ln('M260 46L150 92','c1')+ln('M260 46L370 92','c2')+txt(180,66,'skip')+txt(340,66,'buy')+box(90,92,120,'(1, free)')+box(310,92,120,'(1, hold)')+ln('M150 130L70 176','c1')+ln('M150 130L220 176','c2')+ln('M370 130L300 176','c3')+ln('M370 130L455 176','c1')+box(10,176,110,'(2, free)')+box(165,176,110,'(2, hold)')+box(285,176,100,'(2, free)','var(--surface)','var(--root)')+box(400,176,110,'(2, hold)','var(--surface)','var(--root)')+txt(335,226,'seen: memo','m')+txt(455,226,'seen: memo','m'),'Decision tree where the same day and state is reached twice');
+ const P2=[1,5,3],F=[4,0,0,0],H=[5,5,3,0];
+ $('d7').innerHTML=`<div class="scroll"><table class="mono"><tr><th></th><th>day 0, p=1</th><th>day 1, p=5</th><th>day 2, p=3</th><th>past end</th></tr><tr><th>free</th>${F.map((v,i)=>`<td class="${i?'':'new'}">${v}</td>`).join('')}</tr><tr><th>hold</th>${H.map(v=>`<td>${v}</td>`).join('')}</tr></table></div><p class="cap">Filled right to left for prices [1, 5, 3]. The answer is free on day 0.</p>`;
+ const cells=['0','1','2','3 (n)'];
+ $('d8').innerHTML=svg(440,150,cells.map((c,i)=>`<rect x="${40+i*92}" y="55" width="92" height="42" fill="var(--${i===3?'good-bg':i===1?'cur':'surface'})" stroke="var(--line)" stroke-width="2"/>`+txt(86+i*92,81,i===3?'own none':'bought '+i)+txt(86+i*92,117,c,'m')).join('')+ln('M178 55C190 15 330 15 350 55','c2')+txt(264,20,'day 1: buy reads dp[i] = dp[1]')+txt(220,142,'slots 0 to n − 1, then n','m'),'Array of states where slot n reads slot i');
+}
+const $=i=>document.getElementById(i);
+const WHO={u:['Yours',['dfs','it']],m:['Mine',['dfs','it']],s:["Striver's",['dfs','tab','opt']],c:['Concept',[]]};
+const MNAME={dfs:'DFS + memo',it:'Loop',tab:'2D table',opt:'Two arrays'};
+const HOW={u_dfs:'Your state is the day you bought, or n when you own nothing.',u_it:'Your loop keeps one array of n + 1 slots, one per state, and runs from the last day back.',m_dfs:'The state is only a yes or no: do you hold a stock? Pay when you buy, collect when you sell.',m_it:'The same recurrence from the last day back, with two numbers.',s_dfs:'f(ind, buy): buy is 1 when you are allowed to buy, 0 when you must hold or sell.',s_tab:"The same recurrence as a table with two columns.",s_opt:'Each day only needs the day after it, so two small arrays are enough.'};
+const LINES={
+u_dfs:{def:'def dfs(',base:'if (i == n): return 0',hit:'if (i, state) in dp:',free:'dp[(i, state)] = max(dfs(i+1, n), dfs(i+1, i))',prof:'profit = prices[i] - prices[state]',own:'max(profit + dfs(i+1, n)',ret:'return dp[(i, state)]\n',start:'return dfs(0, n)'},
+m_dfs:{def:'def dfs(',base:'if i == n: return 0',hit:'if (i, holding) in dp:',skip:'skip = dfs(',sell:'sell = prices[i]',own:'max(skip, sell)',buy:'buy = -prices[i]',free:'max(skip, buy)',ret:'return dp[(i, holding)]\n',start:'return dfs(0, False)'},
+s_dfs:{def:'def f(',base:'if ind == n: return 0',hit:'if dp[ind][buy] != -1',free:'max(-prices[ind] + f(ind+1, 0)',own:'max(prices[ind] + f(ind+1, 1)',ret:'dp[ind][buy] = profit',start:'return f(0, 1)'},
+u_it:{init:'dp = [0] * (n+1)',li:'for i in range(',ls:'for state in range(',cf:'if state == n:',free:'dp[state] = max(dp[n], dp[i])',prof:'profit = prices[i]',own:'dp[state] = max(profit + dp[n]',ret:'return dp[0]'},
+m_it:{init:'free, hold = 0, 0',li:'for i in range(',p:'p = prices[i]',free:'max(free, -p + hold)',own:'max(hold,  p + free)',ret:'return free'},
+s_tab:{init:'dp = [[0] * 2',li:'for ind in range(',lb:'for buy in range(2)',cf:'if buy:',free:'max(-prices[ind] + dp[ind+1][0]',own:'max(prices[ind] + dp[ind+1][1]',ret:'return dp[0][1]'},
+s_opt:{init:'ahead = [0, 0]',li:'for ind in range(',cur:'cur = [0, 0]',own:'cur[0] = max(',free:'cur[1] = max(',copy:'ahead = cur',ret:'return ahead[1]'}};
+const SRC={},AT={};
+for(const v in LINES){SRC[v]=CODE[v].replace(/\n$/,'').split('\n');AT[v]={};for(const k in LINES[v]){const s=LINES[v][k],end=s.endsWith('\n'),t=end?s.slice(0,-1):s;
+ const h=SRC[v].flatMap((l,i)=>(end?l.trim()===t:l.includes(t))?[i]:[]);if(h.length!==1)$('err').textContent='Code line not matched: '+v+' '+k;AT[v][k]=h[0]}}
+// ---------- recursion ----------
+function simDFS(v,P){
+ const n=P.length,memo=new Map(),S=[],N=S.nodes=[],st=[];
+ const C=v==='u_dfs'?{fn:'dfs',keys:[...Array(n+1).keys()].reverse(),start:n,name:s=>s===n?'none':'own@'+s,show:s=>String(s),row:s=>s===n?`state ${n} (own none)`:`state ${s} (bought day ${s})`,own:s=>s<n?s:null}
+  :v==='m_dfs'?{fn:'dfs',keys:[0,1],start:0,name:s=>s?'hold':'free',show:s=>s?'True':'False',row:s=>s?'holding':'not holding'}
+  :{fn:'f',keys:[1,0],start:1,name:s=>s?'buy':'sell',show:s=>String(s),row:s=>s?'buy = 1':'buy = 0'};
+ const call=(i,s)=>`${C.fn}(${i}, ${C.show(s)})`;
+ const table=(cur,isNew)=>[{title:'',head:[...Array(n).keys()].map(i=>'day '+i),rows:C.keys.map(s=>({label:C.row(s),cells:[...Array(n).keys()].map(i=>{const k=i+','+s,has=memo.has(k),here=cur&&cur[0]===i&&cur[1]===s;return{v:has?memo.get(k):'·',c:here?(isNew?'new':'now'):(v==='u_dfs'&&s<n&&s>=i?'na':'')}})}))}];
+ const push=(phase,lines,note,o={})=>S.push({phase,lines,note,stack:st.map(f=>({...f,got:[...f.got]})),day:o.i,own:o.i!=null&&C.own?C.own(o.s):null,tables:table(o.i!=null&&o.i<n?[o.i,o.s]:null,o.isNew),vars:{n,...(o.i!=null?{[v==='s_dfs'?'ind':'i']:o.i,[v==='u_dfs'?'state':v==='m_dfs'?'holding':'buy']:C.show(o.s),...(o.i<n?{price:P[o.i]}:{})}:{})},...o});
+ function choices(i,s){const p=P[i];
+  if(v==='u_dfs'){if(s===n)return[{s:n,add:0,l:'skip',ln:'free'},{s:i,add:0,l:'buy',ln:'free'}];const g=p-P[s];return[{s:n,add:g,l:'sell',ln:'own'},{s:i,add:g,l:'sell+rebuy',ln:'own'},{s,add:0,l:'hold',ln:'own'}]}
+  if(v==='m_dfs')return s?[{s:1,add:0,l:'keep',ln:'skip'},{s:0,add:p,l:'sell',ln:'sell'}]:[{s:0,add:0,l:'skip',ln:'skip'},{s:1,add:-p,l:'buy',ln:'buy'}];
+  return s?[{s:0,add:-p,l:'buy',ln:'free'},{s:1,add:0,l:'skip',ln:'free'}]:[{s:1,add:p,l:'sell',ln:'own'},{s:0,add:0,l:'keep',ln:'own'}]}
+ const sign=x=>x<0?`(${x})`:x;
+ function go(i,s,par,edge,ln){
+  const id=N.length,nd={id,par:par?par.id:-1,edge,d:st.length,i,s,start:S.length,kids:[],kind:'done',label:`${i},${C.name(s)}`};N.push(nd);if(par)par.kids.push(nd);
+  const f={id,i,s,got:[],text:call(i,s)};st.push(f);
+  const quick=(phase,key,note,val,kind)=>{nd.kind=kind;nd.ret=val;nd.end=S.length;push(phase,[key,ln],note,{i,s,quick:1});st.pop();return val};
+  if(i===n)return quick('Past the last day','base',`${call(i,s)}: no days are left, so it returns 0.`,0,'base');
+  const k=i+','+s;if(memo.has(k))return quick('Memo hit','hit',`${call(i,s)} is already stored: ${memo.get(k)}.`,memo.get(k),'memo');
+  push('New call',['def',ln],`${call(i,s)}: price today is ${P[i]}. ${s===C.start?'You own nothing.':v==='u_dfs'?`You own the stock bought on day ${s} at ${P[s]}.`:'You hold a stock.'}`,{i,s,enter:1});
+  const ch=choices(i,s);
+  for(const c of ch){const r=go(i+1,c.s,nd,c.l,c.ln);f.got.push({l:c.l,add:c.add,r,total:c.add+r})}
+  const best=Math.max(...f.got.map(g=>g.total));memo.set(k,best);nd.ret=best;nd.end=S.length;
+  const parts=f.got.map(g=>`${g.l}: ${g.add?sign(g.add)+' + '+g.r+' = ':''}${g.total}`).join(', ');
+  const key=s===C.start?'free':'own';
+  push('Best choice',[key,'ret'],`${call(i,s)}. ${parts}. Store the max, ${best}.`,{i,s,isNew:1});
+  st.pop();return best}
+ push('Start',['start'],`Start on day 0 owning nothing: ${call(0,C.start)}.`);
+ const ans=go(0,C.start,null,'','start');
+ push('Return',['start'],`${call(0,C.start)} returned ${ans}. That is the maximum profit.`,{ans});
+ return S}
+// ---------- loops ----------
+function simLoop(v,P){
+ const n=P.length,S=[],push=(phase,lines,note,vars,tables,o={})=>S.push({phase,lines,note,vars:{n,...vars},tables,...o});
+ if(v==='u_it'){const dp=Array(n+1).fill(0),fresh=new Set();
+  const T=(cur,read=[],done)=>[{title:'dp, one slot per state',head:[...Array(n+1).keys()].map(s=>s===n?`${n} (none)`:String(s)),rows:[{label:'dp[state]',cells:dp.map((x,s)=>({v:x,c:s===cur?(done?'new':'now'):read.includes(s)?'read':''}))},{label:'updated for this day?',cells:dp.map((x,s)=>({v:fresh.has(s)?'new':'old',c:fresh.has(s)?'':'na'}))}]}];
+  push('Setup',['init'],`${n+1} slots of zero: states 0 to ${n-1} mean "bought on that day", state ${n} means "own nothing".`,{},T(-1));
+  for(let i=n-1;i>=0;i--){fresh.clear();push('New day',['li'],`Day ${i}, price ${P[i]}. Every slot still holds the answer from day ${i+1}.`,{i,price:P[i]},T(-1),{day:i});
+   for(let s=n;s>=0;s--){const V={i,state:s,price:P[i]};
+    if(s===n){const a=dp[n],b=dp[i];dp[n]=Math.max(a,b);fresh.add(n);push('Own nothing',['free','cf','ls'],`dp[${n}] = max(skip ${a}, buy today dp[${i}] = ${b}) = ${dp[n]}. It is updated first, so the other states can read it.`,V,T(n,[i],1),{day:i})}
+    else{const g=P[i]-P[s],old=dp[s],a=g+dp[n];dp[s]=Math.max(a,old);fresh.add(s);push(s<i?'Holding':'Unused state',['own','prof','ls'],`profit = ${P[i]} − ${P[s]} = ${g}. dp[${s}] = max(sell ${g} + ${dp[n]} = ${a}, keep ${old}) = ${dp[s]}.`+(s>=i?` You cannot yet own a stock bought on day ${s}, so nothing needed depends on this.`:''),{...V,profit:g},T(s,[n],1),{day:i,own:s<i?s:null})}}}
+  push('Return',['ret'],`Return dp[0] = ${dp[0]}. It equals the answer here; dp[${n}] = ${dp[n]} holds the same value.`,{},T(0,[],1),{ans:dp[0]});return S}
+ if(v==='m_it'){let free=0,hold=0;const F=Array(n+1).fill('·'),H=Array(n+1).fill('·');F[n]=H[n]=0;
+  const T=(cur,done)=>[{title:'free and hold for each day (only two numbers are stored)',head:[...Array(n).keys()].map(i=>'day '+i).concat('past end'),rows:[['free',F],['hold',H]].map(([label,a])=>({label,cells:a.map((x,i)=>({v:x,c:i===cur?(done?'new':'now'):i===cur+1&&done?'read':''}))}))}];
+  push('Setup',['init'],'Past the last day there is nothing left to earn, so free = 0 and hold = 0.',{free,hold},T(-1));
+  for(let i=n-1;i>=0;i--){const p=P[i];push('New day',['p','li'],`Day ${i}: p = ${p}. free and hold still describe day ${i+1}.`,{i,p,free,hold},T(i),{day:i});
+   const a=free,b=hold;free=Math.max(a,-p+b);hold=Math.max(b,p+a);F[i]=free;H[i]=hold;
+   push('Update both',['free','own'],`free = max(skip ${a}, buy −${p} + ${b} = ${b-p}) = ${free}. hold = max(keep ${b}, sell ${p} + ${a} = ${p+a}) = ${hold}. Both right sides use the old values.`,{i,p,free,hold},T(i,1),{day:i})}
+  push('Return',['ret'],`Day 0, owning nothing: return free = ${free}.`,{free,hold},T(0,1),{ans:free});return S}
+ const two=v==='s_tab';
+ if(two){const dp=Array.from({length:n+1},(_,i)=>i===n?[0,0]:['·','·']);
+  const T=(r=-1,c=-1,reads=[])=>[{title:'dp[ind][buy]',head:['buy = 0','buy = 1'],rows:dp.map((x,i)=>({label:i===n?`ind ${n} (base)`:'ind '+i,cells:x.map((y,b)=>({v:y,c:i===r&&b===c?'new':reads.includes(i+','+b)?'read':''}))}))}];
+  push('Setup',['init'],`A ${n+1} × 2 table of zeros. Row ${n} is the base case.`,{},T());
+  for(let i=n-1;i>=0;i--){push('New day',['li'],`ind = ${i}, price ${P[i]}. Row ${i+1} is ready.`,{ind:i,price:P[i]},T(),{day:i});
+   for(const b of[0,1]){const p=P[i],x=dp[i+1][b^1],y=dp[i+1][b],a=b?-p+x:p+x;dp[i][b]=Math.max(a,y);
+    push(b?'May buy':'Holding',[b?'free':'own','cf','lb'],b?`dp[${i}][1] = max(buy −${p} + ${x} = ${a}, skip ${y}) = ${dp[i][b]}.`:`dp[${i}][0] = max(sell ${p} + ${x} = ${a}, keep ${y}) = ${dp[i][b]}.`,{ind:i,buy:b,price:p},T(i,b,[(i+1)+','+(b^1),(i+1)+','+b]),{day:i})}}
+  push('Return',['ret'],`Return dp[0][1] = ${dp[0][1]}: day 0, allowed to buy.`,{},T(0,1),{ans:dp[0][1]});return S}
+ let ahead=[0,0],cur=['·','·'];const T=(c=-1,reads=false)=>[{title:'Only two small arrays',head:['[0] holding','[1] may buy'],rows:[['ahead (next day)',ahead,reads?'read':''],['cur (today)',cur,'']].map(([label,a,k])=>({label,cells:a.map((x,b)=>({v:x,c:label[0]==='c'&&b===c?'new':k}))}))}];
+ push('Setup',['init'],'ahead = [0, 0]: past the last day nothing can be earned.',{},T());
+ for(let i=n-1;i>=0;i--){const p=P[i];cur=[0,0];push('New day',['cur','li'],`ind = ${i}, price ${p}. Make a fresh cur.`,{ind:i,price:p},T(),{day:i});
+  cur[0]=Math.max(p+ahead[1],ahead[0]);push('Holding',['own'],`cur[0] = max(sell ${p} + ${ahead[1]} = ${p+ahead[1]}, keep ${ahead[0]}) = ${cur[0]}.`,{ind:i,price:p},T(0,true),{day:i});
+  cur[1]=Math.max(-p+ahead[0],ahead[1]);push('May buy',['free'],`cur[1] = max(buy −${p} + ${ahead[0]} = ${ahead[0]-p}, skip ${ahead[1]}) = ${cur[1]}.`,{ind:i,price:p},T(1,true),{day:i});
+  ahead=cur;push('Move back a day',['copy'],`ahead = cur = [${cur}].`,{ind:i,price:p},T(),{day:i})}
+ push('Return',['ret'],`Return ahead[1] = ${ahead[1]}.`,{},T(),{ans:ahead[1]});return S}
+const simulate=(v,P)=>v.endsWith('dfs')?simDFS(v,P):simLoop(v,P);
+// ---------- drawing ----------
+let who='u',met='dfs',S,at=0,P=CASES.ex[0],ex='0',fit=false;const key=()=>who+'_'+met;
+const KW=new Set('def class return if elif else for while in not and or is None True False self len range int max min float list print'.split(' '));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let doc=false;
+const hi=l=>{if(l.includes("'''")){const was=doc;if((l.split("'''").length-1)%2)doc=!doc;return `<span class="cm">${esc(l)}</span>`}if(doc)return `<span class="cm">${esc(l)}</span>`;
+ return l.replace(/(#.*)|([A-Za-z_]\w*)|(\d+)|([^\w#]+)/g,(a,cm,w,nu)=>cm?`<span class="cm">${esc(a)}</span>`:nu?`<span class="num">${a}</span>`:w&&KW.has(w)?`<span class="kw">${a}</span>`:esc(a))};
+function drawTree(s){
+ const svg=$('tree'),bx=$('tbox'),vis=S.nodes.filter(q=>q.start<=at);
+ if(!vis.length){svg.innerHTML='';svg.style.width=svg.style.height='0';return}
+ const X={},NX=62,NY=70,PAD=38;let leaf=0,deep=0;
+ const put=q=>{const ks=q.kids.filter(c=>c.start<=at);deep=Math.max(deep,q.d);ks.forEach(put);X[q.id]=ks.length?(X[ks[0].id]+X[ks.at(-1).id])/2:PAD+NX*leaf++};put(S.nodes[0]);
+ const Y=q=>30+q.d*NY,W=(leaf-1)*NX+2*PAD,H=deep*NY+64,now=s.stack.at(-1)?.id,bw=bx.clientWidth-18,bh=bx.clientHeight-18,all=Math.min(1,bw/W,bh/H),z=fit?all:Math.max(.75,all);
+ const col={skip:'c1',keep:'c1',hold:'c1',buy:'c2',sell:'c3','sell+rebuy':'c2'};
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.width=W*z+'px';svg.style.height=H*z+'px';
+ svg.innerHTML=vis.filter(q=>q.par>=0).map(q=>{const p=S.nodes[q.par],x=X[p.id],y=Y(p)+18,x2=X[q.id],y2=Y(q)-18,m=(y+y2)/2;return `<path d="M${x} ${y}C${x} ${m} ${x2} ${m} ${x2} ${y2}" style="stroke:var(--${col[q.edge]})"/><text class="el" x="${x2}" y="${y2-4}">${q.edge}</text>`}).join('')
+ +vis.map(q=>{const back=q.end<=at;return `<g class="n ${back?q.kind:''} ${q.id===now?'now':''}" data-s="${q.start}"><title>Call ${q.label}${back?' returns '+q.ret:''}</title><rect x="${X[q.id]-28}" y="${Y(q)-18}" width="56" height="36" rx="8"/><text x="${X[q.id]}" y="${Y(q)-3}">${q.label}</text><text x="${X[q.id]}" y="${Y(q)+12}">${back?'= '+q.ret:'…'}</text></g>`}).join('');
+ const f=S.nodes[now??0];bx.scrollLeft=X[f.id]*z-bw/2;bx.scrollTop=Y(f)*z-bh/2}
+function draw(){
+ const s=S[at],dfs=met==='dfs';
+ $('cnt').textContent=`Step ${at+1} of ${S.length}`;$('fill').style.width=at/(S.length-1)*100+'%';
+ $('rs').disabled=$('pv').disabled=at===0;$('nx').disabled=$('sk').disabled=at===S.length-1;$('sk').textContent=dfs?'Finish call':'Next day';
+ $('phase').textContent=s.phase;$('note').textContent=s.note;$('vars').innerHTML=Object.entries(s.vars).map(([k,v])=>`<span>${k} = ${v}</span>`).join('');
+ const li=$('code').children;for(const l of li)l.className='';s.lines.forEach((k,x)=>{const l=li[AT[key()][k]];if(l&&!l.className)l.className=x?'soft':'on'});
+ const mx=Math.max(1,...P);$('chart').innerHTML=P.map((p,i)=>`<div class="${s.day===i?'now':''} ${s.own===i?'own':''}"><span>${p}</span><i style="height:${p/mx*90+4}px"></i><small>day ${i}</small></div>`).join('');
+ $('stkw').hidden=$('treew').hidden=!dfs;$('tname').textContent=dfs?'Memo table':'Table';
+ $('tablecap').textContent=dfs?'A dot means not worked out yet.'+(key()==='u_dfs'?' Faded cells can never happen: you cannot own a stock you have not bought.':''):'Green was just written. A blue outline was read.';
+ $('tables').innerHTML=s.tables.map(t=>`${t.title?`<h3>${t.title}</h3>`:''}<table><tr><th></th>${t.head.map(h=>`<th>${h}</th>`).join('')}</tr>${t.rows.map(r=>`<tr><th>${r.label}</th>${r.cells.map(c=>`<td class="${c.c}">${c.v}</td>`).join('')}</tr>`).join('')}</table>`).join('');
+ const now=document.querySelector('#tables .new,#tables .now');if(now){const w=$('tables'),l=now.offsetLeft;if(l<w.scrollLeft+100||l>w.scrollLeft+w.clientWidth-50)w.scrollLeft=l-w.clientWidth/2}
+ if(dfs){$('stk').innerHTML=s.stack.length?s.stack.map(f=>`<li>${f.text}${f.got.length?': '+f.got.map(g=>`${g.l} ${g.total}`).join(', '):''}</li>`).join(''):'<li>Empty</li>';drawTree(s)}
+}
+const go=k=>{at=Math.max(0,Math.min(S.length-1,k));draw()};
+function load(k=0){
+ for(const b of document.querySelectorAll('#who button'))b.setAttribute('aria-pressed',b.dataset.w===who);
+ const c=who==='c';$('con').hidden=!c;document.querySelector('main').hidden=c;$('metnav').hidden=c;$('tools').hidden=c;
+ if(c){$('how').textContent='The problem: buy and sell as often as you like, hold at most one stock, and make the most profit.';return}
+ $('met').innerHTML=WHO[who][1].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===met}">${MNAME[m]}</button>`).join('');
+ $('how').textContent=HOW[key()];$('ctitle').textContent=who==='u'?'Your code':who==='m'?'My code':"Striver's approach";
+ doc=false;$('code').innerHTML=SRC[key()].map((l,i)=>`<li><i class="n">${i+1}</i>${hi(l)}</li>`).join('');
+ S=simulate(key(),P);go(k)}
+$('who').innerHTML=Object.entries(WHO).map(([k,[n]])=>`<button type="button" data-w="${k}">${n}</button>`).join('');
+$('who').onclick=e=>{const w=e.target.dataset.w;if(!w)return;who=w;if(w!=='c'&&!WHO[w][1].includes(met))met=w==='s'&&met==='it'?'tab':met==='dfs'?'dfs':'it';load()};
+$('met').onclick=e=>{const m=e.target.dataset.m;if(m){met=m;load()}};
+$('ex').innerHTML=CASES.ex.map((a,i)=>`<option value="${i}">[${a}]</option>`).join('')+'<option value="own">Your own …</option>';
+function parse(t){const a=t.replace(/[\[\]\s]/g,'').split(',').filter(x=>x!=='');if(!a.length)throw'Enter at least one price.';if(a.some(x=>!/^\d+$/.test(x)||+x>999))throw'Use whole numbers from 0 to 999.';if(a.length>8)throw'Use 8 days or fewer so the tree stays readable.';return a.map(Number)}
+const runOwn=k=>{try{P=parse($('own').value);$('err').textContent='';load(k)}catch(e){$('err').textContent=String(e)}};
+const pick=(v,k=0)=>{ex=v;$('ex').value=v;$('ownl').hidden=$('run').hidden=v!=='own';if(v==='own')runOwn(k);else{P=CASES.ex[v];$('err').textContent='';load(k)}};
+$('ex').onchange=e=>pick(e.target.value);$('run').onclick=()=>runOwn(0);
+$('rs').onclick=()=>go(0);$('pv').onclick=()=>go(at-1);$('nx').onclick=()=>go(at+1);
+$('sk').onclick=()=>{const s=S[at];let k=at+1;if(met==='dfs'){const d=s.stack.length;if(s.quick)return go(k);while(k<S.length-1&&!(s.enter?S[k].isNew&&S[k].stack.length===d:S[k].stack.length<d))k++}else while(k<S.length-1&&(S[k].day===s.day))k++;go(k)};
+$('fit').onclick=()=>{fit=!fit;$('fit').setAttribute('aria-pressed',fit);$('fit').textContent=fit?'Zoom in on current call':'Fit tree to box';drawTree(S[at])};
+$('tree').onclick=e=>{const g=e.target.closest('.n');if(g)go(+g.dataset.s)};
+addEventListener('keydown',e=>{if(who==='c'||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});
+concept();
+const root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,lab=()=>$('theme').textContent=dark()?'Light theme':'Dark theme';
+try{const t=localStorage.getItem('s2-theme');if(t)root.dataset.theme=t}catch{}
+$('theme').onclick=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('s2-theme',t)}catch{}lab()};lab();
+const start=d=>{d=d||{};if(WHO[d.who])who=d.who;if(LINES[who+'_'+d.met])met=d.met;if(d.own!=null)$('own').value=d.own;pick(d.ex??'0',d.at||0)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({who,met,ex,at,own:$('own').value}));hot?.ready?hot.ready(start):start(hot?.data);
+globalThis.__t={simulate,AT,CODE,parse};
+
+}</script></body></html>

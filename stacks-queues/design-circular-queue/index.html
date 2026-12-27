@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Design Circular Queue</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --panel:#161a21;
+    --line:#2a2f3a;
+    --line-soft:#1e222b;
+    --text:#e7e9ee;
+    --sub:#8b93a3;
+    --accent:#4fd1a5;
+    --accent-dim:#1f4438;
+    --warn:#e2b93b;
+    --warn-dim:#4a3d17;
+    --empty:#1a1d24;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'SF Mono','Consolas','Menlo',monospace;
+    padding:32px 20px 48px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .layout{
+    display:flex;
+    align-items:flex-start;
+    gap:32px;
+    max-width:900px;
+    width:100%;
+    justify-content:center;
+  }
+  .col-left{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    flex-shrink:0;
+  }
+  .col-right{
+    display:flex;
+    flex-direction:column;
+    padding-top:2px;
+  }
+  @media (max-width: 880px){
+    .layout{ flex-direction:column; align-items:center; }
+    .col-right{ width:420px; }
+  }
+  h1{
+    font-size:15px;
+    font-weight:600;
+    letter-spacing:0.02em;
+    margin:0 0 4px;
+    color:var(--text);
+  }
+  .sub{
+    font-size:12px;
+    color:var(--sub);
+    margin:0 0 18px;
+  }
+
+  .mode-row{
+    display:flex;
+    gap:8px;
+    margin-bottom:18px;
+  }
+  .mode-btn{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--sub);
+    padding:8px 14px;
+    font-family:inherit;
+    font-size:12px;
+    cursor:pointer;
+    transition:background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .mode-btn:hover{border-color:#3a4150; color:var(--text);}
+  .mode-btn.active{
+    background:var(--accent-dim);
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+
+  .formula-card{
+    width:420px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:14px 18px;
+    margin-bottom:22px;
+  }
+  .formula-title{
+    font-size:10px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--sub);
+    margin-bottom:10px;
+  }
+  .formula-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px 14px;
+  }
+  .formula-item{
+    background:var(--bg);
+    border:1px solid var(--line-soft);
+    border-radius:6px;
+    padding:8px 10px;
+  }
+  .formula-item .f-name{
+    font-size:10px;
+    color:var(--sub);
+    margin-bottom:3px;
+  }
+  .formula-item .f-expr{
+    font-size:13px;
+    color:var(--accent);
+    font-weight:600;
+  }
+  .formula-item.warn .f-expr{color:var(--warn);}
+
+  .stage{
+    position:relative;
+    width:420px;
+    height:420px;
+    margin-bottom:24px;
+  }
+  svg{overflow:visible;}
+  .slot-bg{
+    fill:var(--empty);
+    stroke:var(--line);
+    stroke-width:1.5;
+    transition:fill 0.25s ease, stroke 0.25s ease;
+  }
+  .slot-bg.filled{
+    fill:var(--accent-dim);
+    stroke:var(--accent);
+  }
+  .slot-bg.touched{
+    stroke:var(--warn);
+  }
+  .slot-val{
+    fill:var(--text);
+    font-size:16px;
+    font-weight:600;
+    text-anchor:middle;
+    dominant-baseline:central;
+  }
+  .slot-idx{
+    fill:var(--sub);
+    font-size:10px;
+    text-anchor:middle;
+    dominant-baseline:central;
+  }
+  .ptr-label{
+    font-size:11px;
+    font-weight:600;
+    text-anchor:middle;
+  }
+  .center-count{
+    fill:var(--text);
+    font-size:34px;
+    font-weight:600;
+    text-anchor:middle;
+    dominant-baseline:central;
+  }
+  .center-sub{
+    fill:var(--sub);
+    font-size:11px;
+    text-anchor:middle;
+    dominant-baseline:central;
+  }
+  .panel{
+    width:420px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:16px 18px;
+  }
+  .row{
+    display:flex;
+    gap:10px;
+    margin-bottom:12px;
+  }
+  input[type=text]{
+    flex:1;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--text);
+    padding:9px 10px;
+    font-family:inherit;
+    font-size:13px;
+    outline:none;
+  }
+  input[type=text]:focus{border-color:var(--accent);}
+  button{
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--text);
+    padding:9px 16px;
+    font-family:inherit;
+    font-size:13px;
+    cursor:pointer;
+    transition:background 0.15s ease, border-color 0.15s ease;
+  }
+  button:hover{background:#1c212b; border-color:#3a4150;}
+  button:active{transform:scale(0.98);}
+  button.primary{
+    background:var(--accent-dim);
+    border-color:var(--accent);
+    color:var(--accent);
+  }
+  button.primary:hover{background:#245243;}
+  button:disabled{opacity:0.35; cursor:not-allowed;}
+  .error{
+    font-size:12px;
+    color:var(--warn);
+    min-height:16px;
+    margin:-4px 0 10px;
+  }
+  .stats{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .stat{
+    background:var(--bg);
+    border:1px solid var(--line-soft);
+    border-radius:6px;
+    padding:8px 10px;
+  }
+  .stat-label{font-size:10px; color:var(--sub); margin-bottom:3px;}
+  .stat-val{font-size:15px; font-weight:600;}
+  .log{
+    font-size:12px;
+    color:var(--sub);
+    border-top:1px solid var(--line-soft);
+    padding-top:10px;
+    max-height:90px;
+    overflow-y:auto;
+  }
+  .log div{padding:2px 0;}
+  .log .op-en{color:var(--accent);}
+  .log .op-de{color:var(--warn);}
+  .size-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+    font-size:12px;
+    color:var(--sub);
+  }
+  .size-row input[type=range]{flex:1;}
+  .size-row span{min-width:16px; text-align:right; color:var(--text);}
+
+  /* example mode panel */
+  .example-desc{
+    font-size:13px;
+    line-height:1.5;
+    color:var(--text);
+    min-height:56px;
+    margin-bottom:14px;
+    padding-bottom:14px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .example-desc .tag{
+    display:inline-block;
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:0.03em;
+    padding:2px 7px;
+    border-radius:4px;
+    background:var(--accent-dim);
+    color:var(--accent);
+    margin-right:8px;
+    text-transform:uppercase;
+    vertical-align:middle;
+  }
+  .example-desc .tag.op-de{
+    background:var(--warn-dim);
+    color:var(--warn);
+  }
+  .example-controls{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .example-progress{
+    font-size:12px;
+    color:var(--sub);
+  }
+  .hidden{display:none !important;}
+@media(max-width:480px){.col-left,.col-right,.col-left>*,.col-right>*{max-width:calc(100vw - 32px);min-width:0;box-sizing:border-box}.example-controls,.stats,.formula-grid{flex-wrap:wrap}.stats{display:flex}.stage svg{max-width:100%;height:auto}}
+</style>
+</head>
+<body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+
+<div class="layout">
+<div class="col-left">
+
+<h1>Design Circular Queue</h1>
+<p class="sub">array-backed ring buffer, front/rear wrap via modulo</p>
+
+<div class="mode-row">
+  <button class="mode-btn" id="customModeBtn">Custom</button>
+  <button class="mode-btn active" id="exampleModeBtn">Example (size 10)</button>
+</div>
+
+<div class="stage">
+  <svg viewBox="0 0 420 420" width="420" height="420">
+    <g id="slots"></g>
+    <g id="pointers"></g>
+    <text id="centerCount" class="center-count" x="210" y="200">0</text>
+    <text id="centerSub" class="center-sub" x="210" y="228">of 8 slots</text>
+  </svg>
+</div>
+
+</div>
+<div class="col-right">
+
+<div class="formula-card">
+  <div class="formula-title">core formulas</div>
+  <div class="formula-grid">
+    <div class="formula-item">
+      <div class="f-name">on enqueue</div>
+      <div class="f-expr">rear = (rear + 1) % CAP</div>
+    </div>
+    <div class="formula-item">
+      <div class="f-name">on dequeue</div>
+      <div class="f-expr">front = (front + 1) % CAP</div>
+    </div>
+    <div class="formula-item warn">
+      <div class="f-name">queue full</div>
+      <div class="f-expr">count == CAP</div>
+    </div>
+    <div class="formula-item warn">
+      <div class="f-name">queue empty</div>
+      <div class="f-expr">count == 0</div>
+    </div>
+  </div>
+</div>
+
+<!-- custom mode panel -->
+<div class="panel hidden" id="customPanel">
+  <div class="size-row">
+    <label for="capRange">capacity</label>
+    <input type="range" id="capRange" min="4" max="10" value="8" step="1">
+    <span id="capOut">8</span>
+  </div>
+
+  <div class="row">
+    <input type="text" id="valInput" placeholder="value to enqueue" maxlength="6">
+    <button class="primary" id="enqBtn">Enqueue</button>
+    <button id="deqBtn">Dequeue</button>
+  </div>
+  <div class="error" id="errMsg"></div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">front</div>
+      <div class="stat-val" id="frontVal">-</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">rear</div>
+      <div class="stat-val" id="rearVal">-</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">count</div>
+      <div class="stat-val" id="countVal">0 / 8</div>
+    </div>
+  </div>
+
+  <div class="log" id="logBox"></div>
+</div>
+
+<!-- example mode panel -->
+<div class="panel" id="examplePanel">
+  <div class="example-desc" id="exampleDesc"></div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">front</div>
+      <div class="stat-val" id="exFrontVal">-</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">rear</div>
+      <div class="stat-val" id="exRearVal">-</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">count</div>
+      <div class="stat-val" id="exCountVal">0 / 10</div>
+    </div>
+  </div>
+
+  <div class="example-controls">
+    <button id="exPrevBtn">&larr; Prev</button>
+    <span class="example-progress" id="exProgress">1 / 1</span>
+    <button id="exNextBtn">Next &rarr;</button>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+/* ---------- shared drawing ---------- */
+const svgSlots = document.getElementById('slots');
+const svgPtrs = document.getElementById('pointers');
+const centerCount = document.getElementById('centerCount');
+const centerSub = document.getElementById('centerSub');
+const CX = 210, CY = 200, R = 140, SLOT_R = 30;
+
+function slotPos(i, n){
+  const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+  return { x: CX + R * Math.cos(angle), y: CY + R * Math.sin(angle) };
+}
+
+function addPointerLabel(x, y, text, colorVar){
+  const t = document.createElementNS('http://www.w3.org/2000/svg','text');
+  t.setAttribute('x', x);
+  t.setAttribute('y', y);
+  t.setAttribute('class', 'ptr-label');
+  t.setAttribute('fill', getComputedStyle(document.documentElement).getPropertyValue(colorVar));
+  t.textContent = text;
+  svgPtrs.appendChild(t);
+}
+
+// draws the ring for a given {arr, CAP, front, rear, count, touched}
+function drawQueue(state){
+  const { arr, CAP, front, rear, count, touched } = state;
+  svgSlots.innerHTML = '';
+  svgPtrs.innerHTML = '';
+
+  for(let i = 0; i < CAP; i++){
+    const p = slotPos(i, CAP);
+    const filled = arr[i] !== null;
+    const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+
+    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx', p.x);
+    circle.setAttribute('cy', p.y);
+    circle.setAttribute('r', SLOT_R);
+    let cls = 'slot-bg' + (filled ? ' filled' : '');
+    if(touched === i) cls += ' touched';
+    circle.setAttribute('class', cls);
+    g.appendChild(circle);
+
+    if(filled){
+      const val = document.createElementNS('http://www.w3.org/2000/svg','text');
+      val.setAttribute('x', p.x);
+      val.setAttribute('y', p.y - 2);
+      val.setAttribute('class', 'slot-val');
+      val.textContent = arr[i];
+      g.appendChild(val);
+    }
+
+    const idx = document.createElementNS('http://www.w3.org/2000/svg','text');
+    idx.setAttribute('x', p.x);
+    idx.setAttribute('y', p.y + (filled ? 20 : 0));
+    idx.setAttribute('class', 'slot-idx');
+    idx.textContent = i;
+    g.appendChild(idx);
+
+    svgSlots.appendChild(g);
+  }
+
+  if(count > 0){
+    const pf = slotPos(front, CAP);
+    const pr = slotPos(rear, CAP);
+    addPointerLabel(pf.x, pf.y - SLOT_R - 14, 'front', '--accent');
+    addPointerLabel(pr.x, pr.y + SLOT_R + 20, 'rear', '--warn');
+  }
+
+  centerCount.textContent = count;
+  centerSub.textContent = 'of ' + CAP + ' slots';
+}
+
+/* ---------- mode switching ---------- */
+const customModeBtn = document.getElementById('customModeBtn');
+const exampleModeBtn = document.getElementById('exampleModeBtn');
+const customPanel = document.getElementById('customPanel');
+const examplePanel = document.getElementById('examplePanel');
+
+function setMode(mode){
+  if(mode === 'custom'){
+    customModeBtn.classList.add('active');
+    exampleModeBtn.classList.remove('active');
+    customPanel.classList.remove('hidden');
+    examplePanel.classList.add('hidden');
+    renderCustom();
+  } else {
+    exampleModeBtn.classList.add('active');
+    customModeBtn.classList.remove('active');
+    examplePanel.classList.remove('hidden');
+    customPanel.classList.add('hidden');
+    renderExample();
+  }
+}
+
+customModeBtn.addEventListener('click', () => setMode('custom'));
+exampleModeBtn.addEventListener('click', () => setMode('example'));
+
+/* ---------- custom (interactive) mode ---------- */
+let CAP = 8;
+let arr = new Array(CAP).fill(null);
+let front = 0;
+let rear = -1;
+let count = 0;
+
+const frontVal = document.getElementById('frontVal');
+const rearVal = document.getElementById('rearVal');
+const countVal = document.getElementById('countVal');
+const errMsg = document.getElementById('errMsg');
+const logBox = document.getElementById('logBox');
+const valInput = document.getElementById('valInput');
+const capRange = document.getElementById('capRange');
+const capOut = document.getElementById('capOut');
+
+function renderCustom(){
+  drawQueue({ arr, CAP, front, rear, count, touched: null });
+  frontVal.textContent = count > 0 ? front : '-';
+  rearVal.textContent = count > 0 ? rear : '-';
+  countVal.textContent = count + ' / ' + CAP;
+  document.getElementById('enqBtn').disabled = count === CAP;
+  document.getElementById('deqBtn').disabled = count === 0;
+}
+
+function log(msg, cls){
+  const d = document.createElement('div');
+  if(cls) d.className = cls;
+  d.textContent = msg;
+  logBox.insertBefore(d, logBox.firstChild);
+}
+
+function showError(msg){
+  errMsg.textContent = msg;
+  if(msg){
+    clearTimeout(showError._t);
+    showError._t = setTimeout(() => { errMsg.textContent = ''; }, 2200);
+  }
+}
+
+function enqueue(){
+  const v = valInput.value.trim();
+  if(v === ''){
+    showError('Enter a value first');
+    return;
+  }
+  if(count === CAP){
+    showError('Queue overflow — full at ' + CAP + ' slots');
+    return;
+  }
+  rear = (rear + 1) % CAP;
+  arr[rear] = v;
+  count++;
+  log('enqueue(' + v + ')  →  rear = ' + rear, 'op-en');
+  valInput.value = '';
+  renderCustom();
+}
+
+function dequeue(){
+  if(count === 0){
+    showError('Queue underflow — nothing to dequeue');
+    return;
+  }
+  const v = arr[front];
+  arr[front] = null;
+  log('dequeue()  →  ' + v + '  (front was ' + front + ')', 'op-de');
+  front = (front + 1) % CAP;
+  count--;
+  renderCustom();
+}
+
+function resize(newCap){
+  CAP = newCap;
+  arr = new Array(CAP).fill(null);
+  front = 0;
+  rear = -1;
+  count = 0;
+  logBox.innerHTML = '';
+  log('capacity set to ' + CAP);
+  renderCustom();
+}
+
+document.getElementById('enqBtn').addEventListener('click', enqueue);
+document.getElementById('deqBtn').addEventListener('click', dequeue);
+valInput.addEventListener('keydown', e => { if(e.key === 'Enter') enqueue(); });
+capRange.addEventListener('input', () => {
+  capOut.textContent = capRange.value;
+  resize(parseInt(capRange.value, 10));
+});
+
+/* ---------- example (predefined, size 10) mode ---------- */
+const EX_CAP = 10;
+const exampleOps = [
+  {type:'enqueue', val:5},
+  {type:'enqueue', val:10},
+  {type:'enqueue', val:15},
+  {type:'enqueue', val:20},
+  {type:'enqueue', val:25},
+  {type:'dequeue'},
+  {type:'dequeue'},
+  {type:'enqueue', val:30},
+  {type:'enqueue', val:35},
+  {type:'enqueue', val:40},
+  {type:'dequeue'},
+  {type:'enqueue', val:45},
+  {type:'enqueue', val:50},
+  {type:'enqueue', val:55},
+  {type:'enqueue', val:60},
+  {type:'dequeue'},
+  {type:'enqueue', val:65},
+  {type:'enqueue', val:70},
+  {type:'enqueue', val:75},
+  {type:'dequeue'},
+  {type:'dequeue'},
+  {type:'dequeue'}
+];
+
+function buildExampleSteps(){
+  let simArr = new Array(EX_CAP).fill(null);
+  let simFront = 0, simRear = -1, simCount = 0;
+  const steps = [];
+
+  steps.push({
+    arr: simArr.slice(), front: simFront, rear: simRear, count: simCount,
+    touched: null, tag: 'start', desc: 'Empty circular queue, capacity ' + EX_CAP + '. front = 0, rear = -1, count = 0.'
+  });
+
+  exampleOps.forEach(op => {
+    if(op.type === 'enqueue'){
+      if(simCount === EX_CAP){
+        steps.push({
+          arr: simArr.slice(), front: simFront, rear: simRear, count: simCount,
+          touched: null, tag: 'blocked',
+          desc: 'enqueue(' + op.val + ') blocked — count (' + simCount + ') equals CAP (' + EX_CAP + '). Queue is full.'
+        });
+        return;
+      }
+      const oldRear = simRear;
+      simRear = (simRear + 1) % EX_CAP;
+      simArr[simRear] = op.val;
+      simCount++;
+      steps.push({
+        arr: simArr.slice(), front: simFront, rear: simRear, count: simCount,
+        touched: simRear, tag: 'enqueue',
+        desc: 'enqueue(' + op.val + ') — rear = (' + oldRear + ' + 1) % ' + EX_CAP + ' = ' + simRear + ' → arr[' + simRear + '] = ' + op.val + '.'
+      });
+    } else if(op.type === 'dequeue'){
+      if(simCount === 0){
+        steps.push({
+          arr: simArr.slice(), front: simFront, rear: simRear, count: simCount,
+          touched: null, tag: 'blocked',
+          desc: 'dequeue() blocked — count is 0. Queue is empty.'
+        });
+        return;
+      }
+      const v = simArr[simFront];
+      const oldFront = simFront;
+      simArr[simFront] = null;
+      simFront = (simFront + 1) % EX_CAP;
+      simCount--;
+      steps.push({
+        arr: simArr.slice(), front: simFront, rear: simRear, count: simCount,
+        touched: oldFront, tag: 'dequeue',
+        desc: 'dequeue() — value = arr[' + oldFront + '] = ' + v + '. front = (' + oldFront + ' + 1) % ' + EX_CAP + ' = ' + simFront + '.'
+      });
+    }
+  });
+
+  return steps;
+}
+
+const exampleSteps = buildExampleSteps();
+let exIdx = 0;
+
+const exampleDesc = document.getElementById('exampleDesc');
+const exFrontVal = document.getElementById('exFrontVal');
+const exRearVal = document.getElementById('exRearVal');
+const exCountVal = document.getElementById('exCountVal');
+const exProgress = document.getElementById('exProgress');
+const exPrevBtn = document.getElementById('exPrevBtn');
+const exNextBtn = document.getElementById('exNextBtn');
+
+function renderExample(){
+  const s = exampleSteps[exIdx];
+  drawQueue({ arr: s.arr, CAP: EX_CAP, front: s.front, rear: s.rear, count: s.count, touched: s.touched });
+
+  const tagCls = s.tag === 'dequeue' ? 'tag op-de' : (s.tag === 'blocked' ? 'tag op-de' : 'tag');
+  exampleDesc.innerHTML = '<span class="' + tagCls + '">' + s.tag + '</span>' + s.desc;
+
+  exFrontVal.textContent = s.count > 0 ? s.front : '-';
+  exRearVal.textContent = s.count > 0 ? s.rear : '-';
+  exCountVal.textContent = s.count + ' / ' + EX_CAP;
+
+  exProgress.textContent = (exIdx + 1) + ' / ' + exampleSteps.length;
+  exPrevBtn.disabled = exIdx === 0;
+  exNextBtn.disabled = exIdx === exampleSteps.length - 1;
+}
+
+exPrevBtn.addEventListener('click', () => { if(exIdx > 0){ exIdx--; renderExample(); } });
+exNextBtn.addEventListener('click', () => { if(exIdx < exampleSteps.length - 1){ exIdx++; renderExample(); } });
+
+document.addEventListener('keydown', e => {
+  if(examplePanel.classList.contains('hidden')) return;
+  if(e.key === 'ArrowRight') exNextBtn.click();
+  if(e.key === 'ArrowLeft') exPrevBtn.click();
+});
+
+/* ---------- init ---------- */
+renderExample();
+log('queue initialized, capacity 8');
+</script>
+
+</body>
+</html>

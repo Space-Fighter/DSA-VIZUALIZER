@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tower of Hanoi — Recursion Visualizer</title>
+<style>
+  :root {
+    --bg: #12181c;
+    --panel: #1a2229;
+    --panel-2: #202a32;
+    --line: #2c3944;
+    --ink: #e9edf0;
+    --ink-dim: #8fa1ab;
+    --brass: #d1a35a;
+    --brass-dim: #8a713f;
+    --peg: #3a3025;
+    --base: #241d16;
+    --accent: #5fb8a8;
+    --danger: #c96a4e;
+    --mono: "SF Mono", "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
+    --serif: "Iowan Old Style", "Source Serif Pro", Georgia, serif;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 16px 40px;
+    min-height: 100%;
+  }
+
+  .wrap { width: 100%; max-width: 920px; }
+
+  header { margin-bottom: 22px; }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 28px;
+    letter-spacing: 0.2px;
+    margin: 0 0 6px;
+    color: var(--ink);
+  }
+  h1 em { color: var(--brass); font-style: normal; }
+  .sub {
+    color: var(--ink-dim);
+    font-size: 13px;
+    line-height: 1.6;
+    max-width: 62ch;
+  }
+
+  /* controls */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 20px 0 18px;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-dim);
+  }
+  .field input[type="number"] {
+    width: 56px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 6px;
+    padding: 6px 8px;
+    font-family: var(--mono);
+    font-size: 14px;
+  }
+  input[type="range"] {
+    accent-color: var(--brass);
+    width: 110px;
+  }
+  button {
+    font-family: var(--mono);
+    font-size: 13px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel-2);
+    color: var(--ink);
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+  }
+  button:hover:not(:disabled) { border-color: var(--brass-dim); background: #26313a; }
+  button:active:not(:disabled) { transform: translateY(1px); }
+  button:disabled { opacity: 0.35; cursor: not-allowed; }
+  button.primary {
+    background: var(--brass);
+    color: #1a1305;
+    border-color: var(--brass);
+    font-weight: 600;
+  }
+  button.primary:hover:not(:disabled) { background: #dfae66; }
+  .spacer { flex: 1 1 auto; }
+
+  /* stage */
+  .stage {
+    position: relative;
+    background: linear-gradient(180deg, #171f25, #131a1f);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 30px 18px 0;
+    height: 300px;
+    overflow: hidden;
+  }
+  .rods {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    height: 100%;
+  }
+  .rod-col {
+    position: relative;
+    width: 33.33%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .peg {
+    position: absolute;
+    bottom: 26px;
+    width: 10px;
+    height: 200px;
+    background: linear-gradient(90deg, #4a3c2a, var(--peg) 40%, #241c12);
+    border-radius: 4px 4px 0 0;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+  }
+  .base {
+    position: absolute;
+    bottom: 0;
+    left: 6%;
+    right: 6%;
+    height: 26px;
+    background: linear-gradient(180deg, #3a2e1f, var(--base));
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  }
+  .rod-label {
+    position: absolute;
+    bottom: 4px;
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 1px;
+  }
+
+  .disk {
+    position: absolute;
+    height: 22px;
+    border-radius: 5px;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #10161a;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.25), 0 2px 4px rgba(0,0,0,0.35);
+    transition: left 0.5s cubic-bezier(.65,.05,.36,1), top 0.4s cubic-bezier(.65,.05,.36,1);
+    will-change: left, top;
+  }
+  .disk.lifted { transition: top 0.28s ease; }
+
+  /* move log */
+  .log-panel {
+    margin-top: 18px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    max-height: 220px;
+  }
+  .log-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-dim);
+  }
+  .log-head .count { color: var(--brass); }
+  .log-body {
+    overflow-y: auto;
+    padding: 6px 0;
+    font-size: 12.5px;
+    line-height: 1.9;
+  }
+  .log-body::-webkit-scrollbar { width: 8px; }
+  .log-body::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+  .log-row {
+    padding: 3px 16px;
+    color: var(--ink-dim);
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .log-row .idx { color: #566169; margin-right: 8px; }
+  .log-row.current {
+    background: rgba(209,163,90,0.12);
+    color: var(--ink);
+    border-left: 2px solid var(--brass);
+  }
+  .log-row.done { color: #5c6a72; }
+
+  /* status strip */
+  .status {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--ink-dim);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .status .win { color: var(--accent); }
+  code.dict {
+    font-size: 11.5px;
+    color: var(--ink-dim);
+    background: var(--panel-2);
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f4f1ea;
+      --panel: #ffffff;
+      --panel-2: #f0ede4;
+      --line: #ddd6c6;
+      --ink: #241f16;
+      --ink-dim: #7a7264;
+      --peg: #b89b6e;
+      --base: #4a3c28;
+      --accent: #2f8f7a;
+    }
+  }
+
+  footer {
+    margin-top: 22px;
+    font-size: 11px;
+    color: #4a555c;
+    text-align: center;
+  }
+
+  @media (max-width: 520px) {
+    .stage { height: 240px; }
+    .peg { height: 150px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<div class="wrap">
+  <header>
+    <h1>Tower of <em>Hanoi</em></h1>
+    <div class="sub">A step-through visualization of the recursive solver: move n−1 disks out of the way, move the largest disk, then move the n−1 disks back on top of it. Every move below is generated by that same recursion, in order.</div>
+  </header>
+
+  <div class="controls">
+    <div class="field">
+      <label for="diskCount">disks</label>
+      <input type="number" id="diskCount" min="1" max="8" value="4">
+    </div>
+    <button id="buildBtn" class="primary">Build</button>
+    <div class="spacer"></div>
+    <button id="stepBackBtn" title="Previous move">◂ Step</button>
+    <button id="playBtn" class="primary">▶ Play</button>
+    <button id="stepFwdBtn" title="Next move">Step ▸</button>
+    <button id="resetBtn">Reset</button>
+    <div class="field">
+      <label for="speed">speed</label>
+      <input type="range" id="speed" min="80" max="1400" value="500" step="20">
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="rods" id="rods">
+      <div class="rod-col" data-rod="A">
+        <div class="base"></div>
+        <div class="peg"></div>
+        <div class="rod-label">A</div>
+      </div>
+      <div class="rod-col" data-rod="B">
+        <div class="base"></div>
+        <div class="peg"></div>
+        <div class="rod-label">B</div>
+      </div>
+      <div class="rod-col" data-rod="C">
+        <div class="base"></div>
+        <div class="peg"></div>
+        <div class="rod-label">C</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="status">
+    <div>move <span id="moveIdx">0</span> / <span id="moveTotal">0</span> &nbsp;·&nbsp; total for n disks = 2ⁿ−1</div>
+    <div id="stateDict"><code class="dict">rods = {'A': [], 'B': [], 'C': []}</code></div>
+  </div>
+
+  <div class="log-panel">
+    <div class="log-head">
+      <span>move log</span>
+      <span class="count" id="logCount">0 moves generated</span>
+    </div>
+    <div class="log-body" id="logBody"></div>
+  </div>
+
+  <footer>disk size 1 (smallest) → n (largest) · rendered from the exact recursive move order</footer>
+</div>
+
+<script>
+(() => {
+  const rodsEl = document.getElementById('rods');
+  const diskCountInput = document.getElementById('diskCount');
+  const buildBtn = document.getElementById('buildBtn');
+  const playBtn = document.getElementById('playBtn');
+  const stepFwdBtn = document.getElementById('stepFwdBtn');
+  const stepBackBtn = document.getElementById('stepBackBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  const speedInput = document.getElementById('speed');
+  const moveIdxEl = document.getElementById('moveIdx');
+  const moveTotalEl = document.getElementById('moveTotal');
+  const logBody = document.getElementById('logBody');
+  const logCount = document.getElementById('logCount');
+  const stateDict = document.getElementById('stateDict');
+
+  const rodCols = { A: rodsEl.querySelector('[data-rod="A"]'), B: rodsEl.querySelector('[data-rod="B"]'), C: rodsEl.querySelector('[data-rod="C"]') };
+  const rodOrder = ['A', 'B', 'C'];
+
+  let n = 4;
+  let moves = [];       // [{disk, from, to}]
+  let rods = {};         // current logical stacks, rebuilt from moves[0..idx)
+  let diskEls = {};      // disk number -> DOM el
+  let idx = 0;           // number of moves applied so far
+  let playing = false;
+  let timer = null;
+
+  const DISK_COLORS = [
+    '#5fb8a8', '#6fa8d8', '#8f8fd8', '#c07fd0',
+    '#d1a35a', '#d98a5f', '#c96a6a', '#6fc98a'
+  ];
+
+  function colorFor(disk) {
+    return DISK_COLORS[(disk - 1) % DISK_COLORS.length];
+  }
+
+  // ---- generate the exact recursive move sequence (mirrors the python code) ----
+  function generateMoves(n, source, auxiliary, destination, moveList) {
+    if (n === 1) {
+      moveList.push({ disk: 1, from: source, to: destination });
+      return;
+    }
+    generateMoves(n - 1, source, destination, auxiliary, moveList);
+    moveList.push({ disk: n, from: source, to: destination });
+    generateMoves(n - 1, auxiliary, source, destination, moveList);
+  }
+
+  // the python driver labels disks 1..n in creation order but the *value* moved
+  // corresponds to disk size; reproduce with sizes so top-of-stack pop semantics match
+  function generateMovesSized(n, source, auxiliary, destination, moveList) {
+    // simulate real stacks so the "disk" reported is whatever is physically on top,
+    // exactly like rods[source].pop() in the python
+    function rec(k, src, aux, dst) {
+      if (k === 1) {
+        const disk = stacks[src].pop();
+        stacks[dst].push(disk);
+        moveList.push({ disk, from: src, to: dst });
+        return;
+      }
+      rec(k - 1, src, dst, aux);
+      const disk = stacks[src].pop();
+      stacks[dst].push(disk);
+      moveList.push({ disk, from: src, to: dst });
+      rec(k - 1, aux, src, dst);
+    }
+    var stacks = { A: [], B: [], C: [] };
+    for (let d = n; d >= 1; d--) stacks[source].push(d);
+    rec(n, source, auxiliary, destination);
+    return moveList;
+  }
+
+  // ---- geometry ----
+  const DISK_MAX_W = 150;
+  const DISK_MIN_W = 46;
+  const DISK_STEP_H = 24;
+  const STAGE_BOTTOM = 26; // matches .base height
+
+  function diskWidth(disk) {
+    if (n <= 1) return DISK_MAX_W;
+    const t = (disk - 1) / (n - 1);
+    return DISK_MIN_W + t * (DISK_MAX_W - DISK_MIN_W);
+  }
+
+  function rodCenterX(rodLetter) {
+    const col = rodCols[rodLetter];
+    return col.offsetLeft + col.offsetWidth / 2;
+  }
+
+  function stackHeight(rodLetter) {
+    return rods[rodLetter].length;
+  }
+
+  function positionDisk(disk, rodLetter, stackPos, animate = true) {
+    const el = diskEls[disk];
+    const w = diskWidth(disk);
+    const x = rodCenterX(rodLetter) - w / 2;
+    const y = STAGE_BOTTOM + stackPos * DISK_STEP_H;
+    if (!animate) el.style.transition = 'none';
+    el.style.left = x + 'px';
+    el.style.bottom = y + 'px';
+    if (!animate) requestAnimationFrame(() => { el.style.transition = ''; });
+  }
+
+  function renderDict() {
+    stateDict.innerHTML = `<code class="dict">rods = {'A': ${JSON.stringify(rods.A)}, 'B': ${JSON.stringify(rods.B)}, 'C': ${JSON.stringify(rods.C)}}</code>`;
+  }
+
+  function buildLog() {
+    logBody.innerHTML = '';
+    moves.forEach((m, i) => {
+      const row = document.createElement('div');
+      row.className = 'log-row';
+      row.id = 'log-' + i;
+      row.innerHTML = `<span class="idx">${String(i + 1).padStart(2, '0')}</span>Move disk ${m.disk} from ${m.from} to ${m.to}`;
+      logBody.appendChild(row);
+    });
+    logCount.textContent = moves.length + ' move' + (moves.length === 1 ? '' : 's') + ' generated  (2^' + n + '−1 = ' + (2 ** n - 1) + ')';
+    moveTotalEl.textContent = moves.length;
+  }
+
+  function markLog() {
+    for (let i = 0; i < moves.length; i++) {
+      const row = document.getElementById('log-' + i);
+      row.classList.remove('current', 'done');
+      if (i < idx) row.classList.add('done');
+      if (i === idx) {
+        row.classList.add('current');
+        row.scrollIntoView({ block: 'nearest' });
+      }
+    }
+  }
+
+  function build() {
+    stopPlaying();
+    n = Math.max(1, Math.min(8, parseInt(diskCountInput.value, 10) || 1));
+    diskCountInput.value = n;
+
+    moves = [];
+    generateMovesSized(n, 'A', 'B', 'C', moves);
+
+    rods = { A: [], B: [], C: [] };
+    for (let d = n; d >= 1; d--) rods.A.push(d);
+
+    rodsEl.querySelectorAll('.disk').forEach(el => el.remove());
+    diskEls = {};
+
+    for (let d = 1; d <= n; d++) {
+      const el = document.createElement('div');
+      el.className = 'disk';
+      el.style.width = diskWidth(d) + 'px';
+      el.style.background = `linear-gradient(180deg, ${colorFor(d)}, ${shade(colorFor(d), -18)})`;
+      el.textContent = d;
+      rodsEl.appendChild(el);
+      diskEls[d] = el;
+    }
+
+    requestAnimationFrame(() => {
+      for (let d = 1; d <= n; d++) {
+        const pos = rods.A.indexOf(d);
+        positionDisk(d, 'A', pos, false);
+      }
+    });
+
+    idx = 0;
+    moveIdxEl.textContent = idx;
+    buildLog();
+    markLog();
+    renderDict();
+    updateButtons();
+  }
+
+  function shade(hex, percent) {
+    const num = parseInt(hex.slice(1), 16);
+    let r = (num >> 16) + Math.round(2.55 * percent);
+    let g = ((num >> 8) & 0x00FF) + Math.round(2.55 * percent);
+    let b = (num & 0x0000FF) + Math.round(2.55 * percent);
+    r = Math.max(0, Math.min(255, r));
+    g = Math.max(0, Math.min(255, g));
+    b = Math.max(0, Math.min(255, b));
+    return '#' + (0x1000000 + r * 0x10000 + g * 0x100 + b).toString(16).slice(1);
+  }
+
+  function applyMove(forward) {
+    if (forward) {
+      const m = moves[idx];
+      rods[m.from].pop();
+      rods[m.to].push(m.disk);
+      const topPos = rods[m.to].length - 1;
+      const el = diskEls[m.disk];
+      el.classList.add('lifted');
+      const liftY = STAGE_BOTTOM + (Math.max(n, 5)) * DISK_STEP_H + 20;
+      el.style.bottom = liftY + 'px';
+      window.setTimeout(() => {
+        el.classList.remove('lifted');
+        el.style.left = (rodCenterX(m.to) - diskWidth(m.disk) / 2) + 'px';
+        window.setTimeout(() => {
+          el.classList.add('lifted');
+          el.style.bottom = (STAGE_BOTTOM + topPos * DISK_STEP_H) + 'px';
+          window.setTimeout(() => el.classList.remove('lifted'), 300);
+        }, 260);
+      }, 20);
+      idx++;
+    } else {
+      idx--;
+      const m = moves[idx];
+      rods[m.to].pop();
+      rods[m.from].push(m.disk);
+      const pos = rods[m.from].length - 1;
+      positionDisk(m.disk, m.from, pos, true);
+    }
+    moveIdxEl.textContent = idx;
+    markLog();
+    renderDict();
+    updateButtons();
+  }
+
+  function updateButtons() {
+    stepFwdBtn.disabled = idx >= moves.length;
+    stepBackBtn.disabled = idx <= 0 || playing;
+    playBtn.disabled = idx >= moves.length && !playing;
+    playBtn.textContent = playing ? '⏸ Pause' : (idx >= moves.length ? '▶ Play' : '▶ Play');
+    resetBtn.disabled = playing;
+  }
+
+  function stepForward() {
+    if (idx >= moves.length) return;
+    applyMove(true);
+    if (idx >= moves.length) stopPlaying();
+  }
+
+  function stepBack() {
+    if (idx <= 0) return;
+    applyMove(false);
+  }
+
+  function stopPlaying() {
+    playing = false;
+    if (timer) { clearTimeout(timer); timer = null; }
+    updateButtons();
+  }
+
+  function tick() {
+    if (!playing) return;
+    if (idx >= moves.length) { stopPlaying(); return; }
+    stepForward();
+    const delay = 1500 - parseInt(speedInput.value, 10);
+    timer = window.setTimeout(tick, Math.max(60, delay));
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (playing) { stopPlaying(); return; }
+    if (idx >= moves.length) return;
+    playing = true;
+    updateButtons();
+    tick();
+  });
+  stepFwdBtn.addEventListener('click', () => { stopPlaying(); stepForward(); });
+  stepBackBtn.addEventListener('click', () => { stopPlaying(); stepBack(); });
+  resetBtn.addEventListener('click', () => build());
+  buildBtn.addEventListener('click', () => build());
+  diskCountInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') build(); });
+  window.addEventListener('resize', () => {
+    for (let d = 1; d <= n; d++) {
+      const pos = rods.A === undefined ? 0 : (['A','B','C'].find(r => rods[r].includes(d)));
+    }
+    // simplest: reposition all disks at their current logical stack position
+    ['A','B','C'].forEach(r => {
+      rods[r].forEach((d, i) => positionDisk(d, r, i, false));
+    });
+  });
+
+  build();
+})();
+</script>
+</body>
+</html>

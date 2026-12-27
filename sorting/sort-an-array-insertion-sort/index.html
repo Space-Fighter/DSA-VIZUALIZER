@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sort an Array (Insertion Sort)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#1b2430; --muted:#5c6b7a; --line:#dde3ea;
+  --accent:#1f6f9a; --root:#c2671b; --danger:#c2410c; --good:#15803d;
+  --code-bg:#f6f8fa; --hl:#fbefc4; --hl-soft:#fdf7e1;
+  --c1:#9cc5e8; --c2:#f2c38b; --c3:#8fd3b0; --c4:#f19a9a; --c5:#bfa6ec; --c6:#f0a6cf;
+  --bar:#b9c4cf; --dim:.32;
+  --btn-bg:#e3f0f7; --btn-ink:#1f6f9a; --btn-p1:#2a85b5; --btn-p2:#1f6f9a; --btn-pink:#ffffff;
+  --code-panel:#f6f8fa; --code-txt:#1f2933; --code-kw:#1f63b8; --code-num:#c45a12; --code-cm:#7b8794;
+  --code-ln:#8a96a3; --code-on:#fbefc4; --code-soft:#fdf7e1; --code-edge:#1f63b8; --code-str:#1f2933;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f151b; --surface:#161e26; --ink:#e4eaf1; --muted:#93a1b0; --line:#2a3642;
+    --accent:#5fb2dd; --root:#e8a25c; --danger:#f0795a; --good:#4fc98a;
+    --code-bg:#17202a; --hl:#3d3517; --hl-soft:#241f12;
+    --c1:#3f6f96; --c2:#8a5f2e; --c3:#2f7a58; --c4:#8a3b3b; --c5:#5d4a8a; --c6:#874a6c;
+    --bar:#45525f;
+    --btn-bg:#1f3a4a; --btn-ink:#a8dbf3; --btn-p1:#74c0e6; --btn-p2:#5fb2dd; --btn-pink:#0c1418;
+    --code-panel:#17202a; --code-txt:#e4eaf1; --code-kw:#73aaea; --code-num:#e6873e; --code-cm:#7d8896;
+    --code-ln:#5f6a76; --code-on:#3d3517; --code-soft:#241f12; --code-edge:#73aaea; --code-str:#e4eaf1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#161e26; --ink:#e4eaf1; --muted:#93a1b0; --line:#2a3642;
+  --accent:#5fb2dd; --root:#e8a25c; --danger:#f0795a; --good:#4fc98a;
+  --code-bg:#17202a; --hl:#3d3517; --hl-soft:#241f12;
+  --c1:#3f6f96; --c2:#8a5f2e; --c3:#2f7a58; --c4:#8a3b3b; --c5:#5d4a8a; --c6:#874a6c;
+  --bar:#45525f;
+  --btn-bg:#1f3a4a; --btn-ink:#a8dbf3; --btn-p1:#74c0e6; --btn-p2:#5fb2dd; --btn-pink:#0c1418;
+  --code-panel:#17202a; --code-txt:#e4eaf1; --code-kw:#73aaea; --code-num:#e6873e; --code-cm:#7d8896;
+  --code-ln:#5f6a76; --code-on:#3d3517; --code-soft:#241f12; --code-edge:#73aaea; --code-str:#e4eaf1;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));}
+.wrap{max-width:1280px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{text-wrap:balance;font-size:22px;margin:0 0 2px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0;font-size:14px;max-width:640px}
+.hctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.sel{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+textarea{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;width:100%;min-height:56px;resize:vertical}
+button{font:inherit;font-weight:500;border-radius:8px;padding:7px 14px;border:1px solid transparent;background:var(--btn-bg);color:var(--btn-ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--btn-p2)}
+button.primary{background:linear-gradient(180deg,var(--btn-p1),var(--btn-p2));color:var(--btn-pink);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:11px;letter-spacing:.04em;text-transform:none;background:var(--btn-bg);color:var(--btn-ink);padding:2px 8px;border-radius:999px;font-weight:500}
+.codep{background:var(--code-panel);padding:0;overflow:hidden}
+.codep h2{padding:12px 16px 0}
+.codebox{overflow-x:auto;padding:4px 0 12px}
+ol.code{list-style:none;margin:0;padding:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--code-txt);
+  font-variant-ligatures:contextual;font-feature-settings:"calt" 1;min-width:max-content}
+ol.code li{display:flex;padding:0 16px 0 0;border-left:3px solid transparent;white-space:pre}
+ol.code li .ln{display:inline-block;width:3.2em;text-align:right;padding-right:1.2em;color:var(--code-ln);user-select:none;flex:none}
+ol.code li.on{background:var(--code-on);border-left-color:var(--code-edge)}
+ol.code li.soft{background:var(--code-soft)}
+.kw{color:var(--code-kw)} .num{color:var(--code-num)} .cm{color:var(--code-cm);font-style:italic} .str{color:var(--code-str)}
+.ctlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepn{font-weight:600;margin-right:auto;font-variant-numeric:tabular-nums}
+.prog{height:6px;background:var(--line);border-radius:999px;margin:12px 0 10px;overflow:hidden}
+.prog>div{height:100%;background:var(--accent);width:0;transition:width .15s}
+.phase{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:600}
+.note{margin:4px 0 10px;font-size:15px;min-height:2.9em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.chip b{font-weight:600;color:var(--accent)}
+.scroll{overflow-x:auto}
+.arr{display:flex;gap:6px;padding:4px 2px 2px;min-width:max-content}
+.cell{width:46px;display:flex;flex-direction:column;align-items:center;transition:opacity .15s}
+.cell.dim{opacity:var(--dim)}
+.bw{height:130px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.val{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:600;margin-bottom:3px}
+.bar{width:36px;border-radius:6px 6px 3px 3px;background:var(--bar);border:2px solid transparent;transition:height .2s,background .2s}
+.cell.le .bar{background:var(--c1)}
+.cell.gt .bar{background:var(--c2)}
+.cell.fixed .bar{background:var(--c3)}
+.cell.pivot .bar{background:var(--root)}
+.cell.cmp .bar{border-color:var(--ink)}
+.cell.cmpno .bar{border-color:var(--danger)}
+.cell.swapped .bar{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.cell.just .bar{box-shadow:0 0 0 3px var(--good)}
+.idx{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:var(--muted);margin-top:4px}
+.ptrs{min-height:40px;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}
+.ptr{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:600;padding:0 5px;border-radius:4px;background:var(--btn-bg);color:var(--btn-ink)}
+.ptr.pi{background:var(--c1);color:var(--ink)} .ptr.pj{background:var(--ink);color:var(--surface)}
+.ptr.pp{background:var(--root);color:#fff}
+.zone{font-size:13px;color:var(--muted);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:2px solid transparent}
+.stack{display:flex;flex-direction:column;gap:6px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.frame{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--code-bg);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.frame.top{border-color:var(--accent);background:var(--hl-soft)}
+.frame .sm{color:var(--muted)}
+.depth{color:var(--muted);font-size:11px}
+.placed{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pc{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;border-radius:6px;padding:2px 8px;background:var(--c3);color:var(--ink)}
+.pc.new{box-shadow:0 0 0 2px var(--good)}
+.out{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.muted{color:var(--muted)}
+.err{color:var(--danger);font-size:13px;margin-top:6px;min-height:1em}
+#custom{display:none;margin-top:10px}
+#custom.show{display:block}
+.cell.cand .bar{border-style:dashed;border-color:var(--root)}
+.about h3{font-size:16px;margin:0 0 8px;font-weight:600}
+.notes h3{font-size:14px;margin:12px 0 6px}
+.notes h3:first-of-type{margin-top:0}
+.about ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.about li{max-width:65ch}
+.about code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.runstat{margin-top:12px;padding:8px 10px;border-radius:8px;background:var(--hl-soft);border:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+#lineErr{display:none;background:var(--danger);color:#fff;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:14px}
+.cell.sorted .bar{background:var(--c3)}
+.cell.gap .bar{border:2px dashed var(--root);opacity:.55}
+.cell.gap .val{color:var(--muted);text-decoration:line-through}
+.cell.cmp .bar{border-color:var(--ink)}
+.cell.cmpno .bar{border-color:var(--ink)}
+.cell.shifted .bar{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.cell.placed .bar{background:var(--root)}
+.keyrow{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:40px}
+.buflabel{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--muted);width:36px}
+.kb{min-width:44px;height:36px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;font-size:15px;background:var(--root);color:#fff}
+.kb.none{background:transparent;color:var(--muted);border:2px dashed var(--line);font-weight:400;font-size:13px}
+.kb-note{font-size:13px;color:var(--muted);margin-left:4px}
+table.passes{border-collapse:collapse;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-variant-numeric:tabular-nums;min-width:max-content}
+table.passes th{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:600;font-size:12px;color:var(--muted);text-align:left;padding:4px 10px 6px 0;border-bottom:1px solid var(--line)}
+table.passes td{padding:5px 10px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+table.passes tr.now td{background:var(--hl-soft)}
+.pc2{display:inline-block;min-width:26px;text-align:center;padding:1px 4px;margin-right:3px;border-radius:4px;background:var(--code-bg);border:1px solid var(--line)}
+.pc2.s{background:var(--c3);border-color:transparent}
+.pc2.ins{background:var(--root);color:#fff;border-color:transparent}
+.about b{font-weight:600}
+</style>
+</head>
+<body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<div class="wrap">
+<div id="lineErr"></div>
+<header>
+  <div>
+    <h1>Sort an Array (Insertion Sort)</h1>
+    <p class="sub">Grow a sorted prefix one element at a time: lift out the next value as key, shift every larger value in the prefix one cell right, and drop key into the gap.</p>
+  </div>
+  <div class="hctl">
+    <label class="sel">Example
+      <select id="ex">
+        <option value="0">Mixed: [8, 3, 5, 1, 9, 2]</option>
+        <option value="1">Reverse sorted (worst case): [5, 4, 3, 2, 1]</option>
+        <option value="2">Nearly sorted: [1, 2, 5, 3, 4, 6]</option>
+        <option value="own">Your own array…</option>
+      </select>
+    </label>
+    <label class="sel">Language
+      <select id="lang">
+        <option value="py">Python</option>
+        <option value="cpp">C++</option>
+        <option value="c">C</option>
+      </select>
+    </label>
+    <button id="theme" type="button" aria-label="Toggle theme">Theme</button>
+  </div>
+</header>
+<div id="custom" class="panel">
+  <label for="ownIn" class="muted" style="font-size:13px">Array as JSON: 1 to 12 integers between -999 and 999</label>
+  <textarea id="ownIn" spellcheck="false">[5, 1, 4, 2, 8, 3]</textarea>
+  <div class="ctlrow" style="margin-top:8px"><button id="runOwn" class="primary" type="button">Run</button></div>
+  <div id="ownErr" class="err"></div>
+</div>
+<div class="grid">
+  <div>
+    <section class="panel codep">
+      <h2>Code <span class="tag" id="langTag">Python</span></h2>
+      <div class="codebox"><ol class="code" id="code"></ol></div>
+    </section>
+    <section class="panel about">
+      <h2>How insertion sort works</h2>
+      <ul>
+        <li><b>Invariant:</b> before pass <code>i</code>, the prefix <code>nums[0..i-1]</code> is sorted (it holds the first i values, in order).</li>
+        <li><b>Lift out key:</b> <code>key = nums[i]</code> is saved, so cell <code>i</code> can be overwritten.</li>
+        <li><b>Shift:</b> walk <code>j</code> left from <code>i - 1</code>; while <code>nums[j] &gt; key</code>, copy <code>nums[j]</code> one cell right. The gap moves left each time.</li>
+        <li><b>Place:</b> stop at the front (<code>j &lt; 0</code>) or at the first value <code>&lt;= key</code>, and write key into <code>nums[j + 1]</code>.</li>
+        <li>Shifting is not swapping: each step is one write, and key is written only once per pass.</li>
+        <li><b>Stable:</b> the test is strict <code>&gt;</code>, so key never jumps over an equal value.</li>
+        <li><b>Time:</b> best case O(n) on sorted input (one comparison per pass, no shifts); worst case O(n²) on reverse-sorted input (i shifts on pass i); average O(n²).</li>
+        <li><b>Space:</b> O(1) extra, it sorts in place.</li>
+        <li>It is fast on small or nearly sorted arrays, so libraries use it for short runs inside Timsort and introsort.</li>
+      </ul>
+      <div class="runstat" id="runstat"></div>
+    </section>
+  </div>
+  <div>
+    <section class="panel">
+      <div class="ctlrow">
+        <span class="stepn" id="stepn">Step 1 of 1</span>
+        <button id="restart" type="button">Restart</button>
+        <button id="prev" type="button">Previous</button>
+        <button id="next" class="primary" type="button">Next</button>
+      </div>
+      <div class="prog"><div id="bar"></div></div>
+      <div class="phase" id="phase"></div>
+      <p class="note" id="note"></p>
+      <div class="chips" id="vars"></div>
+    </section>
+    <section class="panel">
+      <h2>nums <span class="tag" id="rangeTag"></span></h2>
+      <div class="keyrow"><span class="buflabel">key</span><div id="keybox"></div></div>
+      <div class="scroll"><div class="arr" id="arr"></div></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--c3)"></i>sorted prefix</span>
+        <span><i class="sw" style="background:var(--bar)"></i>not inserted yet</span>
+        <span><i class="sw" style="background:var(--bar);border:2px dashed var(--root)"></i>gap where key can go (old value, about to be overwritten)</span>
+        <span><i class="sw" style="background:var(--bar);border-color:var(--ink)"></i>nums[j] compared with key</span>
+        <span><i class="sw" style="background:var(--bar);border-color:var(--good)"></i>just shifted right</span>
+        <span><i class="sw" style="background:var(--root)"></i>key just placed</span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Array after each pass</h2>
+      <div class="scroll"><table class="passes" id="passes"></table></div>
+    </section>
+    <section class="panel">
+      <h2>Result</h2>
+      <div class="muted" style="font-size:13px;margin-bottom:6px">sortArray(nums) returns</div>
+      <div class="out" id="out"></div>
+    </section>
+  </div>
+</div>
+</div>
+
+<script>
+const CODE = {"py": "from typing import List\n\n\nclass Solution:\n    def insertion_sort(self, nums):\n        for i in range(1, len(nums)):\n            key = nums[i]\n            j = i - 1\n            while j >= 0 and nums[j] > key:\n                nums[j + 1] = nums[j]\n                j -= 1\n            nums[j + 1] = key\n\n    def sortArray(self, nums: List[int]) -> List[int]:\n        self.insertion_sort(nums)\n        return nums\n", "cpp": "class Solution {\npublic:\n    void insertion_sort(vector<int>& nums){\n        for (int i=1; i<(int)nums.size(); i++){\n            int key = nums[i];\n            int j = i-1;\n            while (j >= 0 && nums[j] > key){\n                nums[j+1] = nums[j];\n                j--;\n            }\n            nums[j+1] = key;\n        }\n    }\n\n    vector<int> sortArray(vector<int>& nums) {\n        insertion_sort(nums);\n        return nums;\n    }\n};\n", "c": "void insertion_sort(int* nums, int n){\n    for (int i=1; i<n; i++){\n        int key = nums[i];\n        int j = i-1;\n        while (j >= 0 && nums[j] > key){\n            nums[j+1] = nums[j];\n            j--;\n        }\n        nums[j+1] = key;\n    }\n}\n\nint* sortArray(int* nums, int numsSize, int* returnSize) {\n    insertion_sort(nums, numsSize);\n    *returnSize = numsSize;\n    return nums;\n}\n"};
+const LINES = { py: {
+  is_def: "def insertion_sort(self, nums):",
+  loop: "for i in range(1, len(nums)):",
+  key: "key = nums[i]",
+  init_j: "j = i - 1",
+  cmp: "while j >= 0 and nums[j] > key:",
+  shift: "nums[j + 1] = nums[j]",
+  dec: "j -= 1",
+  place: "nums[j + 1] = key",
+  entry: "def sortArray(self",
+  call: "self.insertion_sort(nums)",
+  ret: "return nums"
+}};
+const C_COMMON = {
+  is_def: "void insertion_sort(",
+  key: "int key = nums[i];",
+  init_j: "int j = i-1;",
+  cmp: "while (j >= 0 && nums[j] > key)",
+  shift: "nums[j+1] = nums[j];",
+  dec: {exact: "j--;"},
+  place: "nums[j+1] = key;",
+  ret: "return nums;"
+};
+LINES.cpp = Object.assign({}, C_COMMON, { loop: "for (int i=1; i<(int)nums.size(); i++)", entry: "vector<int> sortArray(", call: "insertion_sort(nums);" });
+LINES.c = Object.assign({}, C_COMMON, { loop: "for (int i=1; i<n; i++)", entry: "int* sortArray(", call: "insertion_sort(nums, numsSize);" });
+const LANG_NAME = { py:'Python', cpp:'C++', c:'C' };
+const PRESETS = [[8, 3, 5, 1, 9, 2], [5, 4, 3, 2, 1], [1, 2, 5, 3, 4, 6]];
+
+function resolveLines(lang){
+  const src = CODE[lang].split('\n'), map = {}, errors = [];
+  for (const [id, sub] of Object.entries(LINES[lang])){
+    const hits = [];
+    src.forEach((l, k) => { if (typeof sub === 'string' ? l.includes(sub) : l.trim() === sub.exact) hits.push(k); });
+    if (hits.length !== 1) errors.push(`${LANG_NAME[lang]} step "${id}" matches ${hits.length} lines`); else map[id] = hits[0];
+  }
+  for (const L2 of Object.keys(LINES)) for (const id of Object.keys(LINES[L2])) if (!(id in LINES[lang])) errors.push(`${LANG_NAME[lang]} is missing step "${id}"`);
+  return { map, errors };
+}
+
+const L = a => '[' + a.join(', ') + ']';
+function simulate(input){
+  const nums = input.slice(), n = nums.length, S = [], passes = [];
+  let comps = 0, shifts = 0, out = null, sortedEnd = 0;
+  const rows = [{label:'start', key:null, arr:nums.slice(), ins:null, shifts:null, sortedEnd:0}];
+  const snap = o => S.push(Object.assign(
+    {phase:'', lines:[], note:'', vars:{}, i:null, j:null, key:null, gap:null, cmp:null, cmpOk:null, shifted:null, placed:null, row:null},
+    o, {arr:nums.slice(), sortedEnd, rows:rows.map(r => Object.assign({}, r)), comps, shifts, out}));
+  snap({phase:'Setup', lines:['entry'], note:`sortArray gets nums = ${L(nums)} (n = ${n}).`, vars:{n}});
+  snap({phase:'Setup', lines:['call','is_def'], note:`Call insertion_sort(nums). A one-element prefix, nums[0..0] = [${nums[0]}], is already sorted.`, vars:{n}, row:0});
+  if (n < 2) snap({phase:'Loop', lines:['loop'], note:`The loop runs i from 1 to n - 1 = ${n - 1}, so it does not run: with one element there is nothing to insert.`, vars:{n}, row:0});
+  for (let i = 1; i < n; i++){
+    passes.push(nums.slice());
+    const ph = `Pass i = ${i}`;
+    snap({phase:ph, lines:['loop'], note:`i = ${i}: the prefix nums[0..${i - 1}] = ${L(nums.slice(0, i))} is sorted. Insert nums[${i}] = ${nums[i]} into it.`, vars:{i}, i, row:rows.length - 1});
+    const key = nums[i];
+    snap({phase:ph, lines:['key'], note:`key = nums[${i}] = ${key}. Cell ${i} is now a gap that may be overwritten.`, vars:{i, key}, i, key, gap:i});
+    let j = i - 1, sh = 0;
+    snap({phase:ph, lines:['init_j'], note:`j = i - 1 = ${j}: start comparing at the end of the sorted prefix.`, vars:{i, key, j}, i, key, j, gap:j + 1});
+    while (true){
+      if (j < 0){
+        snap({phase:ph, lines:['cmp'], note:`j >= 0 is False (j = ${j}): every value in the prefix was larger, so key goes to the front.`, vars:{i, key, j}, i, key, j, gap:j + 1});
+        break;
+      }
+      comps++;
+      const big = nums[j] > key;
+      if (!big){
+        snap({phase:ph, lines:['cmp'], note:`nums[${j}] = ${nums[j]} > key ${key}? False${nums[j] === key ? ' (equal values stay in front, so the sort is stable)' : ''}: stop, key belongs right after it, at ${j + 1}.`,
+          vars:{i, key, j}, i, key, j, gap:j + 1, cmp:j, cmpOk:false});
+        break;
+      }
+      snap({phase:ph, lines:['cmp'], note:`nums[${j}] = ${nums[j]} > key ${key}? True: ${nums[j]} has to move right.`, vars:{i, key, j}, i, key, j, gap:j + 1, cmp:j, cmpOk:true});
+      nums[j + 1] = nums[j]; shifts++; sh++;
+      snap({phase:ph, lines:['shift','dec'], note:`nums[${j + 1}] = nums[${j}] = ${nums[j]}: shift it one cell right. Then j = ${j - 1}; the gap moves to ${j}.`,
+        vars:{i, key, j:j - 1}, i, key, j:j - 1, gap:j, shifted:j + 1});
+      j--;
+    }
+    nums[j + 1] = key;
+    sortedEnd = i;
+    rows.push({label:`i = ${i}`, key, arr:nums.slice(), ins:j + 1, shifts:sh, sortedEnd:i});
+    snap({phase:ph, lines:['place'], note:`nums[j + 1] = nums[${j + 1}] = key ${key}. After ${sh} shift${sh === 1 ? '' : 's'}, nums[0..${i}] = ${L(nums.slice(0, i + 1))} is sorted.`,
+      vars:{i, key, j}, i, j, placed:j + 1, row:rows.length - 1});
+  }
+  passes.push(nums.slice());
+  out = L(nums);
+  snap({phase:'Done', lines:['ret'], note:`The whole array is the sorted prefix. sortArray returns ${out}.`, vars:{n}, row:rows.length - 1});
+  S.passes = passes;
+  return S;
+}
+
+/* ---------- rendering ---------- */
+const KW = {
+  py: new Set('def class return if elif else for while in not and or is None True False self import from pass break continue lambda len range int str abs min max print list dict set sorted enumerate zip'.split(' ')),
+  cpp: new Set('int long void bool char double auto const return if else for while do break continue struct class public private new delete true false nullptr using namespace std vector unordered_map map set pair string size_t cout cin endl swap'.split(' ')),
+  c: new Set('int long void char double const return if else for while do break continue struct typedef sizeof NULL static unsigned malloc calloc free printf scanf memset'.split(' '))
+};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function highlight(src, lang){
+  let inBlock = false;
+  return src.split('\n').map(line => {
+    if (lang !== 'py' && !inBlock && line.trim().startsWith('#')) return `<span class="kw">${esc(line)}</span>`;
+    let o = '', k = 0;
+    while (k < line.length){
+      const r = line.slice(k);
+      let m;
+      if (inBlock){
+        const e = r.indexOf('*/');
+        if (e < 0){ o += `<span class="cm">${esc(r)}</span>`; k = line.length; break; }
+        o += `<span class="cm">${esc(r.slice(0, e + 2))}</span>`; k += e + 2; inBlock = false; continue;
+      }
+      if (lang === 'py' && r[0] === '#'){ o += `<span class="cm">${esc(r)}</span>`; break; }
+      if (lang !== 'py' && r.startsWith('//')){ o += `<span class="cm">${esc(r)}</span>`; break; }
+      if (lang !== 'py' && r.startsWith('/*')){ inBlock = true; o += `<span class="cm">/*</span>`; k += 2; continue; }
+      if ((m = r.match(/^("([^"\\]|\\.)*"|'([^'\\]|\\.)*')/))){ o += `<span class="str">${esc(m[0])}</span>`; k += m[0].length; continue; }
+      if ((m = r.match(/^\d+(\.\d+)?/))){ o += `<span class="num">${m[0]}</span>`; k += m[0].length; continue; }
+      if ((m = r.match(/^[A-Za-z_]\w*/))){ o += KW[lang].has(m[0]) ? `<span class="kw">${m[0]}</span>` : m[0]; k += m[0].length; continue; }
+      o += esc(r[0]); k++;
+    }
+    return o;
+  });
+}
+function fmt(v, lang){ if (v === null || v === undefined) return 'None'; if (v === true) return 'True'; if (v === false) return 'False'; return String(v); }
+
+let LANG = 'py', steps = [], cur = 0, lineMap = {}, input = PRESETS[0], $ = id => document.getElementById(id);
+
+function renderCode(){
+  $('code').innerHTML = highlight(CODE[LANG], LANG).map((h, k) => `<li data-k="${k}"><span class="ln">${k + 1}</span><span>${h || ' '}</span></li>`).join('');
+  $('langTag').textContent = LANG_NAME[LANG];
+  const r = resolveLines(LANG); lineMap = r.map;
+  $('lineErr').style.display = r.errors.length ? 'block' : 'none';
+  $('lineErr').textContent = r.errors.length ? 'Line mapping error: ' + r.errors.join('; ') : '';
+}
+function renderStats(){
+  const last = steps[steps.length - 1], n = input.length;
+  $('runstat').textContent = `On this input (n = ${n}): ${last.comps} comparisons of nums[j] > key and ${last.shifts} shifts. Worst case for n = ${n} is ${n * (n - 1) / 2} of each; best case is ${Math.max(n - 1, 0)} comparisons and 0 shifts.`;
+}
+function render(){
+  const s = steps[cur], N = steps.length;
+  $('stepn').textContent = `Step ${cur + 1} of ${N}`;
+  $('bar').style.width = (N > 1 ? cur / (N - 1) * 100 : 100) + '%';
+  $('prev').disabled = cur === 0; $('restart').disabled = cur === 0; $('next').disabled = cur === N - 1;
+  $('phase').textContent = s.phase; $('note').textContent = s.note;
+  $('vars').innerHTML = ['n','i','key','j'].filter(k => k in s.vars).map(k => `<span class="chip"><b>${k}</b> = ${esc(fmt(s.vars[k], LANG))}</span>`).join('');
+  document.querySelectorAll('#code li').forEach(li => li.className = '');
+  s.lines.forEach((id, n) => { const k = lineMap[id]; if (k === undefined) return; const li = document.querySelector(`#code li[data-k="${k}"]`); if (li) li.classList.add(n === 0 ? 'on' : 'soft'); });
+
+  const a = s.arr, mn = Math.min(...a), mx = Math.max(...a);
+  $('rangeTag').textContent = `sorted prefix [0..${s.placed !== null ? s.i : (s.i !== null ? s.i - 1 : s.sortedEnd)}]` + (s.key !== null ? ' + gap' : '');
+  $('keybox').outerHTML = s.key !== null
+    ? `<div id="keybox" style="display:flex;align-items:center"><span class="kb">${s.key}</span><span class="kb-note">lifted out of nums[${s.i}]</span></div>`
+    : `<div id="keybox" style="display:flex;align-items:center"><span class="kb none">empty</span><span class="kb-note">${s.placed !== null ? `placed at nums[${s.placed}]` : 'no value held'}</span></div>`;
+  const prefEnd = (s.placed !== null || s.key !== null) ? s.i : (s.i !== null ? s.i - 1 : s.sortedEnd);
+  $('arr').innerHTML = a.map((v, k) => {
+    const c = ['cell'];
+    if (k <= prefEnd && k !== s.gap) c.push('sorted');
+    if (s.gap !== null && k === s.gap) c.push('gap');
+    if (k === s.cmp) c.push(s.cmpOk ? 'cmp' : 'cmpno');
+    if (k === s.shifted) c.push('shifted');
+    if (k === s.placed) c.push('placed');
+    const h = mx === mn ? 60 : 18 + (v - mn) / (mx - mn) * 82;
+    const p = [];
+    if (s.i !== null && k === s.i) p.push('<span class="ptr">i</span>');
+    if (s.j !== null && k === s.j) p.push('<span class="ptr pj">j</span>');
+    if (s.gap !== null && k === s.gap) p.push('<span class="ptr pp">j+1</span>');
+    return `<div class="${c.join(' ')}"><div class="bw"><span class="val">${v}</span><div class="bar" style="height:${h}%"></div></div><span class="idx">${k}</span><div class="ptrs">${p.join('')}</div></div>`;
+  }).join('');
+
+  const rows = s.rows;
+  $('passes').innerHTML = '<tr><th>pass</th><th>key</th><th>nums after the pass</th><th>shifts</th></tr>' + rows.map((r, x) =>
+    `<tr${x === s.row ? ' class="now"' : ''}><td>${r.label}</td><td>${r.key === null ? '–' : r.key}</td><td>${r.arr.map((v, k) => `<span class="pc2${k === r.ins ? ' ins' : (k <= r.sortedEnd ? ' s' : '')}">${v}</span>`).join('')}</td><td>${r.shifts === null ? '–' : r.shifts}</td></tr>`).join('');
+  $('out').innerHTML = s.out ? esc(s.out) : '<span class="muted">not returned yet</span>';
+}
+function load(inp){ input = inp; steps = simulate(inp); cur = 0; render(); renderStats(); }
+function go(d){ const n = cur + d; if (n >= 0 && n < steps.length){ cur = n; render(); } }
+
+function validate(txt){
+  let v;
+  try { v = JSON.parse(txt); } catch (e){ return {err:'That is not valid JSON. Example: [5, 1, 4, 2]'}; }
+  if (!Array.isArray(v)) return {err:'Enter a JSON array, e.g. [5, 1, 4, 2].'};
+  if (v.length < 1) return {err:'The array needs at least one number.'};
+  if (v.length > 12) return {err:`${v.length} items is too many to draw readably; use at most 12.`};
+  for (const x of v){
+    if (typeof x !== 'number' || !Number.isInteger(x)) return {err:`${JSON.stringify(x)} is not an integer.`};
+    if (Math.abs(x) > 999) return {err:`${x} is out of range; keep values between -999 and 999.`};
+  }
+  return {val:v};
+}
+function setTheme(t){ document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('is-stepper-theme', t); } catch (e){} }
+
+function init(){
+  try { const l = localStorage.getItem('is-stepper-lang'); if (l && CODE[l]) LANG = l; } catch (e){}
+  $('lang').value = LANG;
+  $('lang').onchange = e => {
+    LANG = e.target.value;
+    try { localStorage.setItem('is-stepper-lang', LANG); } catch (err){}
+    renderCode(); render();
+  };
+  try { const t = localStorage.getItem('is-stepper-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e){}
+  renderCode();
+  load(PRESETS[0]);
+  $('next').onclick = () => go(1); $('prev').onclick = () => go(-1);
+  $('restart').onclick = () => { cur = 0; render(); };
+  $('ex').onchange = e => {
+    const v = e.target.value;
+    $('custom').classList.toggle('show', v === 'own');
+    if (v !== 'own'){ $('ownErr').textContent = ''; load(PRESETS[+v]); }
+  };
+  $('runOwn').onclick = () => { const r = validate($('ownIn').value); if (r.err){ $('ownErr').textContent = r.err; return; } $('ownErr').textContent = ''; load(r.val); };
+  $('theme').onclick = () => {
+    const at = document.documentElement.getAttribute('data-theme');
+    const dark = at ? at === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(dark ? 'light' : 'dark');
+  };
+  document.addEventListener('keydown', e => {
+    const tg = e.target && e.target.tagName;
+    if (tg === 'TEXTAREA' || tg === 'SELECT' || tg === 'INPUT') return;
+    if (e.key === 'ArrowRight'){ go(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft'){ go(-1); e.preventDefault(); }
+  });
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

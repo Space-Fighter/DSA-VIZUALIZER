@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Count Square Submatrices with All Ones</title>
+<meta name="claude:search" content="Step-by-step visualizer for LeetCode 1277, Count Square Submatrices with All Ones, in Python. Tabs step through a 2D dp table, a 1D array and a recursive DFS with memo that grows its recursion tree call by call. A Concept tab teaches the whole idea with diagrams and links to the related Maximal Square page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f6f5;--surface:#fff;--ink:#17242c;--muted:#5a6973;--line:#d5dde0;--accent:#1f6f9a;--root:#8a5a00;--danger:#b3372f;--good:#1b7f4d;--good-bg:#d3f0df;--cur:#fbe59a;--one:#dbe7ec;--c1:#1c6fc4;--c2:#c4540f;--c3:#8a3fb5;--btn:#e3f0f7;--btn-t:#1f6f9a;--p1:#2a85b5;--p2:#1f6f9a;--p-t:#fff;--code-panel:#f6f8fa;--code-txt:#1f2933;--code-kw:#1f63b8;--code-num:#c45a12;--code-cm:#697583;--code-ln:#8a96a3;--code-on:#fbefc4;--code-soft:#fdf7e1;--code-edge:#1f63b8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f161b;--surface:#18222a;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#5fb2dd;--root:#f0c060;--danger:#ff938a;--good:#6bd69d;--good-bg:#1c4a34;--cur:#665417;--one:#2a3a45;--c1:#6fb3ff;--c2:#ff9d5c;--c3:#d59bf5;--btn:#1f3a4a;--btn-t:#a8dbf3;--p1:#74c0e6;--p2:#5fb2dd;--p-t:#0c1418;--code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f161b;--surface:#18222a;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#5fb2dd;--root:#f0c060;--danger:#ff938a;--good:#6bd69d;--good-bg:#1c4a34;--cur:#665417;--one:#2a3a45;--c1:#6fb3ff;--c2:#ff9d5c;--c3:#d59bf5;--btn:#1f3a4a;--btn-t:#a8dbf3;--p1:#74c0e6;--p2:#5fb2dd;--p-t:#0c1418;--code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:22px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.mono,code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:contextual;font-feature-settings:"calt" 1}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px;font-weight:600}
+button,select,textarea{font:inherit;font-size:16px}
+button{background:var(--btn);color:var(--btn-t);border:1px solid transparent;border-radius:8px;padding:7px 14px;min-height:44px;font-weight:500;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+button.pri{background:linear-gradient(var(--p1),var(--p2));color:var(--p-t);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar--><div class="wrap">
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:18px}header>div:first-child{flex:1 1 380px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0 0 6px}header p{margin:0;color:var(--muted);max-width:62ch}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end}label{font-size:14px;color:var(--muted);display:grid;gap:3px}
+select,textarea{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+#own[hidden]{display:none}textarea{width:100%;height:130px;margin:6px 0 10px}#err{color:var(--danger);margin-left:12px}
+</style>
+<header><div><h1>Count Square Submatrices with All Ones</h1><p>Each cell asks: how big is the largest all-1s square whose top-left corner is here? Add up the answers to count every square. <span id="how"></span></p></div>
+<div class="tools"><label for="ex">Example<select id="ex"><option value="big">5×6 grid, up to 3×3</option><option value="lc">LeetCode example 1</option><option value="lc2">LeetCode example 2</option><option value="own">Your own grid …</option></select></label><button id="theme" type="button">Dark theme</button></div></header>
+<section class="panel" id="own" hidden><label for="txt">One row per line, using 0 and 1 (up to 8×8). LeetCode's [[0,1],[1,1]] format works too.</label><textarea id="txt" class="mono" spellcheck="false">0111
+1111
+1111
+1110</textarea><button id="run" class="pri" type="button">Run</button><span id="err" role="alert"></span></section>
+<style>
+main[hidden],#con[hidden]{display:none}main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.code{background:var(--code-panel);padding:14px 0}.code h2{padding:0 16px;display:flex;justify-content:space-between}.code h2 span{color:var(--muted);font-weight:500;font-size:14px}
+.scroll{overflow-x:auto}#code{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}
+#code li{white-space:pre;padding-right:14px;border-left:3px solid transparent}#code li.soft{background:var(--code-soft)}#code li.on{background:var(--code-on);border-color:var(--code-edge)}
+#code i.n{display:inline-block;width:32px;margin-right:12px;text-align:right;color:var(--code-ln);font-style:normal;user-select:none}
+.kw{color:var(--code-kw)}.num{color:var(--code-num)}.cm{color:var(--code-cm);font-style:italic}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#cnt{margin-right:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.prog{height:6px;border-radius:3px;background:var(--line);margin:12px 0;overflow:hidden}#fill{height:100%;background:var(--accent);transition:width .15s}
+#phase{font-size:13px;font-weight:600;text-transform:uppercase;color:var(--accent)}#note{margin:2px 0 10px;min-height:4.5em}
+#vars{display:flex;flex-wrap:wrap;gap:6px}#vars span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.right{order:-1}}
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tabs button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--p-t);font-weight:600}
+</style>
+<nav class="tabs" aria-label="Version"><button id="t2" type="button">2D table, O(m·n) space</button><button id="t1" type="button">1D array, O(n) space</button><button id="t3" type="button">DFS + memo, top-down</button><button id="t4" type="button">Concept</button></nav>
+<style>
+#stk{list-style:none;margin:0;padding:0;font-size:13px}#stk li{border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 12px}
+#stk li.top{background:var(--cur);border-color:transparent;font-weight:600}#stk li.ret{background:var(--good-bg);border-color:transparent;font-weight:600}#stk .q{color:var(--muted)}#stkw .cap{width:auto}
+.g .x.wait{box-shadow:inset 0 0 0 3px var(--accent)}
+</style>
+<main><div><section class="panel code"><h2>Your code <span>Python</span></h2><div class="scroll"><ol id="code" class="mono"></ol></div></section>
+<section class="panel" id="stkw" hidden><h2>Call stack</h2><p class="cap">The newest call is at the bottom. Every call above it is waiting for an answer.</p><ol id="stk" class="mono"></ol></section></div>
+<div class="right"><section class="panel" id="ctl"><div class="bar"><span id="cnt"></span><button id="rs" type="button">Restart</button><button id="pv" type="button">Previous</button><button id="nx" type="button" class="pri">Next</button><button id="sk" type="button">Next cell</button></div>
+<div class="prog"><div id="fill"></div></div><div id="phase"></div><p id="note" aria-live="polite"></p><div id="vars" class="mono"></div></section>
+<style>
+#treew h2{display:flex;justify-content:space-between;align-items:center;gap:10px}#tbox{height:440px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+#tree{display:block;margin:auto}#tree text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#tree .n{cursor:pointer}
+#tree rect{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}#tree .done rect{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5}#tree .nil rect{stroke:var(--line);stroke-width:1.5}#tree .nil text{fill:var(--muted)}
+#tree .memo rect{stroke:var(--root);stroke-dasharray:5 3}#tree .now rect{fill:var(--cur);stroke:var(--ink);stroke-width:2.5}#tree .now text{fill:var(--ink);font-weight:600}#tree path{fill:none;stroke-width:2.5}
+#treew .cap{width:auto}.key .dash::before{border-style:dashed}
+#ctl{position:relative}@media(min-height:640px){#ctl{position:sticky;top:0;z-index:5;box-shadow:0 6px 14px -10px #0008}}
+</style>
+<section class="panel" id="treew" hidden><h2>Recursion tree <button id="fit" type="button" aria-pressed="false">Fit tree to box</button></h2><div id="tbox"><svg id="tree" role="img" aria-label="Recursion tree of the current top-level call. The call stack panel lists the same waiting calls as text."></svg></div><p class="cap" id="tcap"></p>
+<div class="key"><span style="--k:var(--cur);--b:var(--ink)">running now</span><span style="--k:transparent;--b:var(--accent)">waiting</span><span style="--k:var(--good-bg);--b:var(--good)">returned</span><span class="dash" style="--k:transparent;--b:var(--root)">memo hit</span><span style="--k:transparent;--b:var(--line)">0 cell or off the grid</span></div></section>
+<style>
+.grids{display:flex;flex-wrap:wrap;gap:20px 24px}.grids .scroll{padding-bottom:4px}
+.g{--c:clamp(30px,2.9vw,36px);display:grid;position:relative;width:max-content;font-size:16px}
+@media(max-width:960px){.g{--c:36px}}
+.g>*{width:var(--c);height:var(--c);display:grid;place-items:center}.g .h{color:var(--muted);font-size:13px}
+.g .x{border:1px solid var(--line);margin:0;background:var(--surface);color:var(--muted)}.g button.x{padding:0;min-height:0;border-radius:0;font-size:16px;font-weight:400;position:relative}
+.g .x.one{background:var(--one);color:var(--ink)}.g .x.done{color:var(--ink);font-weight:600}.g .x.pad{border-style:dashed;opacity:.8}
+.g .x.cur{background:var(--cur);color:var(--ink);font-weight:600}.g .x.new{background:var(--good-bg);color:var(--ink);font-weight:600}
+.g .x.r{box-shadow:inset 0 0 0 3px var(--c1);color:var(--c1);font-weight:600;opacity:1}.g .x.d{box-shadow:inset 0 0 0 3px var(--c2);color:var(--c2);font-weight:600;opacity:1}.g .x.g3{box-shadow:inset 0 0 0 3px var(--c3);color:var(--c3);font-weight:600;opacity:1}
+.g .o{position:absolute;border:3px solid;border-radius:5px;pointer-events:none;display:block}
+.g .t{color:var(--muted);font-size:13px;height:24px}.g .t.nw{color:var(--good);font-weight:600}.g .x.old{color:var(--muted);border-style:dotted}.sub{font-size:14px;color:var(--muted);margin:10px 0 4px}
+#mem{display:flex;gap:10px;margin-top:12px}#mem[hidden]{display:none}#mem b{border:3px solid;border-radius:8px;padding:4px 12px;font-size:16px}#mem b.hot{background:var(--good-bg)}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0;width:0;min-width:100%}
+#form{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:18px;min-height:58px}
+#form b{border:3px solid;border-radius:8px;padding:2px 10px;text-align:center;line-height:1.2}#form b small{display:block;font:500 13px "Schibsted Grotesk",sans-serif}#form .dim{color:var(--muted);font:16px "Schibsted Grotesk",sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted);margin-top:14px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:var(--k);border:2px solid var(--b,var(--k))}
+#res{font-size:18px}#res strong{color:var(--root)}.bar2{display:flex;gap:10px;align-items:center;font-size:14px;margin-top:6px}.bar2 i{height:14px;border-radius:3px;background:var(--root);min-width:3px}
+</style>
+<section class="panel"><div class="grids"><div><h2>matrix</h2><div class="scroll"><div id="mx" class="g mono"></div></div><p class="cap" id="mcap"></p></div>
+<div><h2 id="dph">dp</h2><div class="scroll"><div id="dp" class="g mono"></div></div><div id="oldw" hidden><p class="sub">Row below, before this pass (not stored)</p><div class="scroll"><div id="old" class="g mono"></div></div></div><div id="mem" class="mono" hidden></div><p class="cap" id="dcap"></p></div></div>
+<div class="key"><span style="--k:var(--cur)">current cell</span><span style="--k:transparent;--b:var(--c1)">right</span><span style="--k:transparent;--b:var(--c2)">down</span><span style="--k:transparent;--b:var(--c3)">diagonal</span><span style="--k:var(--good-bg);--b:var(--good)">just written, and its square</span><span style="--k:transparent;--b:var(--root)">squares being counted</span><span id="kw" style="--k:transparent;--b:var(--accent)" hidden>waiting on the stack</span></div></section>
+<section class="panel"><h2>The weakest neighbour decides</h2><div id="form" class="mono"></div></section>
+<section class="panel"><h2>Result</h2><div id="res" class="mono"></div></section></div></main>
+<style>
+#con h2{font-size:22px;line-height:1.2;margin-bottom:6px}#con p{max-width:68ch;margin:0 0 14px}#con .fig{display:flex;flex-wrap:wrap;gap:18px 28px;align-items:flex-start}
+#con figure{margin:0;max-width:100%}#con figcaption{font-size:14px;color:var(--muted);margin-top:8px;width:0;min-width:100%}#con figcaption b{color:var(--ink)}
+.m{--c:32px;display:grid;position:relative;width:max-content;font-size:15px}.m>span{width:var(--c);height:var(--c);display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.m .one{background:var(--one);color:var(--ink)}.m .cur{background:var(--cur);color:var(--ink);font-weight:600}.m .win{background:var(--root);color:var(--surface);font-weight:600}.m .bad{color:var(--danger);font-weight:600;box-shadow:inset 0 0 0 2px var(--danger)}.m .sum{border-color:transparent;background:none;color:var(--root);font-weight:600}
+.m .o{position:absolute;border:3px solid;border-radius:5px;pointer-events:none}
+.op{align-self:center;font-size:24px;font-weight:600;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.two>div{border:1px solid var(--line);border-radius:10px;padding:14px}.two h3{margin:0 0 4px;font-size:17px}
+.two pre{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:13px;line-height:1.8;overflow-x:auto}.two .big{font-size:20px;color:var(--root);font-weight:600;margin:12px 0 0!important}
+.two svg{display:block;width:100%;max-width:280px;height:auto;margin:6px auto}.two svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}.two svg .s{fill:var(--muted)}
+#con ul{margin:0;padding-left:20px}#con li{margin-bottom:6px;max-width:72ch}
+@media(min-width:900px){#k1 .m,#k2 .m,#k3 .m,#k6 .m{--c:44px;font-size:17px}#k4 .m,#k5 .m{--c:40px}}@media(min-width:600px){#con p code,#con li code{white-space:nowrap}}#con .m .o{border-width:3px}
+#con a{color:var(--accent);font-weight:600}#con .code1{margin:0;padding:12px 14px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:13px;line-height:1.8;overflow-x:auto}#con .big{font-size:20px;color:var(--root);font-weight:600;margin:14px 0 0}#con .two p:last-child{margin-bottom:0}
+</style>
+<div id="con" hidden>
+<section class="panel"><h2>The problem: count every square of 1s</h2><p>You get a grid of 0s and 1s. Count <b>all</b> the squares made only of 1s, of every size. Squares may overlap. One example of each size is outlined below.</p><div class="fig" id="p1"></div></section>
+<section class="panel"><h2>Checking every square directly is slow</h2><p>You could try each corner, each size, and every cell inside. But a big square is made of smaller ones, so you would check the same cells over and over. The way out is to store one number per cell and reuse it.</p></section>
+<section class="panel"><h2>Ask one question at every cell</h2><p>How big is the largest all-1s square whose <b>top-left corner</b> is here? Call that side length <code>dp[i][j]</code>. The square extends right and down. A 0 can't start a square, so its answer is 0.</p><div class="fig" id="k1"></div></section>
+<section class="panel"><h2>A square grows only as far as its weakest neighbour</h2><p>To build a 3×3, the right, down and diagonal cells must each start a 2×2. Together with the corner cell, those three overlapping squares cover all nine cells.</p><div class="fig" id="k2"></div><p style="margin-top:20px">Now put one 0 inside. Two neighbours drop to 1, and the strong one can't make up for them.</p><div class="fig" id="k3"></div><p style="margin-top:20px">That gives the whole rule. Take the smallest of the three and add 1 for the cell itself:</p><pre class="code1 mono">if the cell is 0:  dp[i][j] = 0
+if the cell is 1:  dp[i][j] = 1 + min(right, down, diagonal)</pre></section>
+<section class="panel"><h2>Fill the table from the bottom-right</h2><p>Every cell needs answers from its right and from below, so those must be ready first. Start in the bottom-right corner and move left, then up. An extra row and column of zeros lets the edge cells follow the same rule.</p><div class="fig" id="k7"></div></section>
+<section class="panel"><h2>One dp value counts several squares</h2><p>If the largest square at a corner is 3×3, then a 2×2 and a 1×1 start there too. So <code>dp = 3</code> means exactly 3 squares start at that corner.</p><div class="fig" id="k6"></div></section>
+<section class="panel"><h2>Read the answer: the sum</h2><p>Every square has exactly one top-left corner. So when each cell adds the squares that start there, none is missed and none is counted twice. Add up the whole table. The gold numbers are row totals.</p><div class="fig" id="k5"></div><p class="big mono" id="k5t"></p><pre class="code1 mono" style="margin-top:14px">total += dp[i][j]     # after filling each cell
+return total</pre></section>
+<section class="panel"><h2>Three ways to compute it</h2><p>All three use the same rule and take O(m·n) time. They differ in the order they work and in how much they remember. Each has its own tab above.</p><div class="two">
+<div><h3>DFS + memo</h3><svg viewBox="0 0 280 150" role="img" aria-label="A call asks its right, down and diagonal calls, and their answers come back up"><g fill="none" stroke-width="2.5"><path d="M140 44C140 74 50 66 50 96" stroke="var(--c1)"/><path d="M140 44V96" stroke="var(--c2)"/><path d="M140 44C140 74 230 66 230 96" stroke="var(--c3)"/></g><g fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><rect x="95" y="10" width="90" height="34" rx="8" fill="var(--cur)"/><rect x="10" y="96" width="80" height="34" rx="8"/><rect x="100" y="96" width="80" height="34" rx="8"/><rect x="190" y="96" width="80" height="34" rx="8"/></g><text x="140" y="32">dfs(i, j)</text><text x="50" y="118">right</text><text x="140" y="118">down</text><text x="230" y="118">diagonal</text></svg><p>Ask first, answer later. Memo stops repeated work. Space: O(m·n), plus the call stack.</p></div>
+<div><h3>2D table</h3><svg viewBox="0 0 280 150" role="img" aria-label="A cell takes values from the cells to its right, below it and diagonally below"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><rect x="70" y="10" width="60" height="50" fill="var(--cur)"/><rect x="160" y="10" width="60" height="50"/><rect x="70" y="90" width="60" height="50"/><rect x="160" y="90" width="60" height="50"/></g><g stroke-width="2.5"><path d="M160 35H136" stroke="var(--c1)"/><path d="M100 90V66" stroke="var(--c2)"/><path d="M160 90L135 65" stroke="var(--c3)"/></g><path d="M130 35l9-6v12z" fill="var(--c1)"/><path d="M100 60l-6 9h12z" fill="var(--c2)"/><path d="M130 60l3 11 8-8z" fill="var(--c3)"/><text x="100" y="40">dp</text><text x="190" y="40">right</text><text x="100" y="120">down</text><text x="190" y="120">diag</text></svg><p>Loop backwards, so all three answers are ready. Space: O(m·n).</p></div>
+<div><h3>1D array</h3><svg viewBox="0 0 280 150" role="img" aria-label="One array where slots left of j are old and slots right of j are new, with the diagonal saved separately"><g fill="var(--surface)" stroke="var(--line)" stroke-width="2"><rect x="20" y="30" width="48" height="40"/><rect x="68" y="30" width="48" height="40"/><rect x="116" y="30" width="48" height="40" fill="var(--cur)"/><rect x="164" y="30" width="48" height="40" fill="var(--good-bg)"/><rect x="212" y="30" width="48" height="40" fill="var(--good-bg)"/></g><text x="140" y="20">j</text><text x="188" y="20">j+1</text><text x="44" y="55" class="s">old</text><text x="92" y="55" class="s">old</text><text x="140" y="55">down</text><text x="188" y="55">right</text><text x="236" y="55">new</text><rect x="110" y="98" width="156" height="36" rx="8" fill="var(--surface)" stroke="var(--c3)" stroke-width="2.5"/><text x="188" y="121">diag, saved</text><path d="M188 98V74" stroke="var(--c3)" stroke-width="2.5" stroke-dasharray="4 3"/></svg><p>Overwrite one row from right to left, and save the diagonal before it is lost. Space: O(n).</p></div></div></section>
+<section class="panel"><h2>Easy ways to slip</h2><ul><li><b>Numbers:</b> the grid holds <code>1</code>, not <code>"1"</code>. In the loop versions, comparing with a string never matches, so you always return 0.</li><li><b>Adding 1 per cell:</b> add <code>dp[i][j]</code>, not 1. Adding 1 counts only the 1×1 squares.</li><li><b>Squaring:</b> return <code>total</code> as it is. There is no area here.</li><li><b>1D version:</b> set <code>dp[j] = 0</code> on a 0 cell, or an old value stays behind.</li><li><b>DFS version:</b> ask every cell, not only (0, 0). A 0 there stops the recursion at once.</li></ul></section>
+<section class="panel"><h2>Connection: LeetCode 221, Maximal Square</h2><p>That problem builds this exact table. It takes the <b>max</b> instead of the sum, then squares it to get the area of the largest square. <a href="../maximal-square/">Open Maximal Square</a></p></section>
+</div>
+</div>
+<script>{
+const CODE={"d2": "class Solution:\n    def countSquares(self, matrix: List[List[int]]) -> int:\n        m, n = len(matrix), len(matrix[0])\n        dp = [[0] * (n + 1) for _ in range(m + 1)]\n        total = 0\n\n        for i in range(m - 1, -1, -1):\n            for j in range(n - 1, -1, -1):\n                if matrix[i][j] == 1:\n                    dp[i][j] = 1 + min(dp[i][j+1],      # right\n                                       dp[i+1][j],      # down\n                                       dp[i+1][j+1])    # diagonal\n                    total += dp[i][j]\n\n        return total\n", "d1": "class Solution:\n    def countSquares(self, matrix: List[List[int]]) -> int:\n        m, n = len(matrix), len(matrix[0])\n        dp = [0] * (n + 1)\n        total = 0\n\n        for i in range(m - 1, -1, -1):\n            diag = 0\n            for j in range(n - 1, -1, -1):\n                down = dp[j]             # save before overwriting\n                if matrix[i][j] == 1:\n                    dp[j] = 1 + min(dp[j+1], down, diag)\n                    total += dp[j]\n                else:\n                    dp[j] = 0\n                diag = down              # diagonal for next cell\n\n        return total\n", "d3": "class Solution:\n    def countSquares(self, matrix: List[List[int]]) -> int:\n        m, n = len(matrix), len(matrix[0])\n        memo = {}\n\n        def dfs(i, j):\n            if i == m or j == n:\n                return 0\n            if (i, j) in memo:\n                return memo[(i, j)]\n            if matrix[i][j] == 0:\n                memo[(i, j)] = 0\n                return 0\n\n            right = dfs(i, j + 1)\n            down = dfs(i + 1, j)\n            diag = dfs(i + 1, j + 1)\n            size = 1 + min(right, down, diag)\n            memo[(i, j)] = size\n            return size\n\n        total = 0\n        for i in range(m):\n            for j in range(n):\n                total += dfs(i, j)\n        return total\n"};
+const P={"big": ["101101", "111110", "011111", "111110", "110111"], "lc": ["0111", "1111", "0111"], "lc2": ["101", "110", "110"]};
+const LINES={d2:{size:'m, n = len(matrix)',make:'dp = [[0]',side0:'total = 0',li:'for i in range(',lj:'for j in range(',chk:'if matrix[i][j] == 1',right:'dp[i][j] = 1 + min(',down:'dp[i+1][j],',diag:'dp[i+1][j+1])',max:'total += ',ret:'return total'},
+d1:{size:'m, n = len(matrix)',make:'dp = [0] * (n + 1)',side0:'total = 0',li:'for i in range(',dz:'diag = 0',lj:'for j in range(',save:'down = dp[j]',chk:'if matrix[i][j] == 1',fill:'dp[j] = 1 + min(',max:'total += ',els:'else:',zero:'dp[j] = 0',pass:'diag = down',ret:'return total'},
+d3:{size:'m, n = len(matrix)',make:'memo = {}',def:'def dfs(',base:'if i == m or j == n:',hit:'if (i, j) in memo:',hitr:'return memo[(i, j)]',chk:'if matrix[i][j] == 0',zero:'memo[(i, j)] = 0',right:'right = dfs(',down:'down = dfs(',diag:'diag = dfs(',calc:'size = 1 + min(',store:'memo[(i, j)] = size',rs:'return size',side0:'total = 0',li:'for i in range(',lj:'for j in range(',max:'total += ',ret:'return total'}};
+const $=i=>document.getElementById(i),SRC={},AT={};
+for(const v in LINES){SRC[v]=CODE[v].replace(/\n$/,'').split('\n');AT[v]={};for(const k in LINES[v]){const h=SRC[v].flatMap((l,i)=>l.includes(LINES[v][k])?[i]:[]);if(h.length!==1){$('own').hidden=false;$('err').textContent='Code line not matched: '+k}AT[v][k]=h}}
+const addUp=(o,v)=>{for(let q=1;q<=v;q++)o[q]=(o[q]||0)+1};
+const starts=v=>v?`${v} square${v>1?'s start':' starts'} at this corner: ${Array.from({length:v},(_,q)=>`${q+1}×${q+1}`).join(', ')}.`:'No square starts at this corner.';
+function weakest(r,d,q){const k=Math.min(r,d,q),w=[['right',r],['down',d],['diagonal',q]].filter(x=>x[1]===k).map(x=>x[0]),s=w.length===3?'All three tie':w.join(' and ')+(w.length>1?' are smallest':' is smallest');return s[0].toUpperCase()+s.slice(1)+' at '+k}
+// 1D version: one array, overwritten from right to left
+function simulate1(g){
+ const m=g.length,n=g[0].length,dp=Array(n+1).fill(0),S=[];let total=0,tally={},old=null,diag,down;
+ const push=(phase,lines,note,o={})=>S.push({one:1,phase,lines,note,dp:[...dp],old:old&&[...old],diag,down,tally:{...tally},vars:{m,n,...(o.i!=null?{i:o.i}:{}),...(o.c?{i:o.c[0],j:o.c[1]}:{}),...(o.noSide?{}:{total}),...(o.i!=null||o.c?{diag}:{}),...(o.c?{down}:{})},...o});
+ push('Setup',['size'],`The grid has m = ${m} rows and n = ${n} columns.`,{noSide:1,noDp:1});
+ push('Setup',['make'],`Make one array of ${n+1} zeros instead of a ${m+1}×${n+1} table. It starts out as the imaginary row of zeros below the grid.`,{noSide:1});
+ push('Setup',['side0'],'total = 0. It will count every all-1s square, one cell at a time.');
+ for(let i=m-1;i>=0;i--){diag=0;down=undefined;old=[...dp];
+  push('Start a row',['dz','li'],`Row ${i} begins. dp still holds the row below. diag = 0, because nothing lies past the right edge.`,{i,w:n});
+  for(let j=n-1;j>=0;j--){const c=[i,j];down=dp[j];
+   push('Save down',['save','lj'],`down = dp[${j}] = ${down}. This slot still holds the row below, so save it before it is overwritten.`,{c,w:j+1,sv:1});
+   if(g[i][j]==='1'){const x=dp[j+1],k=Math.min(x,down,diag),nb=[x,down,diag];
+    push('Look at three neighbours',['chk','fill'],`matrix[${i}][${j}] is 1. Right = dp[${j+1}] = ${x} (already this row), down = ${down}, diag = ${diag}. ${weakest(x,down,diag)}.`,{c,nb,k,w:j+1});
+    dp[j]=k+1;const was=total;
+    push('Overwrite dp[j]',['fill'],`dp[${j}] = 1 + ${k} = ${k+1}, replacing the old ${down}. A ${k+1}×${k+1} square of 1s starts at (${i}, ${j}).`,{c,nb,k,sq:k+1,w:j});
+    total+=k+1;addUp(tally,k+1);
+    push('Add to total',['max'],`total = ${was} + ${k+1} = ${total}. ${starts(k+1)}`,{add:k+1,c,nb,k,sq:k+1,w:j})
+   }else{dp[j]=0;push('Cell is 0',['zero','els','chk'],`matrix[${i}][${j}] is 0, so set dp[${j}] = 0. `+(down?`Without this line, the old ${down} would stay behind and spoil later cells.`:'The slot was already 0 this time, but the code must not rely on that.'),{c,skip:1,w:j})}
+   diag=down;
+   push('Pass diag along',['pass'],`diag = down = ${diag}. `+(j?`The next cell is column ${j-1}, and this value sits diagonally below it.`:'The row is finished, so diag resets to 0 before the next one.'),{c,w:j,pd:1})
+  }}
+ old=null;push('Return',['ret'],total?`Every cell has added its squares, so return ${total}.`:'There are no 1s, so return 0.',{ans:total});
+ return S}
+function simulate(g){
+ const m=g.length,n=g[0].length,dp=Array.from({length:m+1},()=>Array(n+1).fill(0)),done=Array.from({length:m},()=>Array(n).fill(false)),S=[];let total=0,tally={};
+ const push=(phase,lines,note,o={})=>S.push({phase,lines,note,vars:{m,n,...(o.c?{i:o.c[0],j:o.c[1]}:{}),...(o.noSide?{}:{total})},dp:dp.map(r=>[...r]),done:done.map(r=>[...r]),tally:{...tally},...o});
+ push('Setup',['size'],`The grid has m = ${m} rows and n = ${n} columns.`,{noSide:1,noDp:1});
+ push('Setup',['make'],`Make a ${m+1}×${n+1} dp table of zeros. The extra row and column mean that edge cells can look right and down safely.`,{noSide:1});
+ push('Setup',['side0'],'total = 0. It will count every all-1s square, one cell at a time.');
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--){const c=[i,j];
+  if(g[i][j]!=='1'){done[i][j]=true;push('Cell is 0',['chk','li','lj'],`matrix[${i}][${j}] is 0, so no square can start here. dp[${i}][${j}] stays 0.`,{c,skip:1});continue}
+  const r=dp[i][j+1],d=dp[i+1][j],q=dp[i+1][j+1],k=Math.min(r,d,q);
+  const weak=[['right',r],['down',d],['diagonal',q]].filter(x=>x[1]===k).map(x=>x[0]),w=weak.length===3?'All three tie':weak.join(' and ')+(weak.length>1?' are smallest':' is smallest');
+  push('Look at three neighbours',['right','down','diag','chk'],`matrix[${i}][${j}] is 1. Right = ${r}, down = ${d}, diagonal = ${q}. ${w[0].toUpperCase()+w.slice(1)} at ${k}, `+(k?`so all three can supply a ${k}×${k} square.`:'so the square cannot grow past this one cell.'),{c,nb:[r,d,q],k});
+  dp[i][j]=k+1;done[i][j]=true;
+  push('Write dp',['right','down','diag'],`dp[${i}][${j}] = 1 + ${k} = ${k+1}. A ${k+1}×${k+1} square of 1s starts at this corner and extends down and right.`,{c,nb:[r,d,q],k,sq:k+1});
+  const old=total;total+=k+1;addUp(tally,k+1);
+  push('Add to total',['max'],`total = ${old} + ${k+1} = ${total}. ${starts(k+1)}`,{add:k+1,c,nb:[r,d,q],k,sq:k+1});
+ }
+ push('Return',['ret'],total?`Every cell has added its squares, so return ${total}.`:'There are no 1s, so return 0.',{ans:total});
+ return S}
+// DFS version: each call asks right, down and diagonal, then stores its answer
+function simulate2(g){
+ const m=g.length,n=g[0].length,memo=g.map(r=>r.map(()=>null)),st=[],S=[],N=S.nodes=[];let total=0,tally={};
+ const push=(phase,lines,note,o={})=>S.push({rec:1,phase,lines,note,dp:memo.map(r=>[...r]),stack:st.map(f=>({...f,v:[...f.v]})),tally:{...tally},vars:{m,n,...(o.c?{i:o.c[0],j:o.c[1]}:{}),...(o.noSide?{}:{total})},...o});
+ push('Setup',['size'],`The grid has m = ${m} rows and n = ${n} columns.`,{noSide:1,noDp:1});
+ push('Setup',['make'],'memo starts empty. It will keep the answer for each cell, so no cell is worked out twice.',{noSide:1});
+ push('Setup',['side0'],'total = 0. The loops below ask dfs about every cell, because squares can start anywhere.');
+ function dfs(i,j,from){const c=[i,j],f={i,j,v:[],ret:null},by=from?`Asked for ${from}: `:'',call=from?[from]:['max'];f.id=N.length;const nd={id:f.id,i,j,from,par:st.length?st.at(-1).id:-1,d:st.length,start:S.length,kids:[],kind:'one'};N.push(nd);if(nd.par>=0)N[nd.par].kids.push(nd);st.push(f);
+  const quick=(ph,l,note,v,o)=>{f.ret=nd.ret=v;nd.end=S.length;nd.kind=o.hit?'memo':'nil';push(ph,[...l,...call],by+note,{c,...o});st.pop();return v};
+  if(i===m||j===n)return quick('Off the grid',['base'],`dfs(${i}, ${j}) is outside the grid, so it returns 0 straight away.`,0,{off:1});
+  if(memo[i][j]!==null)return quick('Memo hit',['hitr','hit'],`dfs(${i}, ${j}) is already in memo, so it returns ${memo[i][j]} with no more recursion.`,memo[i][j],{hit:1});
+  if(g[i][j]==='0'){memo[i][j]=0;return quick('Cell is 0',['zero','chk'],`matrix[${i}][${j}] is 0, so no square starts here. Store 0 and return it.`,0,{skip:1})}
+  push('New call',['def',...call],by+`dfs(${i}, ${j}) is a 1 and is not in memo. It must wait for right, down and diagonal, in that order.`,{c,enter:1});
+  f.v.push(dfs(i,j+1,'right'));f.v.push(dfs(i+1,j,'down'));f.v.push(dfs(i+1,j+1,'diag'));
+  const [a,b,d]=f.v,k=Math.min(a,b,d);
+  push('All three answers are back',['calc'],`Back in dfs(${i}, ${j}): right = ${a}, down = ${b}, diag = ${d}. ${weakest(a,b,d)}, so size = 1 + ${k} = ${k+1}.`,{c,nb:[a,b,d],k});
+  memo[i][j]=k+1;f.ret=nd.ret=k+1;nd.end=S.length;
+  push('Store and return',['store','rs'],`memo[(${i}, ${j})] = ${k+1}, then return ${k+1}. A ${k+1}×${k+1} square of 1s starts at this corner.`,{c,nb:[a,b,d],k,sq:k+1});
+  st.pop();return k+1}
+ for(let i=0;i<m;i++)for(let j=0;j<n;j++){const v=dfs(i,j,''),was=total;total+=v;addUp(tally,v);
+  push('Add to total',['max','li','lj'],`dfs(${i}, ${j}) gave ${v}, so total = ${was} + ${v} = ${total}. ${starts(v)}`,{add:v,c:[i,j],main:1})}
+ push('Return',['ret'],total?`Every cell has added its squares, so return ${total}.`:'There are no 1s, so return 0.',{ans:total});
+ return S}
+const KW=new Set('def class return if elif else for while in not and or is None True False self import from pass break continue lambda len range int str abs min max print list dict set sorted enumerate zip'.split(' '));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hi=l=>l.replace(/(#.*)|("[^"]*")|([A-Za-z_]\w*)|(\d+)|([^\w"#]+)/g,(a,cm,st,w,nu)=>cm?`<span class="cm">${esc(a)}</span>`:nu?`<span class="num">${a}</span>`:w&&KW.has(w)?`<span class="kw">${a}</span>`:esc(a));
+let mode='d2';
+const showCode=()=>$('code').innerHTML=SRC[mode].map((l,i)=>`<li><i class="n">${i+1}</i>${hi(l)}</li>`).join('');
+let grid,S,at=0,ex='big',own=null,fit=false;
+// Recursion tree, built one call at a time: only calls made so far are laid out, so it grows with the steps
+const NX=56,NY=58,PAD=34;let shown=null,turn=0;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function drawTree(s){
+ $('treew').hidden=!s.rec;const my=++turn;if(!s.rec){shown=null;return}
+ const seen=S.nodes.filter(q=>q.start<=at),root=seen.filter(q=>q.par<0).at(-1),svg=$('tree'),bx=$('tbox');
+ if(!root){shown=null;svg.innerHTML='';svg.style.width=svg.style.height='0';$('tcap').textContent='No calls yet. The first box appears when the main loop calls dfs(0, 0).';return}
+ const vis=seen.filter(q=>q.id>=root.id),to={};let leaf=0,deep=0;
+ const put=q=>{const ks=q.kids.filter(c=>c.start<=at);deep=Math.max(deep,q.d);ks.forEach(put);to[q.id]=[ks.length?(to[ks[0].id][0]+to[ks.at(-1).id][0])/2:PAD+NX*leaf++,PAD-6+q.d*NY]};put(root);
+ const W=(leaf-1)*NX+2*PAD,H=deep*NY+2*PAD-8,now=s.stack.at(-1)?.id,col={right:'c1',down:'c2',diag:'c3'};
+ const old=shown&&shown.id===root.id&&shown.S===S?shown:null,from=old?old.pos:{},w0=old?old.W:W,h0=old?old.H:H,mix=(a,b,k)=>a+(b-a)*k;
+ const paint=k=>{const pos={};for(const q of vis){const e=to[q.id],b=from[q.id]||from[q.par]||e;pos[q.id]=[mix(b[0],e[0],k),mix(b[1],e[1],k)]}
+  const w=mix(w0,W,k),h=mix(h0,H,k),bw=bx.clientWidth-18,bh=bx.clientHeight-18,all=Math.min(1,bw/w,bh/h),z=fit?all:Math.max(.72,all);
+  shown={id:root.id,S,pos,W:w,H:h};
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.style.width=w*z+'px';svg.style.height=h*z+'px';
+  svg.innerHTML=vis.filter(q=>q.par>=0).map(q=>{const [px,py]=pos[q.par],[x,y]=pos[q.id],m=(py+18+y-18)/2;return `<path d="M${px} ${py+18}C${px} ${m} ${x} ${m} ${x} ${y-18}" style="stroke:var(--${col[q.from]})"/>`}).join('')
+  +[...vis].reverse().map(q=>{const [x,y]=pos[q.id],back=q.end<=at;return `<g class="n ${back?(q.kind==='one'?'done':q.kind):''} ${q.id===now?'now':''}" data-s="${q.start}"><title>dfs(${q.i}, ${q.j})${back?' returns '+q.ret:' is waiting'}. Click to jump to this call.</title><rect x="${x-23}" y="${y-18}" width="46" height="36" rx="8"/><text x="${x}" y="${y-3}">${q.i},${q.j}</text><text x="${x}" y="${y+12}">${back?'= '+q.ret:'…'}</text></g>`}).join('');
+  const f=pos[now??root.id];bx.scrollLeft=f[0]*z-bw/2;bx.scrollTop=f[1]*z-bh/2};
+ const roots=seen.filter(q=>q.par<0).length,hits=seen.filter(q=>q.kind==='memo').length;
+ $('tcap').textContent=`Tree ${roots} of ${grid.length*grid[0].length}, started by the main loop with dfs(${root.i}, ${root.j}). Lines: blue asks right, orange asks down, purple asks diagonal. Calls so far: ${seen.length}, answered from memo: ${hits}.`;
+ if(!old||calm||document.hidden){paint(1);return}
+ let t0;const tick=t=>{if(my!==turn)return;t0??=t;const k=Math.min(1,(t-t0)/240);paint(1-(1-k)**3);if(k<1)requestAnimationFrame(tick)};paint(0);requestAnimationFrame(tick)
+}
+const box=(i,j,k,col,ins=0,st='solid')=>`<div class="o" style="left:calc(var(--c)*${j+1} + ${ins}px);top:calc(var(--c)*${i+1} + ${ins}px);width:calc(var(--c)*${k} - ${2*ins}px);height:calc(var(--c)*${k} - ${2*ins}px);border-color:var(--${col});border-style:${st}"></div>`;
+function head(w){return '<span class="h"></span>'+Array.from({length:w},(_,j)=>`<span class="h">${j}</span>`).join('')}
+function draw(){
+ const s=S[at],m=grid.length,n=grid[0].length,c=s.c||[-9,-9],is=(i,j,a,b)=>i===c[0]+a&&j===c[1]+b;
+ $('cnt').textContent=`Step ${at+1} of ${S.length}`;$('fill').style.width=(S.length>1?at/(S.length-1)*100:100)+'%';
+ $('rs').disabled=$('pv').disabled=at===0;$('nx').disabled=$('sk').disabled=at===S.length-1;
+ $('phase').textContent=s.phase;$('note').textContent=s.note;
+ $('vars').innerHTML=Object.entries(s.vars).map(([k,v])=>`<span>${k} = ${v}</span>`).join('');
+ const li=$('code').children;for(const l of li)l.className='';
+ s.lines.forEach((k,x)=>{li[AT[mode][k][0]].className=x?'soft':'on'});
+ const wait=(i,j)=>s.stack?.some(f=>f.i===i&&f.j===j)?'wait':'';
+ let h=head(n);for(let i=0;i<m;i++){h+=`<span class="h">${i}</span>`;for(let j=0;j<n;j++)h+=`<button type="button" data-c="${i},${j}" aria-label="matrix row ${i} column ${j}, value ${grid[i][j]}. Jump to this cell" class="x ${grid[i][j]==='1'?'one':''} ${is(i,j,0,0)?'cur':wait(i,j)}">${grid[i][j]}</button>`}
+ 
+ let cap='The full grid.';
+ if(s.add!=null){for(let q=s.add;q>0;q--)h+=box(...c,q,'root',1+(s.add-q)*Math.min(3.5,12/s.add));cap=starts(s.add)}
+ else if(s.sq){h+=box(...c,s.sq,'good',3);cap=`Green: the ${s.sq}×${s.sq} square starting at (${c}).`}
+ else if(s.nb){if(s.k){h+=box(c[0],c[1]+1,s.k,'c1',1)+box(c[0]+1,c[1],s.k,'c2',4)+box(c[0]+1,c[1]+1,s.k,'c3',7);cap=`Three overlapping ${s.k}×${s.k} squares plus this cell cover a ${s.k+1}×${s.k+1}.`}else cap='At least one neighbour has nothing to offer.'}
+ else if(s.skip)cap='A 0 cannot be the corner of any square.';
+ else if(s.enter)cap='Outlined cells are calls still waiting.';else if(s.off)cap='This call stepped past the edge.';else if(s.hit)cap='Answered from memo.';else if(s.main)cap='Back in the main loop.';
+ else if(s.sv)cap='Saving the value from the cell below.';else if(s.pd)cap='Moving one cell left.';
+ else if(s.ans)cap='Every square was counted once, at its top-left corner.';
+ $('mx').style.gridTemplateColumns=`repeat(${n+1},var(--c))`;$('mx').innerHTML=h;$('mcap').textContent=cap;
+ $('dph').textContent=s.one?'dp, one array':s.rec?'memo':'dp';$('stkw').hidden=$('kw').hidden=!s.rec;$('oldw').hidden=!s.old;$('mem').hidden=!s.one||s.diag===undefined||s.ans!==undefined;
+ $('dcap').textContent=s.one?'Cells marked old hold the row below. Cells marked new belong to this row. Click a matrix cell to jump to it.':s.rec?'A dot means not worked out yet. Dashed cells are off the grid, where dfs returns 0. Click a cell to jump to it.':'Dashed cells are the extra zeros. Click a cell to jump to it.';
+ $('dp').style.gridTemplateColumns=`repeat(${n+2},var(--c))`;
+ if(s.noDp)$('dp').innerHTML='<span style="grid-column:1/-1;width:auto;color:var(--muted);font-family:inherit">not created yet</span>';
+ else if(s.one){const j=c[1],T=`repeat(${n+1},var(--c))`,ix=s.dp.map((_,x)=>`<span class="h">${x}</span>`).join('');$('dp').style.gridTemplateColumns=T;
+  $('dp').innerHTML=ix+s.dp.map((v,x)=>`<span class="x done ${x===n?'pad':''} ${x===j&&(s.sq||s.skip)?'new':x===j&&(s.sv||s.nb)?'d':x===j+1&&s.nb?'r':''}">${v}</span>`).join('')+s.dp.map((_,x)=>s.w==null||x===n?'<span class="t"></span>':x>=s.w?'<span class="t nw">new</span>':'<span class="t">old</span>').join('');
+  if(s.old){$('old').style.gridTemplateColumns=T;$('old').innerHTML=s.old.map((v,x)=>`<span class="x old ${x===j&&(s.sv||s.nb||s.pd)?'d':x===j+1&&(s.sv||s.nb)?'g3':''}">${v}</span>`).join('')}
+  $('mem').innerHTML=`<b class="${s.sv?'hot':''}" style="border-color:var(--c2);color:var(--c2)">down = ${s.down??'–'}</b><b class="${s.pd||s.i!=null?'hot':''}" style="border-color:var(--c3);color:var(--c3)">diag = ${s.diag}</b>`}
+ else{h=head(n+1);for(let i=0;i<=m;i++){h+=`<span class="h">${i}</span>`;for(let j=0;j<=n;j++){const pad=i===m||j===n,cl=['x',pad?'pad':(s.rec?s.dp[i][j]!==null:s.done[i][j])?'done':'',is(i,j,0,0)?(s.sq||s.skip&&s.rec?'new':'cur'):s.nb?'':wait(i,j),s.nb?(is(i,j,0,1)?'r':is(i,j,1,0)?'d':is(i,j,1,1)?'g3':''):''].join(' ');
+  h+=pad?`<span class="${cl}">0</span>`:`<button type="button" class="${cl}" data-c="${i},${j}" aria-label="dp row ${i} column ${j}, value ${s.dp[i][j]??'not known'}. Jump to this cell">${s.dp[i][j]??'·'}</button>`}}$('dp').innerHTML=h}
+ if(s.rec)$('stk').innerHTML=s.stack.length?s.stack.map((f,x)=>{const top=x===s.stack.length-1,q=['right','down','diag'];return `<li class="${f.ret!==null?'ret':top?'top':''}"><span>dfs(${f.i}, ${f.j})</span>`+(f.ret!==null?`<span>returns ${f.ret}</span>`:f.v.map((v,y)=>`<span style="color:var(--c${y+1})">${q[y]} = ${v}</span>`).join('')+(f.v.length<3&&!top?`<span class="q">waiting for ${q[f.v.length]}</span>`:''))+'</li>'}).join(''):'<li class="q">Empty. The main code is running.</li>';
+ $('sk').textContent=s.rec?(s.enter?'Finish call':'Step out'):'Next cell';
+ const nm=['right','down','diagonal'];
+ $('form').innerHTML=s.nb?'1 + min( '+s.nb.map((v,x)=>`<b style="border-color:var(--c${x+1});color:var(--c${x+1})">${v}<small>${nm[x]}</small></b>`).join('')+` ) = ${s.k+1}`:`<span class="dim">${s.skip?'Skipped, because this cell is 0.':s.rec&&s.ans===undefined?'Appears when a call has all three answers.':s.ans!==undefined?'Every cell is filled.':'Appears when the loops reach a 1.'}</span>`;
+ const ks=Object.entries(s.tally),top=s.tally[1]||1;
+ $('res').innerHTML=(s.ans!==undefined?`return <strong>${s.ans}</strong>`:s.noSide?'total is not set yet':`total = <strong>${s.vars.total}</strong>`)+ks.map(([q,v])=>`<div class="bar2"><span>${q}×${q}</span><i style="width:${v/top*62}%"></i><span>${v}</span></div>`).join('');
+}
+const go=k=>{at=Math.max(0,Math.min(S.length-1,k));draw();drawTree(S[at])};
+const setFit=v=>{fit=v;$('fit').setAttribute('aria-pressed',v);$('fit').textContent=v?'Zoom in on current call':'Fit tree to box'};
+$('fit').onclick=()=>{setFit(!fit);drawTree(S[at])};
+$('tree').onclick=e=>{const g=e.target.closest('.n');if(g)go(+g.dataset.s)};
+const load=(g,k=0)=>{grid=g.map(r=>[...r]);S=({d1:simulate1,d2:simulate,d3:simulate2})[mode](grid);go(k)};
+function parse(t){t=t.trim();let r;if(!t)throw'Enter at least one row.';
+ if(t[0]==='['){try{r=JSON.parse(t)}catch{throw'That is not valid JSON. Check the brackets, quotes and commas.'}if(!r.length||!r.every(x=>Array.isArray(x)||typeof x==='string'))throw'Use a list of rows.';r=r.map(x=>typeof x==='string'?x:x.join(''))}
+ else r=t.split(/\n/).map(x=>x.replace(/[\s,]/g,'')).filter(Boolean);
+ if(!r[0]||r.some(x=>!/^[01]+$/.test(x)))throw'Every cell must be 0 or 1.';if(r.some(x=>x.length!==r[0].length))throw'Every row needs the same number of cells.';
+ if(r.length>8||r[0].length>8)throw'Keep the grid to 8×8 or smaller so that it stays readable.';return r}
+const run=k=>{try{const g=parse($('txt').value);$('err').textContent='';own=$('txt').value;load(g,k)}catch(e){$('err').textContent=typeof e==='string'?e:'Could not read that grid.'}};
+const pick=(v,k=0)=>{ex=v;$('ex').value=v;$('own').hidden=v!=='own';if(v==='own')run(k);else load(P[v],k)};
+$('ex').onchange=e=>pick(e.target.value);$('run').onclick=()=>run(0);
+$('rs').onclick=()=>go(0);$('pv').onclick=()=>go(at-1);$('nx').onclick=()=>go(at+1);
+$('sk').onclick=()=>{const s=S[at];if(s.rec){let k=at+1;const d=s.stack.length;while(k<S.length-1&&!(s.enter?S[k].sq&&String(S[k].c)===String(s.c):d?S[k].stack.length<d&&!S[k].enter&&(S[k].nb||S[k].main):!S[k].stack.length))k++;return go(k)}const c=String(S[at].c);let k=at+1;while(k<S.length-1&&(!S[k].c||String(S[k].c)===c))k++;go(k)};
+$('dp').onclick=$('mx').onclick=e=>{const c=e.target.closest('[data-c]')?.dataset.c;if(c)go(S.findIndex(s=>String(s.c)===c))};
+const HOW={d2:'The loops run backwards, so the answers it needs are ready.',d1:'One array is overwritten from right to left, so only one row is stored.',d3:'Each call asks its three neighbours first, and memo remembers every answer.'};
+const tab=v=>{mode=v;showCode();$('how').textContent=HOW[v];for(const k of ['d1','d2','d3'])$({d2:'t2',d1:'t1',d3:'t3'}[k]).setAttribute('aria-pressed',k===v)};
+let con=false;
+const concept=v=>{if(v===con)return;con=v;$('con').hidden=!v;document.querySelector('main').hidden=v;$('ex').parentElement.style.display=v?'none':'';$('own').hidden=v||ex!=='own';
+ if(v){for(const k of ['t1','t2','t3'])$(k).setAttribute('aria-pressed',false);$('how').textContent='';$('t4').setAttribute('aria-pressed',true)}else{$('t4').setAttribute('aria-pressed',false);tab(mode);go(at)}};
+const swap=v=>{if(v===mode)return;const s=S[at],c=String(s.c),end=s.ans!==undefined;tab(v);load(grid);go(end?S.length-1:s.c?S.findIndex(x=>String(x.c)===c):0)};
+$('t2').onclick=()=>{concept(false);swap('d2')};$('t1').onclick=()=>{concept(false);swap('d1')};$('t3').onclick=()=>{concept(false);swap('d3')};$('t4').onclick=()=>concept(true);
+addEventListener('keydown',e=>{if(con||/^(TEXTAREA|SELECT|INPUT)$/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});
+// Concept tab diagrams, worked out from the same simulation as the stepper
+{const G=P.big.map(x=>[...x]),D=simulate(G).at(-1).dp.slice(0,-1).map(x=>x.slice(0,-1)),all=D.flat(),mx=Math.max(...all),sum=all.reduce((a,b)=>a+b,0);
+const ob=([i,j,k,col,ins=1])=>`<div class="o" style="left:calc(var(--c)*${j} + ${ins}px);top:calc(var(--c)*${i} + ${ins}px);width:calc(var(--c)*${k} - ${2*ins}px);height:calc(var(--c)*${k} - ${2*ins}px);border-color:var(--${col})"></div>`;
+const mg=(rows,cls,bs=[])=>`<div class="m mono" style="grid-template-columns:repeat(${rows[0].length},var(--c))">${rows.map((x,i)=>x.map((v,j)=>`<span class="${cls(i,j,v)}">${v}</span>`).join('')).join('')}${bs.map(ob).join('')}</div>`;
+const fg=(m,c)=>`<figure>${m}<figcaption>${c}</figcaption></figure>`,op=x=>`<span class="op">${x}</span>`,on=(i,j,v)=>i+j===0?'cur':+v?'one':'',at12=(i,j,v)=>i===1&&j===2?'cur':+v?'one':'';
+const F=Array.from({length:3},()=>['1','1','1']),B=[['1','1','1'],['1','1','1'],['1','0','1']],bad=(i,j,v)=>v==='0'?'bad':on(i,j,v);
+$('k1').innerHTML=fg(mg(G,at12,[[1,2,3,'good']]),'<b>matrix:</b> from row 1, column 2, a 3×3 square of 1s fits.')+op('→')+fg(mg(D,at12),'<b>dp:</b> so that cell stores 3. Every other cell answers for itself.');
+$('k2').innerHTML=fg(mg(F,on,[[0,1,2,'c1']]),'<b>Right</b> starts a 2×2')+op('+')+fg(mg(F,on,[[1,0,2,'c2']]),'<b>Down</b> starts a 2×2')+op('+')+fg(mg(F,on,[[1,1,2,'c3']]),'<b>Diagonal</b> starts a 2×2')+op('=')+fg(mg(F,on,[[0,0,3,'good']]),'1 + min(2, 2, 2) = <b>3</b>');
+$('k3').innerHTML=fg(mg(B,bad,[[0,1,2,'c1']]),'<b>Right</b> = 2')+''+fg(mg(B,bad,[[1,0,1,'c2']]),'<b>Down</b> = 1')+''+fg(mg(B,bad,[[1,1,1,'c3']]),'<b>Diagonal</b> = 1')+op('→')+fg(mg(B,bad,[[0,0,2,'good']]),'1 + min(2, 1, 1) = <b>2</b>');
+const rs=D.map(x=>x.reduce((a,b)=>a+b,0));$('k5').innerHTML=mg(D.map((x,i)=>[...x,rs[i]]),(i,j,v)=>j===D[0].length?'sum':v?'one':'');$('k5t').textContent=`${rs.join(' + ')} = ${sum}`;
+$('k6').innerHTML=[1,2,3].map(q=>fg(mg(F,on,[[0,0,q,'root']]),`Square ${q}: <b>${q}×${q}</b>`)).join(op('+'))+op('=')+fg(mg([[3]],()=>'cur'),'<b>dp = 3</b>');
+const arrow=(i,j)=>i===4&&j===5?'cur':'';
+$('k7').innerHTML=fg(mg(D.map((x,i)=>x.map((_,j)=>(4-i)*6+(6-j))),arrow),'<b>Order of work:</b> cell 1 is filled first, cell 30 last.')+op('→')+fg(mg(D,(i,j,v)=>v?'one':''),'<b>The finished dp table</b>');
+const ct=q=>all.filter(v=>v>=q).length,ps=[[4,0,1,'root'],[3,3,2,'root'],[1,2,3,'root']];$('p1').innerHTML=ps.map((b,x)=>fg(mg(G,(i,j,v)=>+v?'one':'',[b]),`<b>${x+1}×${x+1}</b> squares: ${ct(x+1)}`)).join(op('+'))+op(`= ${sum}`);}
+const root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,lab=()=>$('theme').textContent=dark()?'Light theme':'Dark theme';
+try{const t=localStorage.getItem('cs-theme');if(t)root.dataset.theme=t}catch{}
+$('theme').onclick=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('cs-theme',t)}catch{}lab()};lab();
+const start=d=>{tab(LINES[d?.mode]?d.mode:'d2');setFit(!!d?.fit);if(d?.txt!=null)$('txt').value=d.txt;if(d?.ex==='own'&&d.own){$('txt').value=d.own;pick('own',d.at);$('txt').value=d.txt}else pick(P[d?.ex]?d.ex:'big',d?.at|0);if(d?.con)concept(true)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({con,mode,fit,ex,at,own,txt:$('txt').value}));
+hot?.ready?hot.ready(start):start(hot?.data);
+globalThis.__t={simulate,simulate1,simulate2,AT,CODE,parse};
+}</script></body></html>

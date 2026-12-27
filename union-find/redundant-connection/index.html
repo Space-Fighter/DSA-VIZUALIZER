@@ -1,0 +1,543 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>Redundant Connection</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+  /* Layout: code on the left, live DSU state on the right; one control bar drives both. */
+  :root {
+    --bg: #f4f6f9; --surface: #ffffff; --ink: #17202b; --muted: #5a6776; --line: #d8dee6;
+    --accent: #2162a8; --accent-soft: #e2ecf8;
+    --root: #a85d17; --root-soft: #f8ecdf;
+    --danger: #c13a2c; --danger-soft: #fbe6e3;
+    --good: #2a7a4b; --good-soft: #e0f1e6;
+    --code-bg: #eef1f5; --hl: #fff2bd; --hl-soft: #fbf7e4;
+    --f-display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+    --f-body: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+    --f-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151b; --surface: #17202a; --ink: #e4eaf1; --muted: #98a4b2; --line: #2b3745;
+      --accent: #73aaea; --accent-soft: #1d3048;
+      --root: #e6a463; --root-soft: #3a2a1a;
+      --danger: #f2806f; --danger-soft: #3e201c;
+      --good: #6fc993; --good-soft: #17352a;
+      --code-bg: #0e1319; --hl: #3d3517; --hl-soft: #241f12;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151b; --surface: #17202a; --ink: #e4eaf1; --muted: #98a4b2; --line: #2b3745;
+    --accent: #73aaea; --accent-soft: #1d3048;
+    --root: #e6a463; --root-soft: #3a2a1a;
+    --danger: #f2806f; --danger-soft: #3e201c;
+    --good: #6fc993; --good-soft: #17352a;
+    --code-bg: #0e1319; --hl: #3d3517; --hl-soft: #241f12;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 32px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; display: grid; gap: 16px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-family: var(--f-display); font-size: 1.45rem; font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 0.9rem; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  button, select, textarea {
+    font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  }
+  button { padding: 8px 14px; cursor: pointer; font-weight: 500; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select { padding: 8px 10px; }
+  .primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .primary:hover:not(:disabled) { filter: brightness(1.08); }
+
+  .custom { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .custom label { font-size: 0.85rem; color: var(--muted); }
+  .custom textarea { width: 100%; min-height: 56px; padding: 8px 10px; font-family: var(--f-code); font-size: 0.85rem; resize: vertical; }
+  .custom .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .err { color: var(--danger); font-size: 0.85rem; min-height: 1.2em; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.25fr); gap: 16px; align-items: start; }
+  @media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+  .panel h2 {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted);
+    margin: 0; padding: 12px 14px 0; font-weight: 600;
+  }
+
+  /* code */
+  .code { overflow-x: auto; padding: 8px 0 12px; }
+  .code ol { list-style: none; margin: 0; padding: 0; font-family: var(--f-code); font-size: 0.8rem; line-height: 1.65; counter-reset: ln; min-width: max-content; }
+  .code li { counter-increment: ln; display: flex; padding-right: 16px; border-left: 3px solid transparent; }
+  .code li::before { content: counter(ln); width: 2.6em; text-align: right; padding-right: 12px; color: var(--muted); opacity: 0.6; flex: none; }
+  .code li.soft { background: var(--hl-soft); }
+  .code li.on { background: var(--hl); border-left-color: var(--accent); }
+  .code li code { white-space: pre; font-family: inherit; }
+  .kw { color: var(--accent); font-weight: 600; }
+  .num { color: var(--root); }
+  .cm { color: var(--muted); font-style: italic; }
+
+  /* right column */
+  .viz { display: grid; gap: 16px; min-width: 0; }
+  .note { padding: 14px 16px; display: grid; gap: 10px; }
+  .note .step { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .note p { margin: 0; font-size: 1rem; max-width: 70ch; }
+  .vars { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: var(--f-code); font-size: 0.8rem; padding: 3px 8px; border-radius: 999px; background: var(--code-bg); border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .chip b { font-weight: 600; color: var(--accent); }
+  .chip.bad { background: var(--danger-soft); border-color: var(--danger); }
+  .chip.bad b { color: var(--danger); }
+
+  .pics { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 16px; }
+  @media (max-width: 620px) { .pics { grid-template-columns: minmax(0, 1fr); } }
+  .svgbox { padding: 6px 10px 10px; overflow-x: auto; }
+  .svgbox svg { display: block; width: 100%; height: auto; max-width: 100%; }
+
+  svg text { font-family: var(--f-body); }
+  .n-circle { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+  .n-text { fill: var(--ink); font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .n-root .n-circle { stroke: var(--root); stroke-width: 2; fill: var(--root-soft); }
+  .n-path .n-circle { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
+  .n-changed .n-circle { stroke: var(--good); stroke-width: 2.5; fill: var(--good-soft); }
+  .n-end .n-circle { stroke: var(--accent); stroke-width: 2.5; }
+  .n-cyc .n-circle { stroke: var(--danger); stroke-width: 2.5; fill: var(--danger-soft); }
+  .size-tag { fill: var(--root); font-size: 11px; font-weight: 600; text-anchor: middle; }
+  .link { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+  .link.hot { stroke: var(--accent); stroke-width: 2.2; }
+  .link.new { stroke: var(--good); stroke-width: 2.2; }
+  .g-edge { stroke-width: 1.5; fill: none; }
+  .g-pending { stroke: var(--line); stroke-dasharray: 4 4; }
+  .g-done { stroke: var(--muted); }
+  .g-current { stroke: var(--accent); stroke-width: 3; }
+  .g-cycle { stroke: var(--danger); stroke-width: 3.5; }
+  .empty-msg { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+
+  /* array */
+  .arr { overflow-x: auto; padding: 10px 14px 14px; }
+  table { border-collapse: separate; border-spacing: 4px 0; font-variant-numeric: tabular-nums; }
+  th, td { text-align: center; min-width: 46px; padding: 4px 6px; }
+  th { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+  td.val { font-family: var(--f-code); font-size: 0.95rem; font-weight: 600; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 6px; }
+  td.val.root { background: var(--root-soft); border-color: var(--root); color: var(--root); }
+  td.val.changed { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+  td.node { font-size: 0.75rem; color: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 14px 12px; font-size: 0.78rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 50%; border: 2px solid; display: inline-block; }
+  .sw.r { border-color: var(--root); background: var(--root-soft); }
+  .sw.p { border-color: var(--accent); background: var(--accent-soft); }
+  .sw.c { border-color: var(--good); background: var(--good-soft); }
+  .sw.x { border-color: var(--danger); background: var(--danger-soft); }
+
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; }
+  .counter { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; margin-right: auto; }
+  .bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 0 14px 12px; }
+  .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.2s; }
+  .hint { font-size: 0.78rem; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Redundant Connection</h1>
+      <p class="sub">Union by size with collapsing find. Each edge is checked before it is joined.</p>
+    </div>
+    <div class="tools">
+      <label for="example" class="hint">Example</label>
+      <select id="example">
+        <option value="0">[[1,2],[1,3],[2,3]]</option>
+        <option value="1" selected>[[1,2],[2,3],[3,4],[1,4],[1,5]]</option>
+        <option value="2">[[1,2],[3,4],[2,4],[5,6],[4,6],[6,1]]</option>
+        <option value="custom">Your own edges…</option>
+      </select>
+      <button id="theme" type="button" aria-label="Switch theme">Dark mode</button>
+    </div>
+  </header>
+
+  <div class="custom" id="customBox" hidden>
+    <label for="customEdges">Edges as a list of pairs, nodes numbered 1 to n where n is the number of edges</label>
+    <textarea id="customEdges" spellcheck="false">[[1,2],[2,3],[3,1],[3,4]]</textarea>
+    <div class="row">
+      <button id="loadCustom" type="button" class="primary">Run these edges</button>
+      <span class="err" id="err" role="alert"></span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Your code</h2>
+      <div class="code"><ol id="code"></ol></div>
+    </section>
+
+    <div class="viz">
+      <section class="panel">
+        <div class="controls">
+          <span class="counter" id="counter">Step 1 of 1</span>
+          <button id="reset" type="button">Restart</button>
+          <button id="prev" type="button">Previous</button>
+          <button id="next" type="button" class="primary">Next</button>
+        </div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="note">
+          <span class="step" id="phase">Setup</span>
+          <p id="narration"></p>
+          <div class="vars" id="vars"></div>
+          <span class="hint">Tip: the left and right arrow keys also step.</span>
+        </div>
+      </section>
+
+      <div class="pics">
+        <section class="panel">
+          <h2>Graph (edges in order)</h2>
+          <div class="svgbox"><svg id="graph" role="img" aria-label="Graph of the input edges"></svg></div>
+        </section>
+        <section class="panel">
+          <h2>DSU forest (arrow points to parent)</h2>
+          <div class="svgbox"><svg id="forest" role="img" aria-label="Disjoint set forest"></svg></div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <h2>self.parents (negative = root, value is minus the set size)</h2>
+        <div class="arr"><table id="arr"></table></div>
+        <div class="legend">
+          <span><i class="sw r"></i>root</span>
+          <span><i class="sw p"></i>path walked by find</span>
+          <span><i class="sw c"></i>parent just changed</span>
+          <span><i class="sw x"></i>cycle edge</span>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CODE = [
+    "class DSU:",
+    "    def __init__(self, n):",
+    "        self.parents = [-1] * n",
+    "    def find(self, x):",
+    "        if self.parents[x] < 0: return x",
+    "        parent = self.find(self.parents[x])",
+    "        self.parents[x] = parent",
+    "        return parent",
+    "    def union(self, x, y):",
+    "        px = self.find(x)",
+    "        py = self.find(y)",
+    "        if px == py: # means both already in same set and since there is an edge bw the two so a cycle.",
+    "            return False",
+    "        if abs(self.parents[px]) > abs(self.parents[py]):",
+    "            self.parents[px] += self.parents[py]",
+    "            self.parents[py] = px",
+    "        else:",
+    "            self.parents[py] += self.parents[px]",
+    "            self.parents[px] = py",
+    "        return True",
+    "",
+    "class Solution:",
+    "    def findRedundantConnection(self, edges: list[list[int]]) -> list[int]:",
+    "        n = len(edges)",
+    "        djs = DSU(n)",
+    "        for [u, v] in edges:",
+    "            if not djs.union(u-1, v-1):",
+    "                return [u, v]",
+    "        return []"
+  ];
+  var EXAMPLES = [
+    [[1,2],[1,3],[2,3]],
+    [[1,2],[2,3],[3,4],[1,4],[1,5]],
+    [[1,2],[3,4],[2,4],[5,6],[4,6],[6,1]]
+  ];
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function highlight(line) {
+    var i = line.indexOf("#"), code = i >= 0 ? line.slice(0, i) : line, cm = i >= 0 ? line.slice(i) : "";
+    var out = esc(code).replace(/\b(class|def|if|return|for|in|not|else|abs|len|self|True|False)\b|\b(\d+)\b/g, function (m, kw, num) {
+      return kw ? '<span class="kw">' + kw + "</span>" : '<span class="num">' + num + "</span>";
+    });
+    return out + (cm ? '<span class="cm">' + esc(cm) + "</span>" : "");
+  }
+  var codeEl = document.getElementById("code");
+  codeEl.innerHTML = CODE.map(function (l) { return "<li><code>" + (highlight(l) || " ") + "</code></li>"; }).join("");
+  var lineEls = codeEl.children;
+
+  // ---------- simulate the exact code, recording a snapshot per step ----------
+  function simulate(edges) {
+    var n = edges.length, parents = [], status = [], steps = [];
+    for (var k = 0; k < n; k++) { parents.push(-1); status.push("pending"); }
+    function snap(o) {
+      o.parents = parents.slice(); o.status = status.slice();
+      o.path = o.path || []; o.changed = o.changed || []; o.ends = o.ends || [];
+      steps.push(o);
+    }
+    function node(i) { return "node " + (i + 1); }
+    function find(x) {
+      var path = [x], cur = x;
+      while (parents[cur] >= 0) { cur = parents[cur]; path.push(cur); }
+      var root = cur, changed = [];
+      for (var j = 0; j < path.length - 1; j++) {
+        if (parents[path[j]] !== root) changed.push(path[j]);
+        parents[path[j]] = root;
+      }
+      return { root: root, path: path, changed: changed };
+    }
+    function findNote(name, x, f) {
+      var s = name + " = find(" + x + "): ";
+      if (f.path.length === 1) s += node(x) + " has a negative value, so it is a root.";
+      else s += f.path.map(node).join(" → ") + ". The root is " + node(f.root) + ".";
+      if (f.changed.length) s += " Collapsing find: " + f.changed.map(node).join(", ") + (f.changed.length > 1 ? " now point" : " now points") + " straight to " + node(f.root) + ".";
+      return s + " So " + name + " = " + f.root + ".";
+    }
+
+    snap({ phase: "Setup", lines: [24, 25, 3], primary: 25,
+      note: "n = " + n + " edges, so there are " + n + " nodes. DSU(n) fills self.parents with -1: every node is a root of its own set of size 1.",
+      vars: { n: n } });
+
+    for (var i = 0; i < n; i++) {
+      var u = edges[i][0], v = edges[i][1], x = u - 1, y = v - 1;
+      status[i] = "current";
+      snap({ phase: "Edge " + (i + 1) + " of " + n, lines: [26, 27, 9], primary: 27, ends: [x, y],
+        note: "Take edge [" + u + ", " + v + "] and call union(" + x + ", " + y + "). The code subtracts 1 because array indices start at 0.",
+        vars: { u: u, v: v, x: x, y: y } });
+
+      var fx = find(x);
+      snap({ phase: "Edge " + (i + 1) + ": find x", lines: [10, 4, 5, 6, 7, 8], primary: 10, ends: [x, y], path: fx.path, changed: fx.changed,
+        note: findNote("px", x, fx), vars: { u: u, v: v, x: x, y: y, px: fx.root } });
+
+      var fy = find(y);
+      snap({ phase: "Edge " + (i + 1) + ": find y", lines: [11, 4, 5, 6, 7, 8], primary: 11, ends: [x, y], path: fy.path, changed: fy.changed,
+        note: findNote("py", y, fy), vars: { u: u, v: v, x: x, y: y, px: fx.root, py: fy.root } });
+
+      var px = fx.root, py = fy.root;
+      if (px === py) {
+        status[i] = "cycle";
+        snap({ phase: "Cycle found", lines: [12, 13, 27, 28], primary: 28, ends: [x, y], path: [px], done: true,
+          note: "px == py == " + px + ": " + node(x) + " and " + node(y) + " were already connected by earlier edges, so edge [" + u + ", " + v + "] closes a cycle. union returns False and the answer is [" + u + ", " + v + "].",
+          vars: { u: u, v: v, px: px, py: py, result: "[" + u + ", " + v + "]" } });
+        return steps;
+      }
+      var sx = -parents[px], sy = -parents[py], root, child, lines, why;
+      if (sx > sy) {
+        parents[px] += parents[py]; parents[py] = px; root = px; child = py; lines = [14, 15, 16, 20];
+        why = "Set of " + node(px) + " has " + sx + ", set of " + node(py) + " has " + sy + ". The if branch runs: the smaller set joins " + node(px) + ".";
+      } else {
+        parents[py] += parents[px]; parents[px] = py; root = py; child = px; lines = [14, 17, 18, 19, 20];
+        why = "Set of " + node(px) + " has " + sx + ", set of " + node(py) + " has " + sy + ". " +
+          (sx === sy ? "Sizes are equal, so the else branch runs" : "The else branch runs") + ": " + node(px) + " joins " + node(py) + ".";
+      }
+      status[i] = "done";
+      snap({ phase: "Edge " + (i + 1) + ": union", lines: lines, primary: lines[2], ends: [x, y], changed: [child, root], linked: child,
+        note: why + " parents[" + root + "] = " + parents[root] + " (size " + (-parents[root]) + "), parents[" + child + "] = " + root + ". union returns True, so the loop moves on.",
+        vars: { u: u, v: v, px: px, py: py, "new root": root } });
+    }
+    snap({ phase: "Finished", lines: [29], primary: 29, done: true,
+      note: "Every edge joined two different sets, so no edge closed a cycle. The function returns [].",
+      vars: { result: "[]" } });
+    return steps;
+  }
+
+  // ---------- drawing ----------
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var a in attrs) e.setAttribute(a, attrs[a]);
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function markerDefs(svg, id) {
+    var defs = el("defs", {});
+    [["a", "var(--muted)"], ["h", "var(--accent)"], ["g", "var(--good)"]].forEach(function (m) {
+      var mk = el("marker", { id: id + m[0], viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
+      mk.appendChild(el("path", { d: "M0 0L10 5L0 10z", style: "fill:" + m[1] }));
+      defs.appendChild(mk);
+    });
+    svg.appendChild(defs);
+  }
+  function nodeG(x, y, label, cls) {
+    var g = el("g", { "class": "n " + cls });
+    g.appendChild(el("circle", { cx: x, cy: y, r: 16, "class": "n-circle" }));
+    g.appendChild(el("text", { x: x, y: y, "class": "n-text" }, label));
+    return g;
+  }
+  function shorten(x1, y1, x2, y2, a, b) {
+    var dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy) || 1;
+    return [x1 + dx / d * a, y1 + dy / d * a, x2 - dx / d * b, y2 - dy / d * b];
+  }
+
+  function drawGraph(s, edges) {
+    var svg = document.getElementById("graph"), n = edges.length;
+    svg.innerHTML = "";
+    var W = 300, H = 270, cx = 150, cy = 138, R = Math.min(105, 40 + n * 10);
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var pos = [];
+    for (var i = 0; i < n; i++) {
+      var ang = -Math.PI / 2 + 2 * Math.PI * i / n;
+      pos.push([cx + R * Math.cos(ang), cy + R * Math.sin(ang)]);
+    }
+    edges.forEach(function (e, k) {
+      var a = pos[e[0] - 1], b = pos[e[1] - 1], st = s.status[k];
+      var p = shorten(a[0], a[1], b[0], b[1], 17, 17);
+      svg.appendChild(el("line", { x1: p[0], y1: p[1], x2: p[2], y2: p[3], "class": "g-edge g-" + st }));
+    });
+    var cyc = s.status.indexOf("cycle");
+    for (var j = 0; j < n; j++) {
+      var cls = "";
+      if (s.ends.indexOf(j) >= 0) cls = cyc >= 0 ? "n-cyc" : "n-end";
+      svg.appendChild(nodeG(pos[j][0], pos[j][1], j + 1, cls));
+    }
+  }
+
+  function drawForest(s) {
+    var svg = document.getElementById("forest"), P = s.parents, n = P.length;
+    svg.innerHTML = "";
+    var kids = [], roots = [];
+    for (var i = 0; i < n; i++) kids.push([]);
+    for (i = 0; i < n; i++) { if (P[i] < 0) roots.push(i); else kids[P[i]].push(i); }
+    var pos = {}, slot = 0, maxD = 0;
+    function place(v, d) {
+      maxD = Math.max(maxD, d);
+      if (!kids[v].length) { pos[v] = { x: slot++, d: d }; return pos[v].x; }
+      var xs = kids[v].map(function (c) { return place(c, d + 1); });
+      pos[v] = { x: (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, d: d };
+      return pos[v].x;
+    }
+    roots.forEach(function (r, k) { if (k) slot += 0.35; place(r, 0); });
+    var gap = 50, padX = 30, W = Math.max(300, Math.ceil(slot * gap + padX)), H = 72 + maxD * 68 + 34;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    var offset = (W - (slot - 1) * gap) / 2;
+    function X(v) { return offset + pos[v].x * gap; }
+    function Y(v) { return 48 + pos[v].d * 68; }
+    markerDefs(svg, "fm");
+    var onPath = {};
+    for (var p = 0; p < s.path.length - 1; p++) onPath[s.path[p]] = true;
+    for (i = 0; i < n; i++) {
+      if (P[i] < 0) continue;
+      var c = shorten(X(i), Y(i), X(P[i]), Y(P[i]), 17, 19);
+      var cls = "link", mk = "fma";
+      if (s.linked === i || s.changed.indexOf(i) >= 0 && s.path.length > 0) { cls = "link new"; mk = "fmg"; }
+      else if (onPath[i]) { cls = "link hot"; mk = "fmh"; }
+      svg.appendChild(el("line", { x1: c[0], y1: c[1], x2: c[2], y2: c[3], "class": cls, "marker-end": "url(#" + mk + ")" }));
+    }
+    var cycle = s.status.indexOf("cycle") >= 0;
+    for (i = 0; i < n; i++) {
+      var k = [];
+      if (P[i] < 0) k.push("n-root");
+      if (s.path.indexOf(i) >= 0) k.push(cycle ? "n-cyc" : "n-path");
+      if (s.changed.indexOf(i) >= 0 && !(P[i] < 0)) k.push("n-changed");
+      svg.appendChild(nodeG(X(i), Y(i), i + 1, k.join(" ")));
+      if (P[i] < 0) svg.appendChild(el("text", { x: X(i), y: Y(i) - 24, "class": "size-tag" }, "size " + (-P[i])));
+    }
+  }
+
+  function drawArray(s) {
+    var P = s.parents, h = "<tr><th scope='row' class='hint'>index</th>", v = "<tr><th scope='row' class='hint'>value</th>", nd = "<tr><th scope='row' class='hint'>node</th>";
+    for (var i = 0; i < P.length; i++) {
+      var cls = "val";
+      if (s.changed.indexOf(i) >= 0) cls += " changed";
+      else if (P[i] < 0) cls += " root";
+      h += "<th>" + i + "</th>";
+      v += "<td class='" + cls + "'>" + P[i] + "</td>";
+      nd += "<td class='node'>" + (i + 1) + "</td>";
+    }
+    document.getElementById("arr").innerHTML = h + "</tr>" + v + "</tr>" + nd + "</tr>";
+  }
+
+  // ---------- state + controls ----------
+  var edges, steps, at = 0;
+  var prevB = document.getElementById("prev"), nextB = document.getElementById("next"), resetB = document.getElementById("reset");
+
+  function render() {
+    var s = steps[at];
+    for (var i = 0; i < lineEls.length; i++) {
+      var ln = i + 1;
+      lineEls[i].className = ln === s.primary ? "on" : (s.lines.indexOf(ln) >= 0 ? "soft" : "");
+    }
+    document.getElementById("phase").textContent = s.phase;
+    document.getElementById("narration").textContent = s.note;
+    var vh = "";
+    for (var key in s.vars) {
+      var bad = key === "result" && s.vars[key] !== "[]";
+      vh += "<span class='chip" + (bad ? " bad" : "") + "'>" + key + " = <b>" + s.vars[key] + "</b></span>";
+    }
+    document.getElementById("vars").innerHTML = vh;
+    document.getElementById("counter").textContent = "Step " + (at + 1) + " of " + steps.length;
+    document.getElementById("bar").style.width = (steps.length > 1 ? at / (steps.length - 1) * 100 : 100) + "%";
+    prevB.disabled = at === 0; resetB.disabled = at === 0; nextB.disabled = at === steps.length - 1;
+    drawGraph(s, edges); drawForest(s); drawArray(s);
+  }
+  function load(list) { edges = list; steps = simulate(list); at = 0; render(); }
+
+  prevB.addEventListener("click", function () { if (at > 0) { at--; render(); } });
+  nextB.addEventListener("click", function () { if (at < steps.length - 1) { at++; render(); } });
+  resetB.addEventListener("click", function () { at = 0; render(); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target.tagName;
+    if (t === "TEXTAREA" || t === "SELECT" || t === "INPUT") return;
+    if (e.key === "ArrowRight") nextB.click();
+    if (e.key === "ArrowLeft") prevB.click();
+  });
+
+  var exSel = document.getElementById("example"), box = document.getElementById("customBox"), err = document.getElementById("err"), ta = document.getElementById("customEdges");
+  exSel.addEventListener("change", function () {
+    if (exSel.value === "custom") { box.hidden = false; ta.focus(); return; }
+    box.hidden = true; err.textContent = ""; load(EXAMPLES[+exSel.value]);
+  });
+  ta.addEventListener("input", function () { err.textContent = ""; });
+  document.getElementById("loadCustom").addEventListener("click", function () {
+    var list;
+    try { list = JSON.parse(ta.value.trim()); } catch (e) { err.textContent = "Write the edges like [[1,2],[2,3],[3,1]]."; return; }
+    if (!Array.isArray(list) || list.length < 1) { err.textContent = "Give at least one edge."; return; }
+    if (list.length > 14) { err.textContent = "Use 14 edges or fewer so the drawing stays readable."; return; }
+    var n = list.length;
+    for (var i = 0; i < n; i++) {
+      var e = list[i];
+      if (!Array.isArray(e) || e.length !== 2 || !Number.isInteger(e[0]) || !Number.isInteger(e[1])) { err.textContent = "Edge " + (i + 1) + " must be a pair of whole numbers."; return; }
+      if (e[0] < 1 || e[1] < 1 || e[0] > n || e[1] > n) { err.textContent = "Edge " + (i + 1) + " uses a node outside 1 to " + n + ". With " + n + " edges, nodes must be 1 to " + n + "."; return; }
+      if (e[0] === e[1]) { err.textContent = "Edge " + (i + 1) + " joins a node to itself."; return; }
+    }
+    err.textContent = ""; load(list);
+  });
+
+  // theme toggle
+  var root = document.documentElement, themeB = document.getElementById("theme");
+  function currentDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  function syncThemeLabel() { themeB.textContent = currentDark() ? "Light mode" : "Dark mode"; }
+  try { var saved = localStorage.getItem("rc-theme"); if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved); } catch (e) {}
+  syncThemeLabel();
+  themeB.addEventListener("click", function () {
+    var next = currentDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("rc-theme", next); } catch (e) {}
+    syncThemeLabel();
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia("(prefers-color-scheme: dark)");
+    if (mq.addEventListener) mq.addEventListener("change", syncThemeLabel);
+  }
+
+  load(EXAMPLES[1]);
+})();
+</script>
+
+</body></html>

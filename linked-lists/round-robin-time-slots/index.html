@@ -1,0 +1,540 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>Round Robin Time Slots</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* layout: header bar, code panel left, controls + data-structure panels stacked right */
+:root{
+  --bg:#f3f6f8;--surface:#ffffff;--ink:#16222c;--muted:#5b6b78;--line:#d8e1e8;
+  --accent:#1f6f9a;--root:#7a4bc2;--danger:#c23b3b;--good:#1e8a55;
+  --hl:#fbefc4;--hl-soft:#fdf7e1;
+  --c1:#2f7fbf;--c2:#d0682c;--c3:#2e9a6a;--c4:#a54fb8;--c5:#c5a02a;--c6:#c2456a;
+  --code-panel:#f6f8fa;--code-txt:#1f2933;--code-kw:#1f63b8;--code-num:#c45a12;--code-cm:#7b8794;--code-ln:#8a96a3;--code-on:#fbefc4;--code-soft:#fdf7e1;--code-edge:#1f63b8;
+  --btn-bg:#e3f0f7;--btn-ink:#1f6f9a;--btn-p1:#2a85b5;--btn-p2:#1f6f9a;--btn-pink:#ffffff;--btn-hover:#1f6f9a;
+  --ui:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161c;--surface:#16212a;--ink:#e3ebf1;--muted:#93a4b2;--line:#2a3a47;
+  --accent:#5fb2dd;--root:#b493ee;--danger:#ee7b7b;--good:#5fcf94;--hl:#3d3517;--hl-soft:#241f12;
+  --c1:#6fb3ea;--c2:#f0955c;--c3:#5ccc98;--c4:#cf8ae0;--c5:#e5c55a;--c6:#ec7d9f;
+  --code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea;
+  --btn-bg:#1f3a4a;--btn-ink:#a8dbf3;--btn-p1:#74c0e6;--btn-p2:#5fb2dd;--btn-pink:#0c1418;--btn-hover:#5fb2dd;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161c;--surface:#16212a;--ink:#e3ebf1;--muted:#93a4b2;--line:#2a3a47;
+  --accent:#5fb2dd;--root:#b493ee;--danger:#ee7b7b;--good:#5fcf94;--hl:#3d3517;--hl-soft:#241f12;
+  --c1:#6fb3ea;--c2:#f0955c;--c3:#5ccc98;--c4:#cf8ae0;--c5:#e5c55a;--c6:#ec7d9f;
+  --code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea;
+  --btn-bg:#1f3a4a;--btn-ink:#a8dbf3;--btn-p1:#74c0e6;--btn-p2:#5fb2dd;--btn-pink:#0c1418;--btn-hover:#5fb2dd;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.5;padding-block:18px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between}
+h1{font-size:24px;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:2px 0 0;color:var(--muted);max-width:62ch}
+.hctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+textarea{font-family:var(--mono);font-size:13px;width:100%;min-height:44px}
+button{font:inherit;font-weight:500;border-radius:8px;padding:7px 14px;border:1px solid transparent;background:var(--btn-bg);color:var(--btn-ink);cursor:pointer}
+button:hover{border-color:var(--btn-hover)}
+button.primary{background:linear-gradient(var(--btn-p1),var(--btn-p2));color:var(--btn-pink);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:600}
+.right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.code{background:var(--code-panel);border-radius:10px;overflow:auto;max-height:78vh}
+.code ol{list-style:none;margin:0;padding:8px 0;font-family:var(--mono);font-size:12.5px;line-height:1.6;color:var(--code-txt);font-variant-ligatures:contextual;font-feature-settings:"calt" 1}
+.code li{display:flex;white-space:pre;padding-right:14px;border-left:3px solid transparent}
+.code li .n{width:38px;flex:none;text-align:right;padding-right:12px;color:var(--code-ln);user-select:none}
+.code li.soft{background:var(--code-soft)}
+.code li.on{background:var(--code-on);border-left-color:var(--code-edge)}
+.kw{color:var(--code-kw)}.num{color:var(--code-num)}.cm{color:var(--code-cm);font-style:italic}
+.stepline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.bar{height:6px;background:var(--line);border-radius:4px;margin:12px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.phase{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.note{margin:4px 0 10px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.chip b{font-weight:600;color:var(--accent)}
+.scroll{overflow-x:auto}
+svg text{font-family:var(--ui)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:500}
+tr.run td{background:var(--hl)}
+tr.fin td{background:var(--hl-soft)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.st{font-size:12px;border-radius:999px;padding:1px 8px;border:1px solid var(--line)}
+.st.done{color:var(--good);border-color:var(--good)}
+.st.running{color:var(--accent);border-color:var(--accent)}
+pre.out{font-family:var(--mono);font-size:13px;margin:0;background:var(--code-panel);color:var(--code-txt);padding:10px 12px;border-radius:8px;tab-size:8;min-height:60px;overflow-x:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:10px;border-radius:3px;display:inline-block;border:2px solid}
+.err{color:var(--danger);font-size:13px;min-height:1em;margin:4px 0 0}
+.custom{display:flex;flex-direction:column;gap:6px}
+.hint{font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+
+<div class="wrap">
+<header>
+  <div>
+    <h1>Round robin with a circular linked list</h1>
+    <p class="sub">Each process gets the CPU for at most 10 ns, then the pointer moves to the next node in the circle. Finished processes are unlinked until the circle is empty.</p>
+  </div>
+  <div class="hctl">
+    <label for="ex" class="hint">Example</label>
+    <select id="ex">
+      <option value="0">3 processes: 25, 10, 15 ns</option>
+      <option value="1">4 processes: 5, 30, 12, 20 ns</option>
+      <option value="2">3 processes: 10, 10, 10 ns</option>
+      <option value="custom">Your own burst times…</option>
+    </select>
+    <button id="theme" type="button">Dark theme</button>
+  </div>
+</header>
+<div class="custom panel" id="customBox" hidden>
+  <label for="customIn" class="hint">Burst times in ns, separated by commas or spaces (1 to 6 processes, each 1 to 200)</label>
+  <textarea id="customIn" rows="1">8, 22, 14</textarea>
+  <div><button id="runCustom" class="primary" type="button">Run</button></div>
+  <p class="err" id="customErr"></p>
+</div>
+
+<div class="grid">
+  <section class="panel" aria-label="Your code">
+    <h2>Your code · 5.c</h2>
+    <div class="code"><ol id="code"></ol></div>
+  </section>
+
+  <div class="right">
+    <section class="panel" aria-label="Controls">
+      <div class="stepline">
+        <strong id="stepNo">Step 1 of 1</strong>
+        <div class="btns">
+          <button id="restart" type="button">Restart</button>
+          <button id="prev" type="button">Previous</button>
+          <button id="next" class="primary" type="button">Next</button>
+        </div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="phase" id="phase"></div>
+      <p class="note" id="note"></p>
+      <div class="chips" id="vars"></div>
+    </section>
+
+    <section class="panel" aria-label="Circular linked list">
+      <h2>Circular linked list (ready queue)</h2>
+      <div class="scroll"><svg id="ring" viewBox="0 0 360 290" width="100%" style="max-width:420px;display:block;margin:0 auto" role="img" aria-label="Circular linked list of processes"></svg></div>
+      <div class="legend">
+        <span><i class="sw" style="border-color:var(--accent)"></i>curr</span>
+        <span><i class="sw" style="border-color:var(--muted);border-style:dashed"></i>prev</span>
+        <span><i class="sw" style="border-color:var(--good)"></i>just finished</span>
+        <span><i class="sw" style="border-color:var(--good);background:transparent;border-width:0 0 3px"></i>link just changed</span>
+        <span><i class="sw" style="border-color:var(--root)"></i>root tag</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Timeline">
+      <h2>CPU timeline (ns)</h2>
+      <div class="scroll"><svg id="gantt" viewBox="0 0 640 86" width="100%" style="min-width:520px;display:block" role="img" aria-label="Timeline of time slots"></svg></div>
+    </section>
+
+    <section class="panel" aria-label="Processes">
+      <h2>Process nodes</h2>
+      <div class="scroll"><table><thead><tr><th>PID</th><th>Burst</th><th>Remaining</th><th>Status</th></tr></thead><tbody id="procs"></tbody></table></div>
+    </section>
+
+    <section class="panel" aria-label="Program output">
+      <h2>Program output</h2>
+      <pre class="out" id="out"></pre>
+    </section>
+  </div>
+</div>
+</div>
+
+<script>
+const CODE = String.raw`/*
+5. Write a C program to implement time sharing environment using circular linked list to allocate time
+slots of 10ns for N given processes, and then print which process will be completed in how much time.
+*/
+
+#include <stdio.h>
+#include <stdlib.h>
+
+#define TIME_SLOT 10
+
+typedef struct Node {
+    int pid;
+    int burst;
+    int remaining;
+    struct Node* next;
+} Node;
+
+typedef struct LL{
+    Node* root;
+    int n;
+}LL;
+
+Node* init_node(int pid, int burst){
+    Node* node = (Node*) malloc(sizeof(Node));
+    node->pid = pid;
+    node->burst = burst;
+    node->remaining = burst;
+    node->next = NULL;
+    return node;
+}
+
+LL* init_LL(){
+    LL* ll = (LL*) malloc(sizeof(LL));
+    ll->root = NULL;
+    ll->n = 0;
+    return ll;
+}
+
+/* Insert at end of circular list */
+void insert(LL* ll, int pid, int burst){
+    Node* node = init_node(pid, burst);
+    if(ll->root == NULL){
+        ll->root = node;
+        node->next = node;
+    } else {
+        Node* temp = ll->root;
+        while(temp->next != ll->root)
+            temp = temp->next;
+        temp->next = node;
+        node->next = ll->root;
+    }
+    ll->n++;
+}
+
+/* Round robin scheduling with fixed time slot */
+void schedule(LL* ll){
+    if(ll->root == NULL){
+        printf("No processes.\n");
+        return;
+    }
+
+    int time = 0;
+    Node* prev = ll->root;
+    while(prev->next != ll->root)
+        prev = prev->next;          /* prev = last node */
+    Node* curr = ll->root;
+
+    printf("\nPID\tBurst(ns)\tCompletion Time(ns)\n");
+
+    while(ll->n > 0){
+        if(curr->remaining > TIME_SLOT){
+            time += TIME_SLOT;
+            curr->remaining -= TIME_SLOT;
+            prev = curr;
+            curr = curr->next;
+        } else {
+            time += curr->remaining;
+            curr->remaining = 0;
+            printf("P%d\t%d\t\t%d\n", curr->pid, curr->burst, time);
+
+            /* delete finished process from circular list */
+            Node* done = curr;
+            if(ll->n == 1){
+                ll->root = NULL;
+                curr = NULL;
+            } else {
+                prev->next = curr->next;
+                if(done == ll->root)
+                    ll->root = curr->next;
+                curr = curr->next;
+            }
+            free(done);
+            ll->n--;
+        }
+    }
+    printf("\nAll processes completed at %d ns\n", time);
+}
+
+int main(){
+    int n, burst;
+    LL* ll = init_LL();
+
+    printf("Enter number of processes: ");
+    if(scanf("%d", &n) != 1 || n <= 0){
+        printf("Invalid input.\n");
+        return 1;
+    }
+
+    for(int i = 1; i <= n; i++){
+        printf("Enter burst time of P%d (ns): ", i);
+        scanf("%d", &burst);
+        insert(ll, i, burst);
+    }
+
+    printf("\nTime slot = %d ns\n", TIME_SLOT);
+    schedule(ll);
+
+    free(ll);
+    return 0;
+}`;
+const LINES = CODE.split("\n");
+function L(sub, k){ k = k || 1; let c = 0;
+  for (let i = 0; i < LINES.length; i++) if (LINES[i].includes(sub) && ++c === k) return i + 1;
+  throw new Error("line not found: " + sub); }
+
+const TIME_SLOT = 10;
+const PRESETS = [[25,10,15],[5,30,12,20],[10,10,10]];
+
+function simulate(bursts){
+  const S = [];
+  let list = [];
+  let root = null, time = 0, idx = 0;
+  const out = [], gantt = [];
+  const procs = bursts.map((b,i)=>({pid:i+1,burst:b,rem:b,status:"not added",fin:null}));
+  function snap(o){
+    S.push(Object.assign({
+      list:list.map(p=>({pid:p.pid,rem:p.rem})), root, out:out.slice(), gantt:gantt.map(g=>({...g})),
+      procs:procs.map(p=>({...p})), time, curr:null, prev:null, ran:null, done:null, changed:[], newLink:null, vars:{}
+    }, o));
+  }
+  const n = bursts.length;
+  snap({phase:"Read input", lines:[L('printf("Enter number of processes'), L('scanf("%d", &n)'), L("LL* ll = init_LL();")], primary:L('scanf("%d", &n)'),
+    note:"n = " + n + ". init_LL() made an empty list: root = NULL and n = 0.", vars:{n, "ll->root":"NULL", "ll->n":0}});
+
+  for (let i = 0; i < n; i++){
+    const p = procs[i]; p.status = "waiting";
+    list.push(p);
+    if (i === 0){
+      root = p.pid;
+      snap({phase:"Insert", lines:[L("insert(ll, i, burst);"), L("Node* node = init_node(pid, burst);"), L("if(ll->root == NULL){",1), L("ll->root = node;"), L("node->next = node;"), L("ll->n++;")],
+        primary:L("node->next = node;"), changed:[p.pid], newLink:[p.pid,p.pid],
+        note:"P1 (burst " + p.burst + " ns) is the first node, so it becomes root and its next points to itself.",
+        vars:{i:1, burst:p.burst, "ll->n":1}});
+    } else {
+      const last = list[list.length-2].pid;
+      snap({phase:"Insert", lines:[L("insert(ll, i, burst);"), L("Node* node = init_node(pid, burst);"), L("Node* temp = ll->root;"), L("while(temp->next != ll->root)"), L("temp->next = node;"), L("node->next = ll->root;"), L("ll->n++;")],
+        primary:L("temp->next = node;"), changed:[p.pid], newLink:[last,p.pid],
+        note:"temp walks to the last node P" + last + ". P" + last + " now points to the new node P" + p.pid + " (burst " + p.burst + " ns), and P" + p.pid + " points back to root P1, closing the circle.",
+        vars:{i:i+1, burst:p.burst, "ll->n":i+1}});
+    }
+  }
+
+  out.push("Time slot = " + TIME_SLOT + " ns", "", "PID\tBurst(ns)\tCompletion Time(ns)");
+  idx = 0;
+  snap({phase:"Start scheduling", lines:[L("schedule(ll);"), L("int time = 0;"), L("Node* prev = ll->root;"), L("while(prev->next != ll->root)"), L("Node* curr = ll->root;"), L('printf("\\nPID')],
+    primary:L("Node* curr = ll->root;"), curr:list[0].pid, prev:list[list.length-1].pid,
+    note:"time = 0. curr starts at root P1, and prev walks round to the last node P" + list[list.length-1].pid + " so it always sits just behind curr.",
+    vars:{time:0, curr:"P1", prev:"P"+list[list.length-1].pid, "ll->n":n, TIME_SLOT}});
+
+  while (list.length > 0){
+    const c = list[idx];
+    const pv = list[(idx - 1 + list.length) % list.length];
+    const before = c.rem, start = time;
+    if (c.rem > TIME_SLOT){
+      time += TIME_SLOT; c.rem -= TIME_SLOT;
+      gantt.push({pid:c.pid, start, end:time});
+      procs.forEach(p=>{ if (p.status==="running") p.status="waiting"; });
+      c.status = "waiting";
+      idx = (idx + 1) % list.length;
+      const nx = list[idx];
+      snap({phase:"Use a full slot", lines:[L("while(ll->n > 0){"), L("if(curr->remaining > TIME_SLOT){"), L("time += TIME_SLOT;"), L("curr->remaining -= TIME_SLOT;"), L("prev = curr;"), L("curr = curr->next;",1)],
+        primary:L("curr->remaining -= TIME_SLOT;"), ran:c.pid, curr:nx.pid, prev:c.pid,
+        note:"P" + c.pid + " needs " + before + " ns, more than the 10 ns slot. It runs from " + start + " to " + time + " ns and has " + c.rem + " ns left. " + (nx.pid===c.pid ? "It is the only node, so curr comes back to P" + c.pid + "." : "The CPU moves on to P" + nx.pid + "."),
+        vars:{time, curr:"P"+nx.pid, prev:"P"+c.pid, ["P"+c.pid+" remaining"]:c.rem, "ll->n":list.length}});
+    } else {
+      time += c.rem; c.rem = 0;
+      gantt.push({pid:c.pid, start, end:time});
+      c.status = "done"; c.fin = time;
+      out.push("P" + c.pid + "\t" + c.burst + "\t\t" + time);
+      snap({phase:"Finish in this slot", lines:[L("if(curr->remaining > TIME_SLOT){"), L("time += curr->remaining;"), L("curr->remaining = 0;"), L('printf("P%d')],
+        primary:L('printf("P%d'), curr:c.pid, prev:pv.pid, done:c.pid,
+        note:"P" + c.pid + " needs only " + before + " ns, which fits in this slot. It runs from " + start + " to " + time + " ns, so it completes at " + time + " ns.",
+        vars:{time, curr:"P"+c.pid, prev:"P"+pv.pid, "curr->remaining":0, "ll->n":list.length}});
+      if (list.length === 1){
+        list = []; root = null;
+        snap({phase:"Delete node", lines:[L("Node* done = curr;"), L("if(ll->n == 1){"), L("ll->root = NULL;",2), L("curr = NULL;"), L("free(done);"), L("ll->n--;")],
+          primary:L("ll->root = NULL;",2),
+          note:"P" + c.pid + " was the last node left. root and curr become NULL, the node is freed, and n drops to 0, which ends the loop.",
+          vars:{time, curr:"NULL", "ll->root":"NULL", "ll->n":0}});
+      } else {
+        const wasRoot = (root === c.pid);
+        const nx = list[(idx + 1) % list.length];
+        list.splice(idx, 1);
+        if (idx >= list.length) idx = 0;
+        if (wasRoot) root = nx.pid;
+        const lines = [L("Node* done = curr;"), L("prev->next = curr->next;"), L("if(done == ll->root)")];
+        if (wasRoot) lines.push(L("ll->root = curr->next;"));
+        lines.push(L("curr = curr->next;",2), L("free(done);"), L("ll->n--;"));
+        snap({phase:"Delete node", lines, primary:L("prev->next = curr->next;"), curr:nx.pid, prev:pv.pid, changed:[pv.pid], newLink:[pv.pid,nx.pid],
+          note:"Unlink P" + c.pid + ": P" + pv.pid + " now points straight to P" + nx.pid + "." + (wasRoot ? " P" + c.pid + " was root, so root moves to P" + nx.pid + "." : "") + " curr moves to P" + nx.pid + " and n drops to " + list.length + ".",
+          vars:{time, curr:"P"+nx.pid, prev:"P"+pv.pid, "ll->root":"P"+root, "ll->n":list.length}});
+      }
+    }
+  }
+  out.push("", "All processes completed at " + time + " ns");
+  snap({phase:"Done", lines:[L("while(ll->n > 0){"), L("All processes completed")], primary:L("All processes completed"),
+    note:"n is 0, so the loop stops. Every process finished, and the last one completed at " + time + " ns.",
+    vars:{time, "ll->n":0}});
+  return S;
+}
+
+const KW = new Set(["int","typedef","struct","void","return","if","else","while","for","sizeof","NULL","char","malloc","free","printf","scanf"]);
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function highlight(){
+  let inC = false;
+  return LINES.map(line=>{
+    let html = "", i = 0;
+    while (i < line.length){
+      if (inC){ const e = line.indexOf("*/", i); const end = e < 0 ? line.length : e + 2;
+        html += '<span class="cm">' + esc(line.slice(i,end)) + "</span>"; i = end; if (e >= 0) inC = false; continue; }
+      if (line.startsWith("/*", i)){ inC = true; continue; }
+      if (line[i] === '"'){ let j = i + 1; while (j < line.length && line[j] !== '"'){ if (line[j]==="\\") j++; j++; }
+        html += esc(line.slice(i, j+1)); i = j + 1; continue; }
+      if (line[i] === "#"){ const m = /^#\w+/.exec(line.slice(i)); html += '<span class="kw">' + m[0] + "</span>"; i += m[0].length; continue; }
+      const w = /^[A-Za-z_]\w*/.exec(line.slice(i));
+      if (w){ html += KW.has(w[0]) ? '<span class="kw">' + w[0] + "</span>" : w[0]; i += w[0].length; continue; }
+      const d = /^\d+/.exec(line.slice(i));
+      if (d){ html += '<span class="num">' + d[0] + "</span>"; i += d[0].length; continue; }
+      html += esc(line[i]); i++;
+    }
+    return html;
+  });
+}
+
+function boot(){
+  const $ = id => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const colorOf = pid => "var(--c" + (((pid-1) % 6) + 1) + ")";
+  const hl = highlight();
+  $("code").innerHTML = hl.map((h,i)=>'<li id="ln' + (i+1) + '"><span class="n">' + (i+1) + "</span><span>" + (h || " ") + "</span></li>").join("");
+  let steps = [], k = 0;
+
+  function load(b){ steps = simulate(b); k = 0; render(); }
+
+  function el(tag, attrs, parent, text){ const e = document.createElementNS(NS, tag);
+    for (const a in attrs) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+
+  function drawRing(s){
+    const svg = $("ring"); svg.innerHTML = "";
+    const defs = el("defs", {}, svg);
+    for (const [id, col] of [["ah","var(--muted)"],["ahg","var(--good)"]]){
+      const m = el("marker", {id, viewBox:"0 0 10 10", refX:"9", refY:"5", markerWidth:"7", markerHeight:"7", orient:"auto-start-reverse"}, defs);
+      el("path", {d:"M0,0 L10,5 L0,10 z", fill:col}, m);
+    }
+    const list = s.list, n = list.length, cx = 180, cy = 148, R = n <= 2 ? 70 : 92, W = 66, H = 42;
+    if (!n){ el("text", {x:cx, y:cy, "text-anchor":"middle", fill:"var(--muted)", "font-size":"15"}, svg, "Empty list (root = NULL)"); return; }
+    const pos = list.map((p,i)=>{ const a = -Math.PI/2 + i * 2*Math.PI/n; return {x:cx + R*Math.cos(a), y:cy + R*Math.sin(a)}; });
+    list.forEach((p,i)=>{
+      const a = pos[i], b = pos[(i+1) % n];
+      const nl = s.newLink && s.newLink[0]===p.pid && s.newLink[1]===list[(i+1)%n].pid;
+      const col = nl ? "var(--good)" : "var(--muted)";
+      if (n === 1){
+        el("path", {d:"M" + (a.x+W/2) + "," + (a.y-6) + " C" + (a.x+W/2+60) + "," + (a.y-50) + " " + (a.x+50) + "," + (a.y+80) + " " + (a.x+12) + "," + (a.y+H/2+2),
+          fill:"none", stroke:col, "stroke-width":nl?2.5:1.6, "marker-end":"url(#" + (nl?"ahg":"ah") + ")"}, svg);
+        return;
+      }
+      const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx,dy);
+      const ux = dx/len, uy = dy/len;
+      const cut = t => Math.min(Math.abs((W/2+4)/ (t.x||1e-9)), Math.abs((H/2+4)/(t.y||1e-9)));
+      const c1 = cut({x:ux,y:uy});
+      const x1 = a.x + ux*c1, y1 = a.y + uy*c1, x2 = b.x - ux*c1, y2 = b.y - uy*c1;
+      const mx = (x1+x2)/2 + uy*(-14), my = (y1+y2)/2 - ux*(-14);
+      el("path", {d:"M" + x1 + "," + y1 + " Q" + mx + "," + my + " " + x2 + "," + y2, fill:"none", stroke:col, "stroke-width":nl?2.5:1.6, "marker-end":"url(#" + (nl?"ahg":"ah") + ")"}, svg);
+    });
+    list.forEach((p,i)=>{
+      const a = pos[i];
+      const isCurr = s.curr===p.pid, isPrev = s.prev===p.pid && s.prev!==s.curr, isDone = s.done===p.pid;
+      const g = el("g", {}, svg);
+      el("rect", {x:a.x-W/2, y:a.y-H/2, width:W, height:H, rx:8, fill:"var(--surface)", stroke:isDone?"var(--good)":isCurr?"var(--accent)":isPrev?"var(--muted)":"var(--line)",
+        "stroke-width":(isDone||isCurr)?3:isPrev?2:1.2, "stroke-dasharray":isPrev?"5 3":"none"}, g);
+      el("rect", {x:a.x-W/2+5, y:a.y-H/2+6, width:5, height:H-12, rx:2, fill:colorOf(p.pid)}, g);
+      el("text", {x:a.x+3, y:a.y-2, "text-anchor":"middle", fill:"var(--ink)", "font-size":"14", "font-weight":"700"}, g, "P" + p.pid);
+      el("text", {x:a.x+3, y:a.y+13, "text-anchor":"middle", fill:"var(--muted)", "font-size":"11"}, g, "rem " + p.rem);
+      const tags = [];
+      if (s.root===p.pid) tags.push(["root","var(--root)"]);
+      if (isCurr) tags.push(["curr","var(--accent)"]);
+      if (s.prev===p.pid) tags.push(["prev","var(--muted)"]);
+      const above = a.y < cy - 10;
+      tags.forEach((t,j)=>{
+        const ty = above ? a.y - H/2 - 6 - j*13 : a.y + H/2 + 13 + j*13;
+        el("text", {x:a.x, y:ty, "text-anchor":"middle", fill:t[1], "font-size":"11.5", "font-weight":"600"}, g, t[0]);
+      });
+    });
+  }
+
+  function drawGantt(s){
+    const svg = $("gantt"); svg.innerHTML = "";
+    const total = steps[steps.length-1].time || 1, X0 = 16, X1 = 624, y = 14, h = 32;
+    const sx = t => X0 + (X1-X0) * t / total;
+    el("rect", {x:X0, y, width:X1-X0, height:h, rx:4, fill:"var(--bg)", stroke:"var(--line)"}, svg);
+    let lastLbl = -99;
+    const tick = t => { const x = sx(t); if (x - lastLbl < 20 && t !== 0) return; lastLbl = x;
+      el("line", {x1:x, x2:x, y1:y+h, y2:y+h+5, stroke:"var(--muted)"}, svg);
+      el("text", {x, y:y+h+18, "text-anchor":"middle", fill:"var(--muted)", "font-size":"11"}, svg, String(t)); };
+    tick(0);
+    s.gantt.forEach((g,i)=>{
+      const x = sx(g.start), w = sx(g.end) - x, last = i === s.gantt.length-1 && (s.ran===g.pid || s.done===g.pid);
+      el("rect", {x, y, width:Math.max(w,1), height:h, fill:colorOf(g.pid), opacity:last?1:.7, stroke:last?"var(--ink)":"var(--surface)", "stroke-width":last?2:1}, svg);
+      if (w > 22) el("text", {x:x+w/2, y:y+h/2+4, "text-anchor":"middle", fill:"#ffffff", "font-size":"12", "font-weight":"700"}, svg, "P" + g.pid);
+      tick(g.end);
+    });
+    if (!s.gantt.length) el("text", {x:(X0+X1)/2, y:y+h/2+4, "text-anchor":"middle", fill:"var(--muted)", "font-size":"12"}, svg, "No slot used yet");
+  }
+
+  function render(){
+    const s = steps[k];
+    $("stepNo").textContent = "Step " + (k+1) + " of " + steps.length;
+    $("bar").style.width = ((k+1)/steps.length*100) + "%";
+    $("phase").textContent = s.phase; $("note").textContent = s.note;
+    $("vars").innerHTML = Object.entries(s.vars).map(([a,b])=>'<span class="chip">' + esc(a) + " = <b>" + esc(String(b)) + "</b></span>").join("");
+    document.querySelectorAll("#code li").forEach(li=>li.className="");
+    s.lines.forEach(n=>{ const li = $("ln"+n); if (li) li.className = "soft"; });
+    const on = $("ln"+s.primary); if (on){ on.className = "on";
+      const box = on.closest(".code"); const top = on.offsetTop - box.clientHeight/2 + 10;
+      if (on.offsetTop < box.scrollTop || on.offsetTop > box.scrollTop + box.clientHeight - 30) box.scrollTop = Math.max(0, top); }
+    $("prev").disabled = k === 0; $("next").disabled = k === steps.length-1;
+    drawRing(s); drawGantt(s);
+    $("procs").innerHTML = s.procs.map(p=>{
+      const running = s.ran===p.pid || s.done===p.pid;
+      const st = p.status==="done" ? '<span class="st done">done at ' + p.fin + " ns</span>" : running ? '<span class="st running">just ran</span>' : '<span class="st">' + p.status + "</span>";
+      return '<tr class="' + (running ? "run" : "") + '"><td><span class="dot" style="background:' + colorOf(p.pid) + '"></span>P' + p.pid + "</td><td>" + p.burst + " ns</td><td>" + p.rem + " ns</td><td>" + st + "</td></tr>";
+    }).join("");
+    $("out").textContent = s.out.join("\n");
+  }
+
+  $("next").onclick = ()=>{ if (k < steps.length-1){ k++; render(); } };
+  $("prev").onclick = ()=>{ if (k > 0){ k--; render(); } };
+  $("restart").onclick = ()=>{ k = 0; render(); };
+  document.addEventListener("keydown", e=>{
+    if (/TEXTAREA|SELECT|INPUT/.test(document.activeElement && document.activeElement.tagName)) return;
+    if (e.key==="ArrowRight") $("next").click(); else if (e.key==="ArrowLeft") $("prev").click();
+  });
+  $("ex").onchange = ()=>{ const v = $("ex").value; $("customBox").hidden = v !== "custom"; if (v !== "custom") load(PRESETS[+v]); else runCustom(); };
+  function runCustom(){
+    const raw = $("customIn").value.trim(), err = $("customErr");
+    const parts = raw.split(/[\s,]+/).filter(Boolean);
+    if (!parts.length){ err.textContent = "Enter at least one burst time."; return; }
+    if (parts.length > 6){ err.textContent = "Use at most 6 processes so the circle stays readable."; return; }
+    const nums = parts.map(Number);
+    if (nums.some(x=>!Number.isInteger(x) || x < 1 || x > 200)){ err.textContent = "Each burst time must be a whole number from 1 to 200."; return; }
+    err.textContent = ""; load(nums);
+  }
+  $("runCustom").onclick = runCustom;
+  $("customIn").oninput = ()=>{ $("customErr").textContent = ""; };
+
+  const root = document.documentElement;
+  const isDark = ()=> root.dataset.theme ? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const setLabel = ()=>{ $("theme").textContent = isDark() ? "Light theme" : "Dark theme"; };
+  try { const t = localStorage.getItem("rr-theme"); if (t) root.dataset.theme = t; } catch(e){}
+  setLabel();
+  $("theme").onclick = ()=>{ const t = isDark() ? "light" : "dark"; root.dataset.theme = t; try { localStorage.setItem("rr-theme", t); } catch(e){} setLabel(); };
+
+  load(PRESETS[0]);
+}
+if (typeof document !== "undefined" && document.getElementById) boot();
+</script>
+
+</body></html>

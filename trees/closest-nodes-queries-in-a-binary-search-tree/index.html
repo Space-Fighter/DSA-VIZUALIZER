@@ -1,0 +1,434 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>Closest Nodes Queries in a Binary Search Tree</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: debugger split. Source with the running line on the left; tree, sorted array and variables on the right. */
+:root{
+  --bg:#f4f5f2; --panel:#ffffff; --sunk:#ecede8; --line:#d9dbd3; --line-strong:#b3b7aa;
+  --fg:#1b1e18; --muted:#5d6356; --accent:#2f6b4f; --accent-soft:#dcebe2;
+  --run:#fff1c2; --run-edge:#d9a400;
+  --stack:#3d5fc2; --stack-soft:#e1e7fa; --done:#2f6b4f; --done-soft:#dcebe2;
+  --mid:#c2502b; --mid-soft:#fbe4db; --range:#f4ecd2; --changed:#fff1c2;
+  --kw:#8a3fb8; --str:#2f6b4f; --num:#b0580e; --com:#81877a; --fn:#3d5fc2;
+  --ui:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#121411; --panel:#1a1d18; --sunk:#0e100d; --line:#2b2f28; --line-strong:#474d42;
+  --fg:#e6e9e1; --muted:#9aa192; --accent:#7fcca3; --accent-soft:#1d3328;
+  --run:#3a3214; --run-edge:#e0b437;
+  --stack:#8fa8ff; --stack-soft:#1f2742; --done:#7fcca3; --done-soft:#1d3328;
+  --mid:#ff9470; --mid-soft:#3d2219; --range:#2a2715; --changed:#3a3214;
+  --kw:#d199ff; --str:#7fcca3; --num:#f2a453; --com:#7b8273; --fn:#8fa8ff; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#121411; --panel:#1a1d18; --sunk:#0e100d; --line:#2b2f28; --line-strong:#474d42;
+  --fg:#e6e9e1; --muted:#9aa192; --accent:#7fcca3; --accent-soft:#1d3328;
+  --run:#3a3214; --run-edge:#e0b437;
+  --stack:#8fa8ff; --stack-soft:#1f2742; --done:#7fcca3; --done-soft:#1d3328;
+  --mid:#ff9470; --mid-soft:#3d2219; --range:#2a2715; --changed:#3a3214;
+  --kw:#d199ff; --str:#7fcca3; --num:#f2a453; --com:#7b8273; --fn:#8fa8ff; color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:14px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));padding-block:14px 28px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+
+header{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-size:21px;font-weight:700;text-wrap:balance}
+.theme{display:inline-flex;background:var(--sunk);border-radius:9px;padding:3px;gap:2px}
+.theme button{border:0;background:transparent;padding:5px 11px;border-radius:7px;font-size:13px;font-weight:500;color:var(--muted)}
+.theme button[aria-pressed="true"]{background:var(--panel);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+
+.inputs{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.inputs label{display:flex;flex-direction:column;gap:3px;font-size:12px;font-weight:600;color:var(--muted);flex:1;min-width:180px}
+.inputs input{background:var(--sunk);border:1px solid var(--line);border-radius:7px;padding:7px 9px;font-family:var(--mono);font-size:13px;width:100%;box-sizing:border-box}
+.inputs .err{color:var(--mid);font-size:12.5px;width:100%}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 13px;font-weight:600;font-size:13px}
+.btn:hover:not(:disabled){border-color:var(--line-strong)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+
+.controls{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.controls input[type=range]{flex:1;min-width:140px;accent-color:var(--accent)}
+.count{font-family:var(--mono);font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.keys{font-size:12px;color:var(--muted)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+
+.note{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--run-edge);border-radius:10px;padding:10px 14px;font-size:14.5px;min-height:24px}
+.note .phase{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:2px}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;align-items:start}
+@media (max-width:900px){ .grid{grid-template-columns:minmax(0,1fr)} }
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}
+.card h2{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0;padding:10px 14px 6px}
+.right{display:flex;flex-direction:column;gap:12px;min-width:0}
+
+.code{font-family:var(--mono);font-size:12.5px;line-height:1.75;padding:4px 0 10px;overflow-x:auto}
+.ln{display:flex;white-space:pre;border-left:3px solid transparent}
+.ln .no{width:34px;flex-shrink:0;text-align:right;padding-right:12px;color:var(--com);user-select:none;font-variant-numeric:tabular-nums}
+.ln .tx{padding-right:14px}
+.ln.run{background:var(--run);border-left-color:var(--run-edge)}
+.ln.run .no{color:var(--fg);font-weight:700}
+.tok-k{color:var(--kw)} .tok-s{color:var(--str)} .tok-n{color:var(--num)} .tok-c{color:var(--com);font-style:italic} .tok-f{color:var(--fn)}
+
+.treebox{overflow-x:auto;padding:0 10px 10px}
+.treebox svg{display:block;margin:0 auto;max-width:none}
+.treebox line{stroke:var(--line-strong);stroke-width:1.5}
+.treebox circle{fill:var(--panel);stroke:var(--line-strong);stroke-width:1.5}
+.treebox circle.stk{fill:var(--stack-soft);stroke:var(--stack)}
+.treebox circle.dn{fill:var(--done-soft);stroke:var(--done)}
+.treebox circle.cur{stroke:var(--run-edge);stroke-width:4}
+.treebox text{fill:var(--fg);font-family:var(--mono);font-size:12px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.treebox text.nulltag{fill:var(--muted);font-size:10px;font-weight:500}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 14px 12px;font-size:12px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:12px;height:12px;border-radius:50%;border:2px solid}
+.sw.cur{border-color:var(--run-edge);background:var(--panel)}
+.sw.stk{border-color:var(--stack);background:var(--stack-soft)}
+.sw.dn{border-color:var(--done);background:var(--done-soft)}
+
+.arrbox{overflow-x:auto;padding:4px 14px 12px}
+.arr{display:flex;gap:4px;width:max-content}
+.cell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.cell .box{width:40px;height:36px;display:grid;place-items:center;border:1.5px solid var(--line-strong);border-radius:6px;font-family:var(--mono);font-weight:700;font-size:13px;background:var(--panel)}
+.cell.ghost .box{border-style:dashed;color:var(--muted);font-weight:500;font-size:11px}
+.cell.inrange .box{background:var(--range)}
+.cell.out .box{opacity:.4}
+.cell.mid .box{border-color:var(--mid);background:var(--mid-soft);color:var(--mid)}
+.cell.pick .box{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);border-width:2.5px}
+.cell .idx{font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+.cell .ptr{font-family:var(--mono);font-size:10.5px;font-weight:700;min-height:15px;color:var(--mid);white-space:nowrap}
+.empty{color:var(--muted);font-size:13px;padding:6px 0}
+
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;padding:4px 14px 14px}
+.var{display:flex;justify-content:space-between;gap:8px;background:var(--sunk);border-radius:7px;padding:6px 10px;font-family:var(--mono);font-size:12.5px;min-width:0;transition:background .25s}
+.var .k{color:var(--muted)}
+.var .v{font-weight:700;overflow-wrap:anywhere;text-align:right}
+.var.changed{background:var(--changed);box-shadow:inset 0 0 0 1.5px var(--run-edge)}
+.var.wide{grid-column:1/-1}
+@media (prefers-reduced-motion: reduce){ .var{transition:none} }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">LeetCode 2476 · Python</div>
+      <h1>Closest Nodes Queries in a Binary Search Tree</h1>
+    </div>
+    <div class="theme" role="group" aria-label="Theme">
+      <button data-t="light" aria-pressed="false">Light</button>
+      <button data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <form class="inputs" id="form">
+    <label for="treeIn">root (level order)<input id="treeIn" value="[6,2,13,1,4,9,15,null,null,null,null,null,null,14]"></label>
+    <label for="qIn">queries<input id="qIn" value="[2,5,16]"></label>
+    <button class="btn primary" type="submit">Load</button>
+    <div class="err" id="err"></div>
+  </form>
+
+  <div class="controls">
+    <button class="btn" id="first" aria-label="First step">First</button>
+    <button class="btn" id="prev">Previous</button>
+    <button class="btn primary" id="next">Next</button>
+    <button class="btn" id="last" aria-label="Last step">Last</button>
+    <input type="range" id="scrub" min="0" value="0" aria-label="Step">
+    <span class="count" id="count"></span>
+    <span class="keys">← → keys work too</span>
+  </div>
+
+  <div class="note" id="note"></div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Code</h2>
+      <div class="code" id="code"></div>
+    </section>
+    <div class="right">
+      <section class="card">
+        <h2>Tree</h2>
+        <div class="treebox" id="tree"></div>
+        <div class="legend"><span><i class="sw cur"></i>node</span><span><i class="sw stk"></i>on stack</span><span><i class="sw dn"></i>added to arr</span></div>
+      </section>
+      <section class="card">
+        <h2>arr (sorted inorder values)</h2>
+        <div class="arrbox" id="arr"></div>
+      </section>
+      <section class="card">
+        <h2>Variables</h2>
+        <div class="vars" id="vars"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+const SRC = [
+"class Solution:",
+"    def closestNodes(self, root, queries):",
+"        def bisect_left(arr, q):",
+"            lo, hi = 0, len(arr)",
+"            while lo < hi:",
+"                mid = (lo + hi) // 2",
+"                if arr[mid] < q:",
+"                    lo = mid + 1",
+"                else:",
+"                    hi = mid",
+"            return lo",
+"",
+"        # inorder traversal -> sorted values",
+"        arr = []",
+"        stack, node = [], root",
+"        while stack or node:",
+"            while node:",
+"                stack.append(node)",
+"                node = node.left",
+"            node = stack.pop()",
+"            arr.append(node.val)",
+"            node = node.right",
+"",
+"        n = len(arr)",
+"        res = []",
+"        for q in queries:",
+"            i = bisect_left(arr, q)",
+"            mx = arr[i] if i < n else -1",
+"            if i < n and arr[i] == q:",
+"                mn = q",
+"            else:",
+"                mn = arr[i - 1] if i > 0 else -1",
+"            res.append([mn, mx])",
+"        return res"];
+
+/* ---------- theme ---------- */
+const root = document.documentElement;
+function sysDark(){ return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches; }
+function applyTheme(t){
+  root.setAttribute("data-theme", t);
+  document.querySelectorAll(".theme button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.t===t));
+}
+let saved=null; try{ saved=localStorage.getItem("cn-theme"); }catch(e){}
+applyTheme(saved==="light"||saved==="dark" ? saved : (sysDark()?"dark":"light"));
+document.querySelectorAll(".theme button").forEach(b=>b.addEventListener("click",()=>{
+  applyTheme(b.dataset.t); try{ localStorage.setItem("cn-theme", b.dataset.t); }catch(e){}
+}));
+
+/* ---------- code view ---------- */
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function hl(line){
+  const re=/(#.*$)|\b(\d+)\b|\b(class|def|return|while|if|else|for|in|or|and|self|None)\b|\b(append|pop|len|bisect_left|closestNodes)\b/g;
+  let out="",last=0,m;
+  while((m=re.exec(line))){
+    out+=esc(line.slice(last,m.index));
+    if(m[1]) out+='<span class="tok-c">'+esc(m[0])+'</span>';
+    else if(m[2]) out+='<span class="tok-n">'+m[0]+'</span>';
+    else if(m[3]) out+='<span class="tok-k">'+m[0]+'</span>';
+    else out+='<span class="tok-f">'+m[0]+'</span>';
+    last=re.lastIndex;
+  }
+  return out+esc(line.slice(last));
+}
+const codeEl=document.getElementById("code");
+codeEl.innerHTML = SRC.map((l,i)=>`<div class="ln" id="ln${i+1}"><span class="no">${i+1}</span><span class="tx">${hl(l)||" "}</span></div>`).join("");
+
+/* ---------- parsing ---------- */
+function parseList(s, allowNull){
+  s=s.trim(); if(s.startsWith("[")) s=s.slice(1); if(s.endsWith("]")) s=s.slice(0,-1); s=s.trim();
+  if(!s) return [];
+  return s.split(",").map(t=>{ t=t.trim();
+    if(allowNull && /^null$/i.test(t)) return null;
+    if(!/^-?\d+$/.test(t)) throw new Error(`"${t}" isn't a whole number${allowNull?" or null":""}.`);
+    return parseInt(t,10); });
+}
+function buildTree(vals){
+  if(!vals.length || vals[0]===null) return {root:null,nodes:[]};
+  const nodes=[]; const mk=v=>{ const n={val:v,left:null,right:null,id:nodes.length}; nodes.push(n); return n; };
+  const r=mk(vals[0]); const q=[r]; let i=1;
+  while(q.length && i<vals.length){ const n=q.shift();
+    if(i<vals.length && vals[i]!==null){ n.left=mk(vals[i]); q.push(n.left); } i++;
+    if(i<vals.length && vals[i]!==null){ n.right=mk(vals[i]); q.push(n.right); } i++; }
+  return {root:r,nodes};
+}
+function checkBST(n,lo,hi){ if(!n) return true; if(n.val<=lo||n.val>=hi) return false; return checkBST(n.left,lo,n.val)&&checkBST(n.right,n.val,hi); }
+
+/* ---------- trace ---------- */
+function trace(rootNode, queries){
+  const S=[]; const st={node:undefined,stack:undefined,arr:undefined,done:[],n:undefined,res:undefined,q:undefined,i:undefined,mx:undefined,mn:undefined,lo:undefined,hi:undefined,mid:undefined,inBisect:false,pick:undefined};
+  const snap=(line,phase,note)=>S.push({line,phase,note,
+    node:st.node, stack:st.stack?st.stack.slice():undefined, arr:st.arr?st.arr.slice():undefined, done:st.done.slice(),
+    n:st.n, res:st.res?st.res.map(p=>p.slice()):undefined, q:st.q, i:st.i, mx:st.mx, mn:st.mn,
+    lo:st.lo, hi:st.hi, mid:st.mid, inBisect:st.inBisect, pick:st.pick});
+  const V=n=>n?n.val:"None";
+  const P1="Step 1: inorder traversal", P2="Step 2: answer each query";
+
+  st.arr=[]; snap(14,P1,"Create an empty list arr to collect the tree's values in sorted order.");
+  st.stack=[]; st.node=rootNode; snap(15,P1,`Start with an empty stack and node = root (${V(rootNode)}).`);
+  while(true){
+    const c = st.stack.length>0 || st.node;
+    snap(16,P1, c ? `stack has ${st.stack.length} item(s) and node is ${V(st.node)}, so the loop continues.` : "The stack is empty and node is None, so every node has been visited.");
+    if(!c) break;
+    while(true){
+      snap(17,P1, st.node ? `node is ${st.node.val}, so keep going left.` : "node is None: there's nothing further left.");
+      if(!st.node) break;
+      st.stack.push(st.node); snap(18,P1,`Push ${st.node.val} onto the stack. We'll come back to it after its left subtree.`);
+      const l=st.node.left; const from=st.node.val; st.node=l; snap(19,P1,`Move to the left child of ${from}: ${V(l)}.`);
+    }
+    st.node=st.stack.pop(); snap(20,P1,`Pop ${st.node.val}. Its left subtree is finished, so it's the next smallest value.`);
+    st.arr.push(st.node.val); st.done.push(st.node.id); snap(21,P1,`Append ${st.node.val}. arr is now [${st.arr.join(", ")}].`);
+    const from=st.node.val; st.node=st.node.right; snap(22,P1,`Move to the right child of ${from}: ${V(st.node)}.`);
+  }
+  st.node=undefined; st.stack=undefined;
+  st.n=st.arr.length; snap(24,P2,`n = ${st.n}, the number of values in arr.`);
+  st.res=[]; snap(25,P2,"Create an empty list res for the answers.");
+  const arr=st.arr, n=st.n;
+  for(const q of queries){
+    st.q=q; st.i=undefined; st.mx=undefined; st.mn=undefined; st.pick=undefined;
+    snap(26,P2,`Next query: q = ${q}.`);
+    snap(27,P2,`Call bisect_left to find the first index whose value is ≥ ${q}.`);
+    st.inBisect=true; st.lo=0; st.hi=n; snap(4,P2,`Search the range [lo, hi) = [0, ${n}). hi starts at len(arr) because the answer can be "past the end".`);
+    while(true){
+      const c=st.lo<st.hi;
+      snap(5,P2, c ? `lo = ${st.lo} < hi = ${st.hi}, so the range isn't empty yet.` : `lo = hi = ${st.lo}. The range is empty, and lo is the answer.`);
+      if(!c) break;
+      st.mid=Math.floor((st.lo+st.hi)/2); snap(6,P2,`mid = (${st.lo} + ${st.hi}) // 2 = ${st.mid}, and arr[mid] = ${arr[st.mid]}.`);
+      const less=arr[st.mid]<q;
+      snap(7,P2, less ? `arr[${st.mid}] = ${arr[st.mid]} < ${q}: mid is too small to be the answer.` : `arr[${st.mid}] = ${arr[st.mid]} ≥ ${q}: mid could be the answer.`);
+      if(less){ st.lo=st.mid+1; snap(8,P2,`The answer is to the right, so lo = ${st.lo}.`); }
+      else { st.hi=st.mid; snap(10,P2,`Keep mid in the range and look left: hi = ${st.hi}.`); }
+    }
+    snap(11,P2,`Return lo = ${st.lo}.`);
+    st.i=st.lo; st.inBisect=false; st.lo=st.hi=st.mid=undefined;
+    snap(27,P2, st.i<n ? `i = ${st.i}. arr[${st.i}] = ${arr[st.i]} is the smallest value ≥ ${q}.` : `i = ${st.i} = n. No value in arr is ≥ ${q}.`);
+    st.mx = st.i<n ? arr[st.i] : -1; st.pick = st.i<n ? st.i : undefined;
+    snap(28,P2, st.i<n ? `The ceil is arr[${st.i}], so mx = ${st.mx}.` : "i is past the end, so there's no ceil: mx = -1.");
+    const eq = st.i<n && arr[st.i]===q;
+    snap(29,P2, eq ? `arr[${st.i}] equals q, so ${q} is in the tree.` : `${q} isn't in the tree, so the floor is the element just before index ${st.i}.`);
+    if(eq){ st.mn=q; snap(30,P2,`The floor is q itself: mn = ${q}.`); }
+    else { st.mn = st.i>0 ? arr[st.i-1] : -1; st.pick = st.i>0 ? st.i-1 : st.pick;
+      snap(32,P2, st.i>0 ? `arr[${st.i-1}] = ${st.mn} is the largest value ≤ ${q}, so mn = ${st.mn}.` : "i is 0, so every value is bigger than q. There's no floor: mn = -1."); }
+    st.res.push([st.mn,st.mx]); snap(33,P2,`Append [${st.mn}, ${st.mx}].`);
+  }
+  st.q=undefined; st.i=undefined; st.mn=undefined; st.mx=undefined; st.pick=undefined;
+  snap(26,P2,"No queries left, so the loop ends.");
+  snap(34,P2,`Return res = ${fmtRes(st.res)}.`);
+  return S;
+}
+function fmtRes(r){ return "[" + r.map(p=>"["+p.join(", ")+"]").join(", ") + "]"; }
+
+/* ---------- render ---------- */
+let steps=[], idx=0, tree={root:null,nodes:[]}, pos={}, W=0, H=0;
+function layout(){
+  pos={}; let x=0, maxD=0;
+  (function walk(n,d){ if(!n) return; walk(n.left,d+1); pos[n.id]={x:26+x*42,y:24+d*54}; x++; maxD=Math.max(maxD,d); walk(n.right,d+1); })(tree.root,0);
+  W=Math.max(60, 10+x*42); H=48+maxD*54;
+}
+function drawTree(s){
+  const box=document.getElementById("tree");
+  if(!tree.root){ box.innerHTML='<p class="empty">The tree is empty.</p>'; return; }
+  const stk=new Set((s.stack||[]).map(n=>n.id)), dn=new Set(s.done);
+  let out=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Binary search tree">`;
+  tree.nodes.forEach(n=>{ [n.left,n.right].forEach(c=>{ if(c) out+=`<line x1="${pos[n.id].x}" y1="${pos[n.id].y}" x2="${pos[c.id].x}" y2="${pos[c.id].y}"/>`; }); });
+  tree.nodes.forEach(n=>{
+    let cls = dn.has(n.id) ? "dn" : stk.has(n.id) ? "stk" : "";
+    if(s.node && s.node.id===n.id) cls+=" cur";
+    out+=`<circle cx="${pos[n.id].x}" cy="${pos[n.id].y}" r="17" class="${cls}"/><text x="${pos[n.id].x}" y="${pos[n.id].y}">${n.val}</text>`;
+  });
+  box.innerHTML=out+"</svg>";
+}
+function drawArr(s){
+  const box=document.getElementById("arr");
+  if(!s.arr){ box.innerHTML='<p class="empty">arr hasn\'t been created yet.</p>'; return; }
+  const a=s.arr, n=a.length;
+  const showGhost = s.inBisect || (s.i!==undefined && s.i===n);
+  let html='<div class="arr">';
+  for(let k=0;k<n+(showGhost?1:0);k++){
+    const ghost=k===n; let cls="cell"+(ghost?" ghost":"");
+    const tags=[];
+    if(s.inBisect){
+      if(k>=s.lo && k<s.hi) cls+=" inrange"; else cls+=" out";
+      if(k===s.mid) cls+=" mid";
+      if(k===s.lo) tags.push("lo"); if(k===s.hi) tags.push("hi"); if(k===s.mid) tags.push("mid");
+    }
+    if(s.i!==undefined && k===s.i) tags.push("i");
+    if(s.pick!==undefined && k===s.pick && !s.inBisect) cls+=" pick";
+    if(s.i!==undefined && s.pick!==undefined && s.mn!==undefined && k===s.pick-0 && a[k]===s.mn) {}
+    html+=`<div class="${cls}"><span class="idx">${ghost?"n":k}</span><span class="box">${ghost?"end":a[k]}</span><span class="ptr">${tags.join(" ")}</span></div>`;
+  }
+  if(!n) html+='<span class="empty">[]</span>';
+  box.innerHTML=html+"</div>";
+}
+let prevVals={};
+function drawVars(s, prev){
+  const list=[];
+  const add=(k,v,wide)=>{ if(v!==undefined) list.push([k,v,wide]); };
+  if(s.inBisect){ add("q",s.q); add("lo",s.lo); add("hi",s.hi); add("mid",s.mid); }
+  else {
+    if(s.stack!==undefined){ add("node", s.node?s.node.val:"None"); add("stack","["+s.stack.map(n=>n.val).join(", ")+"]"); }
+    add("n",s.n); add("q",s.q); add("i",s.i); add("mx",s.mx); add("mn",s.mn);
+    if(s.res!==undefined) add("res",fmtRes(s.res),true);
+  }
+  const cur={}; list.forEach(([k,v])=>cur[k]=String(v));
+  const pv={};
+  if(prev){
+    if(prev.inBisect===s.inBisect){
+      const tmp=[]; const a2=(k,v)=>{ if(v!==undefined) pv[k]=String(v); };
+      if(prev.inBisect){ a2("q",prev.q); a2("lo",prev.lo); a2("hi",prev.hi); a2("mid",prev.mid); }
+      else { if(prev.stack!==undefined){ a2("node",prev.node?prev.node.val:"None"); a2("stack","["+prev.stack.map(n=>n.val).join(", ")+"]"); }
+        a2("n",prev.n); a2("q",prev.q); a2("i",prev.i); a2("mx",prev.mx); a2("mn",prev.mn); if(prev.res!==undefined) a2("res",fmtRes(prev.res)); }
+    }
+  }
+  const el=document.getElementById("vars");
+  if(!list.length){ el.innerHTML='<p class="empty" style="grid-column:1/-1">No local variables yet.</p>'; return; }
+  el.innerHTML = (s.inBisect?'<p class="empty" style="grid-column:1/-1;padding:0">Inside bisect_left(arr, q)</p>':'') +
+    list.map(([k,v,wide])=>`<div class="var${wide?" wide":""}${prev && pv[k]!==String(v)?" changed":""}"><span class="k">${k}</span><span class="v">${esc(String(v))}</span></div>`).join("");
+}
+function render(){
+  const s=steps[idx], prev=idx>0?steps[idx-1]:null;
+  document.querySelectorAll(".ln.run").forEach(e=>e.classList.remove("run"));
+  const ln=document.getElementById("ln"+s.line); ln.classList.add("run");
+  const cr=codeEl.getBoundingClientRect(), lr=ln.getBoundingClientRect();
+  if(lr.left < cr.left || lr.right > cr.right) codeEl.scrollLeft = 0;
+  document.getElementById("note").innerHTML = `<span class="phase">${s.phase} · line ${s.line}</span>${esc(s.note)}`;
+  document.getElementById("count").textContent = `Step ${idx+1} / ${steps.length}`;
+  const sc=document.getElementById("scrub"); sc.max=steps.length-1; sc.value=idx;
+  document.getElementById("prev").disabled = document.getElementById("first").disabled = idx===0;
+  document.getElementById("next").disabled = document.getElementById("last").disabled = idx===steps.length-1;
+  drawTree(s); drawArr(s); drawVars(s, prev);
+}
+function go(i){ idx=Math.max(0,Math.min(steps.length-1,i)); render(); }
+document.getElementById("next").addEventListener("click",()=>go(idx+1));
+document.getElementById("prev").addEventListener("click",()=>go(idx-1));
+document.getElementById("first").addEventListener("click",()=>go(0));
+document.getElementById("last").addEventListener("click",()=>go(steps.length-1));
+document.getElementById("scrub").addEventListener("input",e=>go(+e.target.value));
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT" && e.target.type!=="range") return;
+  if(e.key==="ArrowRight"){ e.preventDefault(); go(idx+1); }
+  else if(e.key==="ArrowLeft"){ e.preventDefault(); go(idx-1); }
+});
+
+function load(){
+  const err=document.getElementById("err");
+  try{
+    const vals=parseList(document.getElementById("treeIn").value,true);
+    const qs=parseList(document.getElementById("qIn").value,false);
+    const t=buildTree(vals);
+    if(t.nodes.length>40) throw new Error(`The tree has ${t.nodes.length} nodes. Use 40 or fewer so it fits on screen.`);
+    if(qs.length>10) throw new Error("Use 10 or fewer queries to keep the number of steps manageable.");
+    if(!checkBST(t.root,-Infinity,Infinity)) throw new Error("That tree isn't a valid BST (every left value must be smaller and every right value larger).");
+    tree=t; layout(); steps=trace(t.root,qs); err.textContent=""; go(0);
+  }catch(e){ err.textContent=e.message; }
+}
+document.getElementById("form").addEventListener("submit",e=>{ e.preventDefault(); load(); });
+load();
+})();
+</script>
+
+</body></html>

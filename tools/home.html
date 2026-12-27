@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA Viz</title>
+<meta name="description" content="Step through data structure and algorithm solutions one line at a time.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2317202a'/><path d='M7 10h12M7 22h8' stroke='%235f6a76' stroke-width='3'/><path d='M7 16h18' stroke='%23f0c060' stroke-width='4'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f6f5;--ink:#17242c;--muted:#5a6973;--line:#d0d9dc;--accent:#1f6f9a;--hl:#fbe59a;--field:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f161b;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#7cc4ea;--hl:#4d4016;--field:#18222a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+.w{max-width:1080px;margin:auto;padding:48px 20px 80px}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.12;letter-spacing:-.025em;margin:0 0 12px;max-width:14ch;text-wrap:balance}
+h1 mark{color:inherit;white-space:nowrap;padding:0 .1em;margin:0 -.1em;background:linear-gradient(transparent 16%,var(--hl) 16% 90%,transparent 90%)}
+.brand{margin:0 0 20px;font-size:20px;font-weight:700}
+.sub{color:var(--muted);margin:0 0 28px;max-width:56ch}
+input{font:inherit;width:100%;max-width:520px;height:48px;padding:0 14px;color:var(--ink);background:var(--field);border:1px solid var(--muted);border-radius:8px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:14px 0 36px}nav a{color:var(--accent);padding:8px 0;font-weight:500}
+section{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 32px;border-top:2px solid var(--ink);padding:16px 0 36px}
+h2{font-size:20px;line-height:1.25;margin:0}h2 small{color:var(--muted);font-weight:400;font-size:16px}
+ul{list-style:none;margin:0;padding:0}li{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}li:last-child{border:0;margin:0}
+.t{font-size:19px;font-weight:600;color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px}.t:hover{background:var(--hl);text-decoration-color:var(--ink)}
+li p{margin:4px 0 6px;color:var(--muted);max-width:64ch}
+.m{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--muted)}.m span{font-family:"JetBrains Mono",monospace;font-size:13px}.m a{color:var(--accent)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:720px){.w{padding-top:28px}section{display:block}h2{margin-bottom:14px}}
+</style></head><body><div class="w">
+<header><p class="brand">DSA Viz</p><h1>Algorithms, <mark>one line</mark> at a time</h1>
+<p class="sub">{{COUNT}} visualizers that run real solution code step by step and draw every array, tree, graph and table as it changes.</p>
+<label class="vh" for="q">Search visualizers</label><input id="q" type="search" placeholder="Search by problem, topic or technique" autocomplete="off"></header>
+<nav aria-label="Topics">{{NAV}}</nav>
+<p id="none" role="status" hidden>No visualizer matches that. Try a topic, such as trees.</p>
+<main>
+{{BODY}}
+</main></div>
+<script>
+const q=document.getElementById('q'),nav=document.querySelector('nav');
+q.oninput=()=>{const w=q.value.toLowerCase().split(/\s+/).filter(Boolean);let any=false;
+ for(const s of document.querySelectorAll('section')){let n=0;for(const l of s.querySelectorAll('li')){const ok=w.every(x=>l.dataset.s.includes(x));l.hidden=!ok;n+=ok}
+  s.hidden=!n;s.querySelector('small').textContent=n;any=any||n>0}
+ nav.hidden=w.length>0;document.getElementById('none').hidden=any};
+</script></body></html>

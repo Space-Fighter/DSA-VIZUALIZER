@@ -1,0 +1,574 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>Accounts Merge (emails as nodes)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+  /* Layout: code on the left; on the right the controls, the accounts, the email→owner map, the DSU forest and the result, all driven by one step counter. */
+  :root {
+    --bg: #f4f6f9; --surface: #ffffff; --ink: #17202b; --muted: #5a6776; --line: #d8dee6;
+    --accent: #2162a8; --accent-soft: #e2ecf8;
+    --root: #a85d17; --root-soft: #f8ecdf;
+    --danger: #c13a2c; --danger-soft: #fbe6e3;
+    --good: #2a7a4b; --good-soft: #e0f1e6;
+    --code-bg: #eef1f5; --hl: #fff2bd; --hl-soft: #fbf7e4;
+    --c1: #2162a8; --c2: #b0561a; --c3: #2a7a4b; --c4: #8a3fa0; --c5: #a2364f; --c6: #4f6b12;
+    --f-body: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+    --f-code: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10151b; --surface: #17202a; --ink: #e4eaf1; --muted: #98a4b2; --line: #2b3745;
+      --accent: #73aaea; --accent-soft: #1d3048;
+      --root: #e6a463; --root-soft: #3a2a1a;
+      --danger: #f2806f; --danger-soft: #3e201c;
+      --good: #6fc993; --good-soft: #17352a;
+      --code-bg: #0e1319; --hl: #3d3517; --hl-soft: #241f12;
+      --c1: #73aaea; --c2: #eba36a; --c3: #6fc993; --c4: #c995e0; --c5: #ec8aa0; --c6: #b4cf6a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #10151b; --surface: #17202a; --ink: #e4eaf1; --muted: #98a4b2; --line: #2b3745;
+    --accent: #73aaea; --accent-soft: #1d3048;
+    --root: #e6a463; --root-soft: #3a2a1a;
+    --danger: #f2806f; --danger-soft: #3e201c;
+    --good: #6fc993; --good-soft: #17352a;
+    --code-bg: #0e1319; --hl: #3d3517; --hl-soft: #241f12;
+    --c1: #73aaea; --c2: #eba36a; --c3: #6fc993; --c4: #c995e0; --c5: #ec8aa0; --c6: #b4cf6a;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] { color-scheme: light; }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 20px 32px;
+  }
+  .wrap { max-width: 1280px; margin: 0 auto; display: grid; gap: 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { font-size: 1.45rem; font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 2px 0 0; font-size: 0.9rem; }
+  .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  button, select, textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+  button { padding: 8px 14px; cursor: pointer; font-weight: 500; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button:disabled { opacity: 0.45; cursor: default; }
+  button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  select { padding: 8px 10px; max-width: 100%; }
+  .primary { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+  .primary:hover:not(:disabled) { filter: brightness(1.08); }
+  .hint { font-size: 0.78rem; color: var(--muted); }
+
+  .custom { display: grid; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+  .custom label { font-size: 0.85rem; color: var(--muted); }
+  .custom textarea { width: 100%; min-height: 110px; padding: 8px 10px; font-family: var(--f-code); font-size: 0.82rem; resize: vertical; }
+  .custom .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .err { color: var(--danger); font-size: 0.85rem; min-height: 1.2em; }
+
+  .grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: 16px; align-items: start; }
+  @media (max-width: 960px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-width: 0; }
+  .panel h2 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 0; padding: 12px 14px 0; font-weight: 600; }
+
+  .code { overflow-x: auto; padding: 8px 0 12px; }
+  .code ol { list-style: none; margin: 0; padding: 0; font-family: var(--f-code); font-size: 0.78rem; line-height: 1.65; counter-reset: ln; min-width: max-content; }
+  .code li { counter-increment: ln; display: flex; padding-right: 16px; border-left: 3px solid transparent; }
+  .code li::before { content: counter(ln); width: 2.6em; text-align: right; padding-right: 12px; color: var(--muted); opacity: 0.6; flex: none; }
+  .code li.soft { background: var(--hl-soft); }
+  .code li.on { background: var(--hl); border-left-color: var(--accent); }
+  .code li code { white-space: pre; font-family: inherit; }
+  .kw { color: var(--accent); font-weight: 600; }
+  .num { color: var(--root); }
+  .str { color: var(--good); }
+  .cm { color: var(--muted); font-style: italic; }
+
+  .viz { display: grid; gap: 16px; min-width: 0; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; }
+  .counter { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.9rem; margin-right: auto; }
+  .bar { height: 4px; background: var(--line); border-radius: 4px; overflow: hidden; margin: 0 14px 12px; }
+  .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width 0.2s; }
+  .note { padding: 0 16px 14px; display: grid; gap: 10px; }
+  .note .step { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .note p { margin: 0; font-size: 1rem; max-width: 72ch; }
+  .vars { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: var(--f-code); font-size: 0.78rem; padding: 3px 8px; border-radius: 999px; background: var(--code-bg); border: 1px solid var(--line); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .chip b { font-weight: 600; color: var(--accent); }
+
+  /* accounts */
+  .accts { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; padding: 10px 14px 14px; }
+  .acct { border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 6px; min-width: 0; background: var(--surface); }
+  .acct.cur { box-shadow: 0 0 0 3px var(--accent-soft); }
+  .acct-head { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.92rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+  .idx { font-family: var(--f-code); font-size: 0.78rem; color: var(--muted); font-weight: 400; margin-left: auto; }
+  .emails { display: flex; flex-wrap: wrap; gap: 4px; }
+  .em { font-family: var(--f-code); font-size: 0.74rem; padding: 2px 7px; border-radius: 6px; background: var(--code-bg); border: 1px solid var(--line); overflow-wrap: anywhere; }
+  .em.now { background: var(--accent-soft); border-color: var(--accent); color: var(--ink); font-weight: 600; }
+  .em.dup { background: var(--root-soft); border-color: var(--root); }
+  .em.done { opacity: 0.55; }
+
+  .pics { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+  @media (max-width: 640px) { .pics { grid-template-columns: minmax(0, 1fr); } }
+  .tablebox { overflow-x: auto; padding: 8px 14px 14px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  .map td, .map th { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); font-size: 0.82rem; }
+  .map th { color: var(--muted); font-weight: 500; font-size: 0.72rem; }
+  .map td:first-child { font-family: var(--f-code); overflow-wrap: anywhere; }
+  .map td:last-child { font-family: var(--f-code); white-space: nowrap; }
+  .map tr.new td { background: var(--good-soft); }
+  .map tr.hit td { background: var(--root-soft); }
+  .map .empty { color: var(--muted); font-style: italic; }
+
+  .svgbox { padding: 6px 10px 10px; overflow-x: auto; }
+  .svgbox svg { display: block; width: 100%; height: auto; max-width: 100%; }
+  svg text { font-family: var(--f-body); }
+  .n-circle { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+  .n-text { fill: var(--ink); font-size: 13px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+  .n-root .n-circle { stroke: var(--root); stroke-width: 2; fill: var(--root-soft); }
+  .n-path .n-circle { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
+  .n-changed .n-circle { stroke: var(--good); stroke-width: 2.5; fill: var(--good-soft); }
+  .size-tag { fill: var(--root); font-size: 11px; font-weight: 600; text-anchor: middle; }
+  .name-tag { fill: var(--muted); font-size: 10.5px; text-anchor: middle; }
+  .link { stroke: var(--muted); stroke-width: 1.3; fill: none; }
+  .link.hot { stroke: var(--accent); stroke-width: 2.2; }
+  .link.new { stroke: var(--good); stroke-width: 2.2; }
+
+  .par { border-collapse: separate; border-spacing: 4px 0; width: auto; }
+  .par th, .par td { text-align: center; min-width: 46px; padding: 4px 6px; }
+  .par th { font-size: 0.72rem; color: var(--muted); font-weight: 500; }
+  .par td.val { font-family: var(--f-code); font-size: 0.95rem; font-weight: 600; background: var(--code-bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 6px; }
+  .par td.val.root { background: var(--root-soft); border-color: var(--root); color: var(--root); }
+  .par td.val.changed { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+  .par td.nm { font-size: 0.72rem; color: var(--muted); }
+
+  .groups { display: grid; gap: 8px; padding: 10px 14px 14px; }
+  .grp { border: 2px solid var(--line); border-radius: 10px; padding: 8px 10px; display: grid; gap: 6px; }
+  .grp-head { font-weight: 600; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+  .out { font-family: var(--f-code); font-size: 0.8rem; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; white-space: pre; }
+  .waiting { color: var(--muted); font-size: 0.88rem; padding: 10px 14px 14px; margin: 0; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 14px 12px; font-size: 0.78rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .sw { width: 12px; height: 12px; border-radius: 50%; border: 2px solid; display: inline-block; }
+  .sw.r { border-color: var(--root); background: var(--root-soft); }
+  .sw.p { border-color: var(--accent); background: var(--accent-soft); }
+  .sw.c { border-color: var(--good); background: var(--good-soft); }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+<style>
+  /* additions for the email-node version */
+  .first-tag { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-left: 4px; }
+  .em.first { border-style: dashed; }
+  .map td.v { font-family: var(--f-code); overflow-wrap: anywhere; }
+  .map tr.new td { background: var(--accent-soft); }
+  .map tr.chg td { background: var(--good-soft); }
+  .map tr.rootrow td.v { color: var(--root); font-weight: 600; }
+  .forestbox { padding: 6px 10px 10px; overflow-x: auto; }
+  .forestbox svg { display: block; height: auto; }
+  .r-box { fill: var(--surface); stroke: var(--muted); stroke-width: 1.2; }
+  .n-root .r-box { stroke: var(--root); stroke-width: 2; fill: var(--root-soft); }
+  .n-path .r-box { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
+  .n-changed .r-box { stroke: var(--good); stroke-width: 2.5; fill: var(--good-soft); }
+  .r-text { fill: var(--ink); font-family: var(--f-code); font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Accounts Merge (emails as nodes)</h1>
+      <p class="sub">Your approach: every email is a node. Each email is joined to its account's first email, so a shared email links two accounts.</p>
+    </div>
+    <div class="tools">
+      <label for="example" class="hint">Example</label>
+      <select id="example">
+        <option value="0">LeetCode example (John, Mary)</option>
+        <option value="1" selected>Chain of merges (Asha, Ravi)</option>
+        <option value="custom">Your own accounts…</option>
+      </select>
+      <button id="theme" type="button" aria-label="Switch theme">Dark mode</button>
+    </div>
+  </header>
+
+  <div class="custom" id="customBox" hidden>
+    <label for="customIn">Accounts as a list: each entry is a name followed by its emails. Up to 6 accounts and 4 emails each.</label>
+    <textarea id="customIn" spellcheck="false">[["Neha","neha@x.com","n.s@y.com"],["Neha","n.s@y.com","neha.s@z.com"],["Arjun","arjun@q.com"]]</textarea>
+    <div class="row">
+      <button id="loadCustom" type="button" class="primary">Run these accounts</button>
+      <span class="err" id="err" role="alert"></span>
+    </div>
+  </div>
+
+  <div class="grid">
+    <section class="panel">
+      <h2>Your code</h2>
+      <div class="code"><ol id="code"></ol></div>
+    </section>
+
+    <div class="viz">
+      <section class="panel">
+        <div class="controls">
+          <span class="counter" id="counter">Step 1 of 1</span>
+          <button id="reset" type="button">Restart</button>
+          <button id="prev" type="button">Previous</button>
+          <button id="next" type="button" class="primary">Next</button>
+        </div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="note">
+          <span class="step" id="phase">Setup</span>
+          <p id="narration"></p>
+          <div class="vars" id="vars"></div>
+          <span class="hint">The left and right arrow keys also step. Card colour = the merged group the account is in right now.</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>accounts (dashed = first email, the one every other email joins)</h2>
+        <div class="accts" id="accts"></div>
+      </section>
+
+      <section class="panel">
+        <h2>DSU forest of emails (arrow → parent)</h2>
+        <div class="forestbox"><svg id="forest" role="img" aria-label="Disjoint set forest of emails"></svg></div>
+        <div class="legend">
+          <span><i class="sw r"></i>root</span>
+          <span><i class="sw p"></i>find path</span>
+          <span><i class="sw c"></i>just changed</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>dsu.parents and name (int = root with −size, text = parent email)</h2>
+        <div class="tablebox"><table class="map" id="map"></table></div>
+      </section>
+
+      <section class="panel">
+        <h2>groups and answer</h2>
+        <div id="groups"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var CODE = [
+    "from collections import defaultdict",
+    "",
+    "class DSU:",
+    "    def __init__(self):",
+    "        self.parents = defaultdict(lambda: -1)",
+    "",
+    "    def find(self, node):",
+    "        if isinstance(self.parents[node], int): return node   # int (-size) = root",
+    "        parent = self.find(self.parents[node])",
+    "        self.parents[node] = parent",
+    "        return parent",
+    "",
+    "    def union(self, u, v):",
+    "        pu = self.find(u)",
+    "        pv = self.find(v)",
+    "        if pu == pv:",
+    "            return False",
+    "        if self.parents[pu] < self.parents[pv]:      # pu's set is bigger",
+    "            self.parents[pu] += self.parents[pv]",
+    "            self.parents[pv] = pu",
+    "        else:",
+    "            self.parents[pv] += self.parents[pu]",
+    "            self.parents[pu] = pv",
+    "        return True",
+    "",
+    "",
+    "class Solution:",
+    "    def accountsMerge(self, accounts: list[list[str]]) -> list[list[str]]:",
+    "        dsu = DSU()",
+    "        name = {}                                    # email -> account name",
+    "        for acc in accounts:",
+    "            first = acc[1]",
+    "            for email in acc[1:]:",
+    "                name[email] = acc[0]",
+    "                dsu.union(first, email)              # link every email to the account's first email",
+    "        groups = defaultdict(list)",
+    "        for email in name:",
+    "            groups[dsu.find(email)].append(email)",
+    "        return [[name[root]] + sorted(emails) for root, emails in groups.items()]"
+  ];
+  function L(sub) { for (var i = 0; i < CODE.length; i++) if (CODE[i].indexOf(sub) >= 0) return i + 1; return 0; }
+  var LN = {
+    initP: L("defaultdict(lambda: -1)"), fRoot: L("isinstance(self.parents[node], int)"), fRec: L("parent = self.find"), fSet: L("self.parents[node] = parent"),
+    pu: L("pu = self.find(u)"), pv: L("pv = self.find(v)"), same: L("if pu == pv"), retF: L("return False"), cmp: L("if self.parents[pu] < self.parents[pv]"),
+    ifA: L("self.parents[pu] += self.parents[pv]"), ifB: L("self.parents[pv] = pu"), elseL: L("        else:"), elA: L("self.parents[pv] += self.parents[pu]"), elB: L("self.parents[pu] = pv"), retT: L("return True"),
+    mk: L("dsu = DSU()"), nm: L("name = {}"), forA: L("for acc in accounts"), first: L("first = acc[1]"), forE: L("for email in acc[1:]"),
+    setName: L("name[email] = acc[0]"), uni: L("dsu.union(first, email)"), grp: L("groups = defaultdict(list)"), forG: L("for email in name"), app: L("groups[dsu.find(email)]"), ret: L("return [[name[root]]")
+  };
+
+  var EXAMPLES = [
+    [["John","johnsmith@mail.com","john_newyork@mail.com"],["John","johnsmith@mail.com","john00@mail.com"],["Mary","mary@mail.com"],["John","johnnybravo@mail.com"]],
+    [["Asha","asha@a.com","a.k@b.com"],["Ravi","ravi@x.com"],["Asha","asha.k@c.com","a.k@b.com"],["Asha","asha.k@c.com","asha99@d.com"],["Ravi","ravi@x.com","r.v@y.com"],["Asha","asha99@d.com","asha@a.com"]]
+  ];
+
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function highlight(line) {
+    var i = line.indexOf("#"), code = i >= 0 ? line.slice(0, i) : line, cm = i >= 0 ? line.slice(i) : "";
+    var out = esc(code).replace(/\b(from|import|class|def|if|return|for|in|else|lambda|isinstance|int|self|True|False|sorted|list|str)\b|\b(\d+)\b/g, function (m, kw, num) {
+      return kw ? '<span class="kw">' + kw + "</span>" : '<span class="num">' + num + "</span>";
+    });
+    return out + (cm ? '<span class="cm">' + esc(cm) + "</span>" : "");
+  }
+  var codeEl = document.getElementById("code");
+  codeEl.innerHTML = CODE.map(function (l) { return "<li><code>" + (highlight(l) || " ") + "</code></li>"; }).join("");
+  var lineEls = codeEl.children;
+
+  // ---------- simulate the exact code ----------
+  function simulate(accounts) {
+    var P = new Map(), name = new Map(), steps = [], seen = {};
+    function snap(o) {
+      o.parents = Array.from(P.entries()); o.name = Array.from(name.entries());
+      o.path = o.path || []; o.changed = o.changed || []; o.created = o.created || []; o.marks = Object.assign({}, seen);
+      steps.push(o);
+    }
+    function isRoot(x) { return typeof P.get(x) === "number"; }
+    function find(x) {
+      var created = [];
+      if (!P.has(x)) { P.set(x, -1); created.push(x); }
+      var path = [x], cur = x;
+      while (!isRoot(cur)) { cur = P.get(cur); path.push(cur); }
+      var root = cur, changed = [];
+      for (var j = 0; j < path.length - 1; j++) { if (P.get(path[j]) !== root) changed.push(path[j]); P.set(path[j], root); }
+      return { root: root, path: path, changed: changed, created: created };
+    }
+    function fText(name, x, f) {
+      var s = name + " = find(" + x + ") = " + f.root;
+      if (f.created.length) s += " (new key, so defaultdict gives it -1: a root of size 1)";
+      else if (f.path.length > 1) s += " (path " + f.path.join(" → ") + ")";
+      if (f.changed.length) s += "; collapsing find points " + f.changed.join(", ") + " straight at " + f.root;
+      return s;
+    }
+
+    snap({ phase: "Setup", lines: [LN.mk, LN.initP, LN.nm], primary: LN.mk,
+      note: "dsu.parents is an empty defaultdict. An email becomes a node the first time find touches it, starting at -1 (a root of size 1). name is empty too.",
+      vars: {} });
+
+    for (var a = 0; a < accounts.length; a++) {
+      var acc = accounts[a], first = acc[1];
+      for (var e = 1; e < acc.length; e++) {
+        var email = acc[e];
+        name.set(email, acc[0]);
+        var fu = find(first), fv = find(email);
+        var path = fu.path.concat(fv.path), changed = fu.changed.concat(fv.changed), created = fu.created.concat(fv.created);
+        var lines = [LN.forA, LN.first, LN.forE, LN.setName, LN.uni, LN.pu, LN.pv, LN.same], linked = null;
+        var vars = { first: first, email: email, pu: fu.root, pv: fv.root };
+        var note = "name[" + email + "] = " + acc[0] + ". union(" + first + ", " + email + "): " + fText("pu", first, fu) + "; " + fText("pv", email, fv) + ". ";
+        if (email === first) {
+          note = "name[" + email + "] = " + acc[0] + ". This is the account's first email, so union(" + first + ", " + first + ") just registers it: " + (created.length ? "it is new, so it starts as a root with -1. " : "it already exists. ") + "pu == pv, so union returns False.";
+          lines.push(LN.retF);
+        } else if (fu.root === fv.root) {
+          note += "pu == pv: these emails are already in one group, so union returns False.";
+          lines.push(LN.retF);
+        } else {
+          var pu = fu.root, pv = fv.root, su = -P.get(pu), sv = -P.get(pv), root, child;
+          if (P.get(pu) < P.get(pv)) { P.set(pu, P.get(pu) + P.get(pv)); P.set(pv, pu); root = pu; child = pv; lines = lines.concat([LN.cmp, LN.ifA, LN.ifB, LN.retT]); }
+          else { P.set(pv, P.get(pv) + P.get(pu)); P.set(pu, pv); root = pv; child = pu; lines = lines.concat([LN.cmp, LN.elseL, LN.elA, LN.elB, LN.retT]); }
+          note += "Sizes are " + su + " and " + sv + (su === sv ? " (equal, so the else branch runs)" : "") + ": " + child + " now points to " + root + ", whose group has " + (-P.get(root)) + " emails.";
+          changed = changed.concat([child, root]); linked = child; vars["new root"] = root;
+        }
+        seen[a + "|" + email] = 1;
+        snap({ phase: "Account " + a + " (" + acc[0] + ")", lines: lines, primary: LN.uni, cur: a, email: email, first: first,
+          path: path, changed: changed, created: created, linked: linked, note: note, vars: vars });
+      }
+    }
+
+    var groups = [], gi = {};
+    snap({ phase: "Grouping", lines: [LN.grp], primary: LN.grp, groups: [],
+      note: "Every email is in the DSU. Now walk name and put each email into the group of its root.", vars: {} });
+    var names = Array.from(name.keys());
+    for (var g = 0; g < names.length; g++) {
+      var em = names[g], f = find(em);
+      if (!gi.hasOwnProperty(f.root)) { gi[f.root] = groups.length; groups.push([f.root, []]); }
+      groups[gi[f.root]][1].push(em);
+      snap({ phase: "Grouping " + (g + 1) + " of " + names.length, lines: [LN.forG, LN.app], primary: LN.app, path: f.path, changed: f.changed, hot: em,
+        groups: groups.map(function (r) { return [r[0], r[1].slice()]; }), groupHot: em,
+        note: fText("root", em, f).replace("root = find", "find") + ", so " + em + " joins the group of " + f.root + ".", vars: { email: em, root: f.root } });
+    }
+    var output = groups.map(function (r) { return [name.get(r[0])].concat(r[1].slice().sort()); });
+    snap({ phase: "Answer", lines: [LN.ret], primary: LN.ret, groups: groups.map(function (r) { return [r[0], r[1].slice()]; }), output: output,
+      note: "Each group becomes one merged account: name[root], then the group's emails sorted. " + accounts.length + " accounts became " + output.length + ".",
+      vars: { "accounts in": accounts.length, "accounts out": output.length } });
+    return steps;
+  }
+
+  // ---------- drawing ----------
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, text) { var e = document.createElementNS(SVGNS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); if (text !== undefined) e.textContent = text; return e; }
+  function pmap(s) { var m = {}; s.parents.forEach(function (r) { m[r[0]] = r[1]; }); return m; }
+  function rootOf(m, x) { if (!(x in m)) return null; while (typeof m[x] !== "number") x = m[x]; return x; }
+  function colorMap(s) {
+    var k = 0, map = {};
+    s.parents.forEach(function (r) { if (typeof r[1] === "number") { map[r[0]] = "var(--c" + (k % 6 + 1) + ")"; k++; } });
+    return map;
+  }
+
+  function drawAccounts(s, accounts) {
+    var m = pmap(s), cm = colorMap(s), h = "";
+    accounts.forEach(function (a, i) {
+      var r = rootOf(m, a[1]), c = r !== null ? cm[r] : "var(--line)";
+      h += "<div class='acct" + (s.cur === i ? " cur" : "") + "' style='border-color:" + c + "'><div class='acct-head'><span class='dot' style='background:" + c + "'></span>" + esc(a[0]) + "<span class='idx'>account " + i + "</span></div><div class='emails'>";
+      for (var e = 1; e < a.length; e++) {
+        var cls = "em" + (e === 1 ? " first" : "");
+        if (s.cur === i && s.email === a[e]) cls += " now";
+        else if (s.marks[i + "|" + a[e]]) cls += " done";
+        h += "<span class='" + cls + "'>" + esc(a[e]) + "</span>";
+      }
+      h += "</div></div>";
+    });
+    document.getElementById("accts").innerHTML = h;
+  }
+
+  function drawTable(s) {
+    var nm = {}; s.name.forEach(function (r) { nm[r[0]] = r[1]; });
+    var h = "<tr><th scope='col'>email (key)</th><th scope='col'>parents[email]</th><th scope='col'>name[email]</th></tr>";
+    if (!s.parents.length) h += "<tr><td class='empty' colspan='3'>both dicts are empty</td></tr>";
+    s.parents.forEach(function (r) {
+      var cls = s.created.indexOf(r[0]) >= 0 ? "new" : (s.changed.indexOf(r[0]) >= 0 ? "chg" : "");
+      if (typeof r[1] === "number") cls += " rootrow";
+      h += "<tr class='" + cls + "'><td>" + esc(r[0]) + "</td><td class='v'>" + (typeof r[1] === "number" ? r[1] : esc(r[1])) + "</td><td>" + esc(nm[r[0]] || "") + "</td></tr>";
+    });
+    document.getElementById("map").innerHTML = h;
+  }
+
+  function drawForest(s) {
+    var svg = document.getElementById("forest"), m = pmap(s), keys = s.parents.map(function (r) { return r[0]; });
+    svg.innerHTML = "";
+    if (!keys.length) {
+      svg.setAttribute("viewBox", "0 0 300 60"); svg.style.width = "300px";
+      svg.appendChild(el("text", { x: 150, y: 30, "class": "name-tag", style: "font-size:12px" }, "No nodes yet"));
+      return;
+    }
+    var maxLen = Math.max.apply(null, keys.map(function (k) { return k.length; }));
+    var bw = Math.max(70, Math.ceil(maxLen * 6.8) + 14), gap = bw + 14;
+    var kids = {}, roots = [];
+    keys.forEach(function (k) { kids[k] = []; });
+    keys.forEach(function (k) { if (typeof m[k] === "number") roots.push(k); else kids[m[k]].push(k); });
+    var pos = {}, slot = 0, maxD = 0;
+    function place(v, d) {
+      maxD = Math.max(maxD, d);
+      if (!kids[v].length) { pos[v] = { x: slot++, d: d }; return pos[v].x; }
+      var xs = kids[v].map(function (c) { return place(c, d + 1); });
+      pos[v] = { x: (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, d: d };
+      return pos[v].x;
+    }
+    roots.forEach(function (r, k) { if (k) slot += 0.25; place(r, 0); });
+    var W = Math.ceil((slot - 1) * gap + bw + 30), H = 50 + maxD * 70 + 34;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.style.width = Math.max(W, 280) + "px";
+    function X(v) { return 15 + bw / 2 + pos[v].x * gap; }
+    function Y(v) { return 40 + pos[v].d * 70; }
+    var defs = el("defs", {});
+    [["a", "var(--muted)"], ["h", "var(--accent)"], ["g", "var(--good)"]].forEach(function (mm) {
+      var mk = el("marker", { id: "em" + mm[0], viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
+      mk.appendChild(el("path", { d: "M0 0L10 5L0 10z", style: "fill:" + mm[1] })); defs.appendChild(mk);
+    });
+    svg.appendChild(defs);
+    var onPath = {}; s.path.forEach(function (v) { onPath[v] = true; });
+    keys.forEach(function (k) {
+      if (typeof m[k] === "number") return;
+      var p = m[k], x1 = X(k), y1 = Y(k) - 14, x2 = X(p), y2 = Y(p) + 16, cls = "link", mk = "ema";
+      if (s.linked === k || s.changed.indexOf(k) >= 0) { cls = "link new"; mk = "emg"; }
+      else if (onPath[k] && onPath[p]) { cls = "link hot"; mk = "emh"; }
+      svg.appendChild(el("line", { x1: x1, y1: y1, x2: x2, y2: y2, "class": cls, "marker-end": "url(#" + mk + ")" }));
+    });
+    keys.forEach(function (k) {
+      var c = [];
+      if (typeof m[k] === "number") c.push("n-root");
+      if (onPath[k]) c.push("n-path");
+      if ((s.changed.indexOf(k) >= 0 && typeof m[k] !== "number") || s.created.indexOf(k) >= 0) c.push("n-changed");
+      var g = el("g", { "class": c.join(" ") });
+      g.appendChild(el("rect", { x: X(k) - bw / 2, y: Y(k) - 13, width: bw, height: 26, rx: 6, "class": "r-box" }));
+      g.appendChild(el("text", { x: X(k), y: Y(k), "class": "r-text" }, k));
+      svg.appendChild(g);
+      if (typeof m[k] === "number") svg.appendChild(el("text", { x: X(k), y: Y(k) - 19, "class": "size-tag" }, "size " + (-m[k])));
+    });
+  }
+
+  function drawGroups(s) {
+    var box = document.getElementById("groups");
+    if (!s.groups) { box.innerHTML = "<p class='waiting'>Groups are built after every email has been joined. Keep stepping.</p>"; return; }
+    var cm = colorMap(s), nm = {}; s.name.forEach(function (r) { nm[r[0]] = r[1]; });
+    var h = "<div class='groups'>";
+    s.groups.forEach(function (r) {
+      var c = cm[r[0]] || "var(--line)";
+      h += "<div class='grp' style='border-color:" + c + "'><div class='grp-head'><span class='dot' style='background:" + c + "'></span>root " + esc(r[0]) + " · " + esc(nm[r[0]]) + "</div><div class='emails'>";
+      r[1].forEach(function (em) { h += "<span class='em" + (em === s.groupHot ? " now" : "") + "'>" + esc(em) + "</span>"; });
+      h += "</div></div>";
+    });
+    if (s.output) h += "<div class='out'>" + esc("[\n" + s.output.map(function (row) { return "  [" + row.map(function (x) { return JSON.stringify(x); }).join(", ") + "]"; }).join(",\n") + "\n]") + "</div>";
+    box.innerHTML = h + "</div>";
+  }
+
+  // ---------- state + controls ----------
+  var accounts, steps, at = 0;
+  var prevB = document.getElementById("prev"), nextB = document.getElementById("next"), resetB = document.getElementById("reset");
+  function render() {
+    var s = steps[at];
+    for (var i = 0; i < lineEls.length; i++) { var ln = i + 1; lineEls[i].className = ln === s.primary ? "on" : (s.lines.indexOf(ln) >= 0 ? "soft" : ""); }
+    document.getElementById("phase").textContent = s.phase;
+    document.getElementById("narration").textContent = s.note;
+    var vh = ""; for (var key in s.vars) vh += "<span class='chip'>" + esc(key) + " = <b>" + esc(s.vars[key]) + "</b></span>";
+    document.getElementById("vars").innerHTML = vh;
+    document.getElementById("counter").textContent = "Step " + (at + 1) + " of " + steps.length;
+    document.getElementById("bar").style.width = (steps.length > 1 ? at / (steps.length - 1) * 100 : 100) + "%";
+    prevB.disabled = at === 0; resetB.disabled = at === 0; nextB.disabled = at === steps.length - 1;
+    drawAccounts(s, accounts); drawForest(s); drawTable(s); drawGroups(s);
+  }
+  function load(list) { accounts = list; steps = simulate(list); at = 0; render(); }
+
+  prevB.addEventListener("click", function () { if (at > 0) { at--; render(); } });
+  nextB.addEventListener("click", function () { if (at < steps.length - 1) { at++; render(); } });
+  resetB.addEventListener("click", function () { at = 0; render(); });
+  document.addEventListener("keydown", function (e) {
+    var t = e.target.tagName;
+    if (t === "TEXTAREA" || t === "SELECT" || t === "INPUT") return;
+    if (e.key === "ArrowRight") nextB.click();
+    if (e.key === "ArrowLeft") prevB.click();
+  });
+
+  var exSel = document.getElementById("example"), box = document.getElementById("customBox"), err = document.getElementById("err"), ta = document.getElementById("customIn");
+  exSel.addEventListener("change", function () {
+    if (exSel.value === "custom") { box.hidden = false; ta.focus(); return; }
+    box.hidden = true; err.textContent = ""; load(EXAMPLES[+exSel.value]);
+  });
+  ta.addEventListener("input", function () { err.textContent = ""; });
+  document.getElementById("loadCustom").addEventListener("click", function () {
+    var list;
+    try { list = JSON.parse(ta.value.trim()); } catch (e) { err.textContent = "Write it like [[\"Neha\",\"neha@x.com\"],[\"Arjun\",\"arjun@q.com\"]]."; return; }
+    if (!Array.isArray(list) || !list.length) { err.textContent = "Give at least one account."; return; }
+    if (list.length > 6) { err.textContent = "Use 6 accounts or fewer so the forest stays readable."; return; }
+    for (var i = 0; i < list.length; i++) {
+      var a = list[i];
+      if (!Array.isArray(a) || a.length < 2) { err.textContent = "Account " + (i + 1) + " needs a name and at least one email."; return; }
+      if (a.length > 5) { err.textContent = "Account " + (i + 1) + " has more than 4 emails."; return; }
+      for (var j = 0; j < a.length; j++) if (typeof a[j] !== "string" || !a[j].trim()) { err.textContent = "Account " + (i + 1) + " has an empty or non-text entry."; return; }
+    }
+    err.textContent = ""; load(list);
+  });
+
+  var root = document.documentElement, themeB = document.getElementById("theme");
+  function isDark() { var t = root.getAttribute("data-theme"); if (t) return t === "dark"; return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); }
+  function syncTheme() { themeB.textContent = isDark() ? "Light mode" : "Dark mode"; }
+  try { var saved = localStorage.getItem("ame-theme"); if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved); } catch (e) {}
+  syncTheme();
+  themeB.addEventListener("click", function () {
+    var next = isDark() ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("ame-theme", next); } catch (e) {}
+    syncTheme();
+  });
+  if (window.matchMedia) { var mq = window.matchMedia("(prefers-color-scheme: dark)"); if (mq.addEventListener) mq.addEventListener("change", syncTheme); }
+
+  load(EXAMPLES[1]);
+})();
+</script>
+
+</body></html>

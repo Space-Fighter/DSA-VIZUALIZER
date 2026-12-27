@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sort an Array (Selection Sort)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6f8; --surface:#ffffff; --ink:#1b2430; --muted:#5c6b7a; --line:#dde3ea;
+  --accent:#1f6f9a; --root:#c2671b; --danger:#c2410c; --good:#15803d;
+  --code-bg:#f6f8fa; --hl:#fbefc4; --hl-soft:#fdf7e1;
+  --c1:#9cc5e8; --c2:#f2c38b; --c3:#8fd3b0; --c4:#f19a9a; --c5:#bfa6ec; --c6:#f0a6cf;
+  --bar:#b9c4cf; --dim:.32;
+  --btn-bg:#e3f0f7; --btn-ink:#1f6f9a; --btn-p1:#2a85b5; --btn-p2:#1f6f9a; --btn-pink:#ffffff;
+  --code-panel:#f6f8fa; --code-txt:#1f2933; --code-kw:#1f63b8; --code-num:#c45a12; --code-cm:#7b8794;
+  --code-ln:#8a96a3; --code-on:#fbefc4; --code-soft:#fdf7e1; --code-edge:#1f63b8; --code-str:#1f2933;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f151b; --surface:#161e26; --ink:#e4eaf1; --muted:#93a1b0; --line:#2a3642;
+    --accent:#5fb2dd; --root:#e8a25c; --danger:#f0795a; --good:#4fc98a;
+    --code-bg:#17202a; --hl:#3d3517; --hl-soft:#241f12;
+    --c1:#3f6f96; --c2:#8a5f2e; --c3:#2f7a58; --c4:#8a3b3b; --c5:#5d4a8a; --c6:#874a6c;
+    --bar:#45525f;
+    --btn-bg:#1f3a4a; --btn-ink:#a8dbf3; --btn-p1:#74c0e6; --btn-p2:#5fb2dd; --btn-pink:#0c1418;
+    --code-panel:#17202a; --code-txt:#e4eaf1; --code-kw:#73aaea; --code-num:#e6873e; --code-cm:#7d8896;
+    --code-ln:#5f6a76; --code-on:#3d3517; --code-soft:#241f12; --code-edge:#73aaea; --code-str:#e4eaf1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f151b; --surface:#161e26; --ink:#e4eaf1; --muted:#93a1b0; --line:#2a3642;
+  --accent:#5fb2dd; --root:#e8a25c; --danger:#f0795a; --good:#4fc98a;
+  --code-bg:#17202a; --hl:#3d3517; --hl-soft:#241f12;
+  --c1:#3f6f96; --c2:#8a5f2e; --c3:#2f7a58; --c4:#8a3b3b; --c5:#5d4a8a; --c6:#874a6c;
+  --bar:#45525f;
+  --btn-bg:#1f3a4a; --btn-ink:#a8dbf3; --btn-p1:#74c0e6; --btn-p2:#5fb2dd; --btn-pink:#0c1418;
+  --code-panel:#17202a; --code-txt:#e4eaf1; --code-kw:#73aaea; --code-num:#e6873e; --code-cm:#7d8896;
+  --code-ln:#5f6a76; --code-on:#3d3517; --code-soft:#241f12; --code-edge:#73aaea; --code-str:#e4eaf1;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding:16px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left));}
+.wrap{max-width:1280px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:16px}
+h1{text-wrap:balance;font-size:22px;margin:0 0 2px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0;font-size:14px;max-width:640px}
+.hctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label.sel{font-size:13px;color:var(--muted);display:flex;gap:6px;align-items:center}
+select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+textarea{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;width:100%;min-height:56px;resize:vertical}
+button{font:inherit;font-weight:500;border-radius:8px;padding:7px 14px;border:1px solid transparent;background:var(--btn-bg);color:var(--btn-ink);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--btn-p2)}
+button.primary{background:linear-gradient(180deg,var(--btn-p1),var(--btn-p2));color:var(--btn-pink);font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media (max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.panel h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:11px;letter-spacing:.04em;text-transform:none;background:var(--btn-bg);color:var(--btn-ink);padding:2px 8px;border-radius:999px;font-weight:500}
+.codep{background:var(--code-panel);padding:0;overflow:hidden}
+.codep h2{padding:12px 16px 0}
+.codebox{overflow-x:auto;padding:4px 0 12px}
+ol.code{list-style:none;margin:0;padding:0;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.7;color:var(--code-txt);
+  font-variant-ligatures:contextual;font-feature-settings:"calt" 1;min-width:max-content}
+ol.code li{display:flex;padding:0 16px 0 0;border-left:3px solid transparent;white-space:pre}
+ol.code li .ln{display:inline-block;width:3.2em;text-align:right;padding-right:1.2em;color:var(--code-ln);user-select:none;flex:none}
+ol.code li.on{background:var(--code-on);border-left-color:var(--code-edge)}
+ol.code li.soft{background:var(--code-soft)}
+.kw{color:var(--code-kw)} .num{color:var(--code-num)} .cm{color:var(--code-cm);font-style:italic} .str{color:var(--code-str)}
+.ctlrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepn{font-weight:600;margin-right:auto;font-variant-numeric:tabular-nums}
+.prog{height:6px;background:var(--line);border-radius:999px;margin:12px 0 10px;overflow:hidden}
+.prog>div{height:100%;background:var(--accent);width:0;transition:width .15s}
+.phase{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent);font-weight:600}
+.note{margin:4px 0 10px;font-size:15px;min-height:2.9em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;background:var(--code-bg);border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.chip b{font-weight:600;color:var(--accent)}
+.scroll{overflow-x:auto}
+.arr{display:flex;gap:6px;padding:4px 2px 2px;min-width:max-content}
+.cell{width:46px;display:flex;flex-direction:column;align-items:center;transition:opacity .15s}
+.cell.dim{opacity:var(--dim)}
+.bw{height:130px;width:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.val{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-weight:600;margin-bottom:3px}
+.bar{width:36px;border-radius:6px 6px 3px 3px;background:var(--bar);border:2px solid transparent;transition:height .2s,background .2s}
+.cell.le .bar{background:var(--c1)}
+.cell.gt .bar{background:var(--c2)}
+.cell.fixed .bar{background:var(--c3)}
+.cell.pivot .bar{background:var(--root)}
+.cell.cmp .bar{border-color:var(--ink)}
+.cell.cmpno .bar{border-color:var(--danger)}
+.cell.swapped .bar{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.cell.just .bar{box-shadow:0 0 0 3px var(--good)}
+.idx{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;color:var(--muted);margin-top:4px}
+.ptrs{min-height:40px;display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2px}
+.ptr{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:11px;font-weight:600;padding:0 5px;border-radius:4px;background:var(--btn-bg);color:var(--btn-ink)}
+.ptr.pi{background:var(--c1);color:var(--ink)} .ptr.pj{background:var(--ink);color:var(--surface)}
+.ptr.pp{background:var(--root);color:#fff}
+.zone{font-size:13px;color:var(--muted);margin-top:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:2px solid transparent}
+.stack{display:flex;flex-direction:column;gap:6px;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px}
+.frame{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:var(--code-bg);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.frame.top{border-color:var(--accent);background:var(--hl-soft)}
+.frame .sm{color:var(--muted)}
+.depth{color:var(--muted);font-size:11px}
+.placed{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pc{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;border-radius:6px;padding:2px 8px;background:var(--c3);color:var(--ink)}
+.pc.new{box-shadow:0 0 0 2px var(--good)}
+.out{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14px;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.muted{color:var(--muted)}
+.err{color:var(--danger);font-size:13px;margin-top:6px;min-height:1em}
+#custom{display:none;margin-top:10px}
+#custom.show{display:block}
+.cell.cand .bar{border-style:dashed;border-color:var(--root)}
+.about h3{font-size:16px;margin:0 0 8px;font-weight:600}
+.notes h3{font-size:14px;margin:12px 0 6px}
+.notes h3:first-of-type{margin-top:0}
+.about ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.about li{max-width:65ch}
+.about code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:12.5px;background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.runstat{margin-top:12px;padding:8px 10px;border-radius:8px;background:var(--hl-soft);border:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+#lineErr{display:none;background:var(--danger);color:#fff;border-radius:8px;padding:8px 12px;margin-bottom:12px;font-size:14px}
+.cell.sorted .bar{background:var(--c3)}
+.cell.minc .bar{background:var(--root)}
+.cell.cmp .bar{border-color:var(--ink)}
+.cell.swapped .bar{border-color:var(--good);box-shadow:0 0 0 2px var(--good)}
+.val sub,.pc2 sub,.kb sub{font-size:9px;font-weight:500;margin-left:1px}
+.keyrow{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:40px}
+.buflabel{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--muted);width:36px}
+.kb{min-width:44px;height:36px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:600;font-size:15px;background:var(--root);color:#fff}
+.kb.none{background:transparent;color:var(--muted);border:2px dashed var(--line);font-weight:400;font-size:13px}
+.kb-note{font-size:13px;color:var(--muted);margin-left:8px}
+table.passes{border-collapse:collapse;font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;font-variant-numeric:tabular-nums;min-width:max-content}
+table.passes th{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-weight:600;font-size:12px;color:var(--muted);text-align:left;padding:4px 12px 6px 0;border-bottom:1px solid var(--line)}
+table.passes td{padding:5px 12px 5px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+table.passes tr.now td{background:var(--hl-soft)}
+.pc2{display:inline-block;min-width:28px;text-align:center;padding:1px 4px;margin-right:3px;border-radius:4px;background:var(--code-bg);border:1px solid var(--line)}
+.pc2.s{background:var(--c3);border-color:transparent}
+.pc2.ins{background:var(--root);color:#fff;border-color:transparent}
+pre.console{margin:0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);border:1px solid var(--line);font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;line-height:1.6;white-space:pre-wrap;min-height:4.8em}
+pre.console .in{color:var(--code-kw)}
+pre.console .new{background:var(--code-on)}
+.about b{font-weight:600}
+</style>
+</head>
+<body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<div class="wrap">
+<div id="lineErr"></div>
+<header>
+  <div>
+    <h1>Sort an Array (Selection Sort)</h1>
+    <p class="sub">For each position, scan the unsorted part for its smallest value and swap it into place. The sorted part grows by one cell per pass.</p>
+  </div>
+  <div class="hctl">
+    <label class="sel">Example
+      <select id="ex">
+        <option value="0">Mixed: [8, 3, 5, 1, 9, 2]</option>
+        <option value="1">Duplicates (not stable): [4, 2, 4, 1, 3]</option>
+        <option value="2">Already sorted: [1, 2, 3, 4, 5]</option>
+        <option value="own">Your own array…</option>
+      </select>
+    </label>
+    <label class="sel">Language
+      <select id="lang">
+        <option value="py">Python</option>
+        <option value="cpp">C++</option>
+        <option value="c">C (your code)</option>
+      </select>
+    </label>
+    <button id="theme" type="button" aria-label="Toggle theme">Theme</button>
+  </div>
+</header>
+<div id="custom" class="panel">
+  <label for="ownIn" class="muted" style="font-size:13px">Array as JSON: 1 to 12 integers between -999 and 999</label>
+  <textarea id="ownIn" spellcheck="false">[5, 1, 4, 2, 8, 3]</textarea>
+  <div class="ctlrow" style="margin-top:8px"><button id="runOwn" class="primary" type="button">Run</button></div>
+  <div id="ownErr" class="err"></div>
+</div>
+<div class="grid">
+  <div>
+    <section class="panel codep">
+      <h2>Code <span class="tag" id="langTag">Python</span></h2>
+      <div class="codebox"><ol class="code" id="code"></ol></div>
+    </section>
+    <section class="panel about">
+      <h2>How selection sort works</h2>
+      <ul>
+        <li><b>Invariant:</b> before pass <code>curr_pos</code>, the cells <code>arr[0..curr_pos-1]</code> hold the smallest values of the whole array, in their final order.</li>
+        <li><b>Select:</b> start with <code>curr_min_pos = curr_pos</code>, then scan <code>i</code> from <code>curr_pos+1</code> to <code>n-1</code>, moving <code>curr_min_pos</code> whenever <code>arr[i]</code> is smaller.</li>
+        <li><b>Swap:</b> one call to <code>swap</code> puts that minimum at <code>curr_pos</code>. If the minimum is already there, it swaps a cell with itself.</li>
+        <li><b>Comparisons:</b> always n(n−1)/2, whatever the input. Even a sorted array gets the full scan, so it is not adaptive.</li>
+        <li><b>Swaps:</b> exactly one per pass, so at most n−1 real moves. That makes it useful when writing to memory is expensive.</li>
+        <li><b>Time:</b> O(n²) in the best, average and worst case. <b>Space:</b> O(1), it sorts in place.</li>
+        <li><b>Not stable:</b> the long-distance swap can carry a value past an equal one. Try the duplicates example: 4ᵃ ends up after 4ᵇ.</li>
+        <li>The outer loop runs to <code>curr_pos &lt; n</code> (in Python, <code>range(n)</code>). The last pass has nothing to scan and swaps the last cell with itself, so stopping at <code>n-1</code> would also work.</li>
+      </ul>
+      <div class="runstat" id="runstat"></div>
+    </section>
+  </div>
+  <div>
+    <section class="panel">
+      <div class="ctlrow">
+        <span class="stepn" id="stepn">Step 1 of 1</span>
+        <button id="restart" type="button">Restart</button>
+        <button id="prev" type="button">Previous</button>
+        <button id="next" class="primary" type="button">Next</button>
+      </div>
+      <div class="prog"><div id="bar"></div></div>
+      <div class="phase" id="phase"></div>
+      <p class="note" id="note"></p>
+      <div class="chips" id="vars"></div>
+    </section>
+    <section class="panel">
+      <h2>arr <span class="tag" id="rangeTag"></span></h2>
+      <div class="keyrow"><span class="buflabel">min</span><div id="minbox"></div></div>
+      <div class="scroll"><div class="arr" id="arr"></div></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--c3)"></i>sorted part (final)</span>
+        <span><i class="sw" style="background:var(--bar)"></i>unsorted part</span>
+        <span><i class="sw" style="background:var(--root)"></i>smallest so far (curr_min_pos)</span>
+        <span><i class="sw" style="background:var(--bar);border-color:var(--ink)"></i>arr[i] being compared</span>
+        <span><i class="sw" style="background:var(--bar);border-color:var(--good)"></i>just swapped</span>
+        <span><em style="display:inline;font-style:normal">4<sub>a</sub>, 4<sub>b</sub>: equal values, labelled by their starting order</em></span>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Array after each pass</h2>
+      <div class="scroll"><table class="passes" id="passes"></table></div>
+    </section>
+    <section class="panel">
+      <h2 id="outTitle">Console <span class="tag">what the program prints</span></h2>
+      <pre class="console" id="console"></pre>
+    </section>
+  </div>
+</div>
+</div>
+
+<script>
+const CODE = {"py": "from typing import List\n\n\nclass Solution:\n    def swap(self, arr, a, b):\n        temp = arr[a]\n        arr[a] = arr[b]\n        arr[b] = temp\n\n    def selection_sort(self, n, arr):\n        for curr_pos in range(n):\n            curr_min_pos = curr_pos\n            for i in range(curr_pos + 1, n):\n                if arr[i] < arr[curr_min_pos]:\n                    curr_min_pos = i\n            self.swap(arr, curr_pos, curr_min_pos)\n\n    def sortArray(self, nums: List[int]) -> List[int]:\n        self.selection_sort(len(nums), nums)\n        return nums\n", "cpp": "class Solution {\npublic:\n    void swap(int& a, int& b){\n        int temp = a;\n        a = b;\n        b = temp;\n    }\n\n    void selection_sort(int n, vector<int>& arr){\n        for (int curr_pos=0; curr_pos<n; curr_pos++){\n            int curr_min_pos = curr_pos;\n            for (int i = curr_pos+1; i < n; i++){\n                if (arr[i] < arr[curr_min_pos]) {\n                    curr_min_pos = i;\n                }\n            }\n            swap(arr[curr_pos], arr[curr_min_pos]);\n        }\n    }\n\n    vector<int> sortArray(vector<int>& nums) {\n        selection_sort(nums.size(), nums);\n        return nums;\n    }\n};\n", "c": "#include <stdio.h>\n#include <stdlib.h>\n\nvoid swap(int* a, int* b){\n    int temp = *a;\n    *a = *b;\n    *b = temp;\n}\n\nvoid selection_sort(int n, int arr[n]){\n    for (int curr_pos=0; curr_pos<n; curr_pos++){\n        int curr_min_pos = curr_pos;\n        for (int i = curr_pos+1; i < n; i++){\n            if (arr[i] < arr[curr_min_pos]) {\n                curr_min_pos = i;\n            }\n        }\n        swap(&arr[curr_pos], &arr[curr_min_pos]);\n    }\n}\n\nvoid display(int n, int arr[n]){\n    for (int i=0; i<n; i++){\n        printf(\"%d \", arr[i]);\n    }\n    printf(\"\\n\");\n}\n\nint main(){\n    int n;\n    printf(\"ENTER NUMBER OF ELEMENTS IN ARRAY: \");\n    scanf(\"%d\", &n);\n    printf(\"ENTER MEMBERS OF ARRAY: \");\n    int* arr = (int*) malloc(sizeof(int) * n);\n    for (int i=0; i<n; i++){\n        scanf(\"%d\", &arr[i]);\n    }\n    display(n, arr);\n    selection_sort(n, arr);\n    display(n, arr);\n}\n"};
+const LINES = { c: {
+  read: ["scanf(\"%d\", &n);", "scanf(\"%d\", &arr[i]);"],
+  disp_before: {sub: "display(n, arr);", after: "read2"},
+  read2: "scanf(\"%d\", &arr[i]);",
+  disp_def: "void display(",
+  call: "selection_sort(n, arr);",
+  disp_after: {sub: "display(n, arr);", after: "call"},
+  ss_def: "void selection_sort(",
+  outer: "for (int curr_pos=0; curr_pos<n; curr_pos++)",
+  init_min: "int curr_min_pos = curr_pos;",
+  inner: "for (int i = curr_pos+1; i < n; i++)",
+  cmp: "if (arr[i] < arr[curr_min_pos])",
+  upd: "curr_min_pos = i;",
+  swap_call: "swap(&arr[curr_pos], &arr[curr_min_pos]);",
+  swap_body: ["int temp = *a;", "*a = *b;", "*b = temp;"]
+}};
+LINES.py = {
+  read: "def sortArray(self",
+  read2: "def sortArray(self",
+  disp_before: "def sortArray(self",
+  disp_def: "def sortArray(self",
+  call: "self.selection_sort(len(nums), nums)",
+  disp_after: "return nums",
+  ss_def: "def selection_sort(",
+  outer: "for curr_pos in range(n):",
+  init_min: "curr_min_pos = curr_pos",
+  inner: "for i in range(curr_pos + 1, n):",
+  cmp: "if arr[i] < arr[curr_min_pos]:",
+  upd: {exact: "curr_min_pos = i"},
+  swap_call: "self.swap(arr, curr_pos, curr_min_pos)",
+  swap_body: ["temp = arr[a]", "arr[a] = arr[b]", "arr[b] = temp"]
+};
+LINES.cpp = Object.assign({}, LINES.c, {
+  read: "vector<int> sortArray(",
+  read2: "vector<int> sortArray(",
+  disp_before: "vector<int> sortArray(",
+  disp_def: "vector<int> sortArray(",
+  call: "selection_sort(nums.size(), nums);",
+  disp_after: "return nums;",
+  swap_call: "swap(arr[curr_pos], arr[curr_min_pos]);",
+  swap_body: ["int temp = a;", "a = b;", "b = temp;"]
+});
+const LANG_NAME = { py:'Python', cpp:'C++', c:'C (your code)' };
+const PRESETS = [[8, 3, 5, 1, 9, 2], [4, 2, 4, 1, 3], [1, 2, 3, 4, 5]];
+
+function resolveLines(lang){
+  const src = CODE[lang].split('\n'), map = {}, errors = [], T = LINES[lang];
+  const one = (id, s) => {
+    if (typeof s === 'string' || s.exact !== undefined){
+      const hits = [];
+      src.forEach((l, k) => { if (typeof s === 'string' ? l.includes(s) : l.trim() === s.exact) hits.push(k); });
+      if (hits.length !== 1){ errors.push(`${LANG_NAME[lang]} step "${id}": "${typeof s === 'string' ? s : s.exact}" matches ${hits.length} lines`); return undefined; }
+      return hits[0];
+    }
+    const a = map[s.after];
+    if (a === undefined){ errors.push(`step "${id}": anchor "${s.after}" not found`); return undefined; }
+    for (let k = a[0] + 1; k <= a[0] + 4 && k < src.length; k++) if (src[k].includes(s.sub)) return k;
+    errors.push(`step "${id}": "${s.sub}" not found after "${s.after}"`);
+    return undefined;
+  };
+  const ids = Object.keys(T).sort((a, b) => (T[a].after ? 1 : 0) - (T[b].after ? 1 : 0));
+  for (const id of ids){
+    const specs = Array.isArray(T[id]) ? T[id] : [T[id]];
+    const ks = specs.map(sp => one(id, sp));
+    if (ks.every(k => k !== undefined)) map[id] = ks;
+  }
+  for (const L2 of Object.keys(LINES)) for (const id of Object.keys(LINES[L2])) if (!(id in T)) errors.push(`${LANG_NAME[lang]} is missing step "${id}"`);
+  return { map, errors };
+}
+
+const LETTERS = 'abcdefghijkl';
+function labels(input){
+  const cnt = {}, seen = {};
+  input.forEach(v => { cnt[v] = (cnt[v] || 0) + 1; });
+  return input.map(v => cnt[v] > 1 ? LETTERS[(seen[v] = (seen[v] || 0) + 1) - 1] : '');
+}
+function simulate(input){
+  const n = input.length, lab = labels(input);
+  const arr = input.map((v, k) => ({v, lab: lab[k]}));
+  const T = e => e.v + (e.lab ? e.lab : '');
+  const LT = a => '[' + a.map(T).join(', ') + ']';
+  const S = [], swaps = [], rows = [];
+  let comps = 0, upds = 0, moves = 0, sortedEnd = 0;
+  const con = [{t:'ENTER NUMBER OF ELEMENTS IN ARRAY: '}, {t: String(n), in:true}, {t:'\n'}, {t:'ENTER MEMBERS OF ARRAY: '}, {t: input.join(' '), in:true}, {t:'\n'}];
+  let stdout = 'ENTER NUMBER OF ELEMENTS IN ARRAY: ENTER MEMBERS OF ARRAY: ';
+  let conLen = con.length, newFrom = 0;
+  const snap = o => S.push(Object.assign(
+    {phase:'', lines:[], note:'', vars:{}, cp:null, mp:null, i:null, cmp:null, cmpOk:null, swapped:[], row:null},
+    o, {arr:arr.map(e => Object.assign({}, e)), sortedEnd, rows:rows.map(r => Object.assign({}, r)), comps, upds, moves, con:con.slice(0, conLen), newFrom}));
+  const print = s => { con.push({t:s}); stdout += s; };
+  newFrom = 0;
+  print(input.join(' ') + ' \n'); conLen = con.length;
+  snap({phase:'Input', lines:['read','disp_before','disp_def'], note:`The input array is arr = ${LT(arr)}, with n = ${n}.`, vars:{n}});
+  newFrom = conLen;
+  rows.push({label:'start', arr:arr.map(T), min:null, sortedEnd:0, info:'–'});
+  snap({phase:'Sort', lines:['call','ss_def'], note:`Call selection_sort(n, arr) with n = ${n}.`, vars:{n}, row:0});
+  for (let cp = 0; cp < n; cp++){
+    const ph = `Pass curr_pos = ${cp}`;
+    snap({phase:ph, lines:['outer'], note: cp < n - 1
+      ? `curr_pos = ${cp}: arr[0..${cp - 1}] is final. Find the smallest value in arr[${cp}..${n - 1}] and put it at index ${cp}.`.replace('arr[0..-1] is final', 'nothing is sorted yet')
+      : `curr_pos = ${cp} = n - 1: only arr[${cp}] is left, and it must already be the largest value.`, vars:{n, curr_pos:cp}, cp});
+    let mp = cp;
+    snap({phase:ph, lines:['init_min'], note:`curr_min_pos = curr_pos = ${cp}: arr[${cp}] = ${T(arr[cp])} is the smallest so far.`, vars:{n, curr_pos:cp, curr_min_pos:mp}, cp, mp});
+    if (cp + 1 >= n) snap({phase:ph, lines:['inner'], note:`i = curr_pos+1 = ${cp + 1} is not < n = ${n}, so the inner loop does not run.`, vars:{n, curr_pos:cp, curr_min_pos:mp, i:cp + 1}, cp, mp});
+    for (let i = cp + 1; i < n; i++){
+      comps++;
+      const ok = arr[i].v < arr[mp].v;
+      snap({phase:ph, lines:['cmp','inner'], note:`i = ${i}: arr[${i}] = ${T(arr[i])} < arr[${mp}] = ${T(arr[mp])}? ${ok ? 'True: a new smallest value.' : 'False: keep curr_min_pos = ' + mp + '.'}`,
+        vars:{n, curr_pos:cp, curr_min_pos:mp, i}, cp, mp, i, cmp:i, cmpOk:ok});
+      if (ok){
+        mp = i; upds++;
+        snap({phase:ph, lines:['upd'], note:`curr_min_pos = i = ${i}: arr[${i}] = ${T(arr[i])} is the smallest so far.`, vars:{n, curr_pos:cp, curr_min_pos:mp, i}, cp, mp, i});
+      }
+    }
+    swaps.push([cp, mp, arr.map(e => e.v)]);
+    const a = arr[cp], b = arr[mp];
+    let jumped = '';
+    if (mp !== cp){
+      for (let q = cp + 1; q < mp; q++) if (arr[q].v === a.v){ jumped = ` Notice ${T(a)} jumps past ${T(arr[q])}: equal values changed order, so selection sort is not stable.`; break; }
+    }
+    [arr[cp], arr[mp]] = [arr[mp], arr[cp]];
+    if (mp !== cp) moves++;
+    sortedEnd = cp + 1;
+    rows.push({label:`curr_pos = ${cp}`, arr:arr.map(T), min:`${T(b)} at ${mp}`, ins:cp, sortedEnd:cp + 1, info: mp === cp ? 'with itself' : `${cp} ↔ ${mp}`});
+    snap({phase:ph, lines:['swap_call','swap_body'], note: mp === cp
+      ? `Swap arr[${cp}] and arr[${mp}]: the minimum is already at curr_pos, so it swaps with itself (no change). arr[0..${cp}] is final.`
+      : `Swap arr[${cp}] and arr[${mp}]: ${T(b)} moves to index ${cp} and ${T(a)} moves to index ${mp}. arr[0..${cp}] is final.${jumped}`,
+      vars:{n, curr_pos:cp, curr_min_pos:mp}, cp, mp, swapped: mp === cp ? [cp] : [cp, mp], row:rows.length - 1});
+  }
+  snap({phase:'Sort', lines:['outer'], note:`curr_pos = ${n} is not < n: the outer loop ends and selection_sort returns.`, vars:{n, curr_pos:n}, row:rows.length - 1});
+  print(arr.map(e => e.v).join(' ') + ' \n'); conLen = con.length;
+  snap({phase:'Done', lines:['disp_after','disp_def'], note:`Sorted: arr = [${arr.map(e => e.v).join(', ')}]. The C program prints it with display(n, arr); the LeetCode versions return nums.`, vars:{n}, row:rows.length - 1});
+  S.swaps = swaps; S.stdout = stdout;
+  return S;
+}
+
+/* ---------- rendering ---------- */
+const KW = {
+  py: new Set('def class return if elif else for while in not and or is None True False self import from pass break continue lambda len range int str abs min max print list dict set sorted enumerate zip'.split(' ')),
+  cpp: new Set('int long void bool char double auto const return if else for while do break continue struct class public private new delete true false nullptr using namespace std vector unordered_map map set pair string size_t cout cin endl swap'.split(' ')),
+  c: new Set('int long void char double const return if else for while do break continue struct typedef sizeof NULL static unsigned malloc calloc free printf scanf memset'.split(' '))
+};
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function highlight(src, lang){
+  let inBlock = false;
+  return src.split('\n').map(line => {
+    if (lang !== 'py' && !inBlock && line.trim().startsWith('#')) return `<span class="kw">${esc(line)}</span>`;
+    let o = '', k = 0;
+    while (k < line.length){
+      const r = line.slice(k);
+      let m;
+      if (inBlock){
+        const e = r.indexOf('*/');
+        if (e < 0){ o += `<span class="cm">${esc(r)}</span>`; k = line.length; break; }
+        o += `<span class="cm">${esc(r.slice(0, e + 2))}</span>`; k += e + 2; inBlock = false; continue;
+      }
+      if (lang === 'py' && r[0] === '#'){ o += `<span class="cm">${esc(r)}</span>`; break; }
+      if (lang !== 'py' && r.startsWith('//')){ o += `<span class="cm">${esc(r)}</span>`; break; }
+      if (lang !== 'py' && r.startsWith('/*')){ inBlock = true; o += `<span class="cm">/*</span>`; k += 2; continue; }
+      if ((m = r.match(/^("([^"\\]|\\.)*"|'([^'\\]|\\.)*')/))){ o += `<span class="str">${esc(m[0])}</span>`; k += m[0].length; continue; }
+      if ((m = r.match(/^\d+(\.\d+)?/))){ o += `<span class="num">${m[0]}</span>`; k += m[0].length; continue; }
+      if ((m = r.match(/^[A-Za-z_]\w*/))){ o += KW[lang].has(m[0]) ? `<span class="kw">${m[0]}</span>` : m[0]; k += m[0].length; continue; }
+      o += esc(r[0]); k++;
+    }
+    return o;
+  });
+}
+const vh = (e) => `${e.v}${e.lab ? `<sub>${e.lab}</sub>` : ''}`;
+const th = (t) => { const m = String(t).match(/^(-?\d+)([a-l]?)$/); return m ? `${m[1]}${m[2] ? `<sub>${m[2]}</sub>` : ''}` : esc(t); };
+
+let LANG = 'py', steps = [], cur = 0, lineMap = {}, input = PRESETS[0], $ = id => document.getElementById(id);
+
+function renderCode(){
+  $('langTag').textContent = LANG_NAME[LANG];
+  const r = resolveLines(LANG); lineMap = r.map;
+  $('lineErr').style.display = r.errors.length ? 'block' : 'none';
+  $('lineErr').textContent = r.errors.length ? 'Line mapping error: ' + r.errors.join('; ') : '';
+  $('code').innerHTML = highlight(CODE[LANG], LANG).map((h, k) => `<li data-k="${k}"><span class="ln">${k + 1}</span><span>${h || ' '}</span></li>`).join('');
+}
+function renderStats(){
+  const last = steps[steps.length - 1], n = input.length;
+  $('runstat').textContent = `On this input (n = ${n}): ${last.comps} comparisons (always n(n−1)/2 = ${n * (n - 1) / 2}), ${last.upds} updates of curr_min_pos, ${last.moves} swaps that actually moved values.`;
+}
+function render(){
+  const s = steps[cur], N = steps.length;
+  $('stepn').textContent = `Step ${cur + 1} of ${N}`;
+  $('bar').style.width = (N > 1 ? cur / (N - 1) * 100 : 100) + '%';
+  $('prev').disabled = cur === 0; $('restart').disabled = cur === 0; $('next').disabled = cur === N - 1;
+  $('phase').textContent = s.phase; $('note').textContent = s.note;
+  $('vars').innerHTML = ['n','curr_pos','curr_min_pos','i'].filter(k => k in s.vars).map(k => `<span class="chip"><b>${k}</b> = ${s.vars[k]}</span>`).join('');
+  document.querySelectorAll('#code li').forEach(li => li.className = '');
+  s.lines.forEach((id, n) => (lineMap[id] || []).forEach((k, t) => {
+    const li = document.querySelector(`#code li[data-k="${k}"]`); if (!li) return;
+    if (n === 0 && t === 0) li.classList.add('on'); else if (!li.classList.contains('on')) li.classList.add('soft');
+  }));
+  const a = s.arr, vs = a.map(e => e.v), mn = Math.min(...vs), mx = Math.max(...vs);
+  $('rangeTag').textContent = s.sortedEnd ? `sorted part [0..${s.sortedEnd - 1}]` : 'nothing sorted yet';
+  $('minbox').outerHTML = s.mp !== null
+    ? `<div id="minbox" style="display:flex;align-items:center"><span class="kb">${vh(a[s.mp])}</span><span class="kb-note">arr[curr_min_pos = ${s.mp}]</span></div>`
+    : `<div id="minbox" style="display:flex;align-items:center"><span class="kb none">none</span><span class="kb-note">not searching right now</span></div>`;
+  $('arr').innerHTML = a.map((e, k) => {
+    const c = ['cell'];
+    if (k < s.sortedEnd) c.push('sorted');
+    if (s.mp !== null && k === s.mp && !s.swapped.length) c.push('minc');
+    if (k === s.cmp) c.push('cmp');
+    if (s.swapped.includes(k)) c.push('swapped');
+    const h = mx === mn ? 60 : 18 + (e.v - mn) / (mx - mn) * 82;
+    const p = [];
+    if (s.cp !== null && k === s.cp) p.push('<span class="ptr">curr_pos</span>');
+    if (s.mp !== null && k === s.mp) p.push('<span class="ptr pp">min</span>');
+    if (s.i !== null && k === s.i) p.push('<span class="ptr pj">i</span>');
+    return `<div class="${c.join(' ')}"><div class="bw"><span class="val">${vh(e)}</span><div class="bar" style="height:${h}%"></div></div><span class="idx">${k}</span><div class="ptrs">${p.join('')}</div></div>`;
+  }).join('');
+  $('passes').innerHTML = '<tr><th>pass</th><th>minimum</th><th>swap</th><th>arr after the pass</th></tr>' + s.rows.map((r, x) =>
+    `<tr${x === s.row ? ' class="now"' : ''}><td>${r.label}</td><td>${r.min === null ? '–' : th(r.min.split(' at ')[0]) + ' at ' + r.min.split(' at ')[1]}</td><td>${r.info}</td><td>${r.arr.map((t, k) => `<span class="pc2${k === r.ins ? ' ins' : (k < r.sortedEnd ? ' s' : '')}">${th(t)}</span>`).join('')}</td></tr>`).join('');
+  if (LANG !== 'c'){
+    $('outTitle').innerHTML = 'Result <span class="tag">return value</span>';
+    $('console').innerHTML = s.phase === 'Done' ? `sortArray(nums) returns [${s.arr.map(e => e.v).join(', ')}]` : '<span class="in">sortArray(nums) has not returned yet</span>';
+    return;
+  }
+  $('outTitle').innerHTML = 'Console <span class="tag">what the program prints</span>';
+  $('console').innerHTML = s.con.map((c, x) => `<span class="${[c.in ? 'in' : '', x >= s.newFrom && cur > 0 ? 'new' : ''].join(' ').trim()}">${esc(c.t)}</span>`).join('');
+}
+function load(inp){ input = inp; steps = simulate(inp); cur = 0; render(); renderStats(); }
+function go(d){ const n = cur + d; if (n >= 0 && n < steps.length){ cur = n; render(); } }
+
+function validate(txt){
+  let v;
+  try { v = JSON.parse(txt); } catch (e){ return {err:'That is not valid JSON. Example: [5, 1, 4, 2]'}; }
+  if (!Array.isArray(v)) return {err:'Enter a JSON array, e.g. [5, 1, 4, 2].'};
+  if (v.length < 1) return {err:'The array needs at least one number.'};
+  if (v.length > 12) return {err:`${v.length} items is too many to draw readably; use at most 12.`};
+  for (const x of v){
+    if (typeof x !== 'number' || !Number.isInteger(x)) return {err:`${JSON.stringify(x)} is not an integer.`};
+    if (Math.abs(x) > 999) return {err:`${x} is out of range; keep values between -999 and 999.`};
+  }
+  return {val:v};
+}
+function setTheme(t){ document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem(THEME_KEY, t); } catch (e){} }
+const THEME_KEY = 'sel-stepper-theme';
+
+function init(){
+  try { const l = localStorage.getItem(THEME_KEY + '-lang'); if (l && CODE[l]) LANG = l; } catch (e){}
+  $('lang').value = LANG;
+  $('lang').onchange = e => {
+    LANG = e.target.value;
+    try { localStorage.setItem(THEME_KEY + '-lang', LANG); } catch (err){}
+    renderCode(); render();
+  };
+  try { const t = localStorage.getItem(THEME_KEY); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e){}
+  renderCode();
+  load(PRESETS[0]);
+  $('next').onclick = () => go(1); $('prev').onclick = () => go(-1);
+  $('restart').onclick = () => { cur = 0; render(); };
+  $('ex').onchange = e => {
+    const v = e.target.value;
+    $('custom').classList.toggle('show', v === 'own');
+    if (v !== 'own'){ $('ownErr').textContent = ''; load(PRESETS[+v]); }
+  };
+  $('runOwn').onclick = () => { const r = validate($('ownIn').value); if (r.err){ $('ownErr').textContent = r.err; return; } $('ownErr').textContent = ''; load(r.val); };
+  $('theme').onclick = () => {
+    const at = document.documentElement.getAttribute('data-theme');
+    const dark = at ? at === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    setTheme(dark ? 'light' : 'dark');
+  };
+  document.addEventListener('keydown', e => {
+    const tg = e.target && e.target.tagName;
+    if (tg === 'TEXTAREA' || tg === 'SELECT' || tg === 'INPUT') return;
+    if (e.key === 'ArrowRight'){ go(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft'){ go(-1); e.preventDefault(); }
+  });
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

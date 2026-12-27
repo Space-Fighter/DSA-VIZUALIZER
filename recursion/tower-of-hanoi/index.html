@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tower of Hanoi Visualizer</title>
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --panel: #ffffff;
+    --border: #e0ddd4;
+    --border-strong: #c9c5b8;
+    --text-primary: #24231f;
+    --text-secondary: #6b6a63;
+    --accent: #3c3489;
+    --accent-bg: #eeedfe;
+    --disk1: #d85a30;
+    --disk2: #1d9e75;
+    --disk3: #378ade;
+    --disk4: #d4537e;
+    --disk5: #ba7517;
+    --disk6: #639922;
+    --disk7: #993c1d;
+    --radius: 8px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1b19;
+      --panel: #242320;
+      --border: #3a382f;
+      --border-strong: #4d4a3d;
+      --text-primary: #f1efe8;
+      --text-secondary: #b4b2a9;
+      --accent: #a29bf0;
+      --accent-bg: #2c2860;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1b19;
+    --panel: #242320;
+    --border: #3a382f;
+    --border-strong: #4d4a3d;
+    --text-primary: #f1efe8;
+    --text-secondary: #b4b2a9;
+    --accent: #a29bf0;
+    --accent-bg: #2c2860;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .app {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 24px 20px 40px;
+  }
+  h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin: 0 0 24px;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  /* Visualization side */
+  #stage-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 260px;
+  }
+  svg { width: 100%; height: auto; max-width: 480px; overflow: visible; }
+  .rod-label {
+    font-size: 15px;
+    font-weight: 600;
+    fill: var(--text-secondary);
+  }
+  .base { fill: var(--border-strong); }
+  .rod { fill: var(--border-strong); }
+  .disk-text {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #ffffff;
+    text-anchor: middle;
+    dominant-baseline: middle;
+  }
+  .move-banner {
+    text-align: center;
+    font-size: 14px;
+    color: var(--text-primary);
+    background: var(--accent-bg);
+    border-radius: var(--radius);
+    padding: 8px 12px;
+    margin-top: 14px;
+    min-height: 18px;
+  }
+  /* Controls side */
+  .control-group { margin-bottom: 20px; }
+  .control-group:last-child { margin-bottom: 0; }
+  .control-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .disk-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+  }
+  .disk-count {
+    font-size: 15px;
+    font-weight: 600;
+    min-width: 18px;
+    text-align: center;
+  }
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 9px 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.05s ease;
+  }
+  button:hover { background: var(--bg); }
+  button:active { transform: scale(0.97); }
+  button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+  button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+    flex: 1;
+  }
+  button.primary:hover { opacity: 0.92; }
+  .step-counter {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+  .step-counter strong { color: var(--text-primary); }
+  .logic-box {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+  .logic-box .step-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .logic-list {
+    margin: 0;
+    padding-left: 18px;
+  }
+  .logic-list li {
+    margin-bottom: 4px;
+  }
+  .logic-list li.active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 16px 0;
+  }
+  code {
+    font-family: "SF Mono", Consolas, monospace;
+    background: var(--bg);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+  .code-panel {
+    margin-top: 20px;
+  }
+  .code-panel-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+  }
+  pre.code-block {
+    margin: 0;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 0;
+    overflow-x: auto;
+    font-family: "SF Mono", Consolas, "Courier New", monospace;
+    font-size: 13px;
+    line-height: 1.65;
+  }
+  .code-line {
+    display: block;
+    padding: 1px 16px;
+    white-space: pre;
+    border-left: 3px solid transparent;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .code-line.hl {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+    color: var(--text-primary);
+  }
+  .code-line .kw { color: #d4537e; font-weight: 600; }
+  .code-line .cm { color: var(--text-secondary); font-style: italic; }
+  .code-line .fn { color: var(--accent); }
+  .code-line .st { color: #1d9e75; }
+</style>
+</head>
+<body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<div class="app">
+  <h1>Tower of Hanoi</h1>
+  <p class="subtitle">Recursive solution, visualized step by step</p>
+
+  <div class="layout">
+    <!-- LEFT: Visualization -->
+    <div class="panel">
+      <div id="stage-wrap">
+        <svg id="stage" viewBox="0 0 480 280"></svg>
+      </div>
+      <div class="move-banner" id="moveBanner">Press "Start" to generate the move sequence</div>
+    </div>
+
+    <!-- RIGHT: Controls -->
+    <div class="panel">
+      <div class="control-group">
+        <span class="control-label">Number of disks</span>
+        <div class="disk-row">
+          <input type="range" id="diskSlider" min="1" max="7" value="3" step="1">
+          <span class="disk-count" id="diskCount">3</span>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Playback</span>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button id="btnPrev">&larr; Prev</button>
+          <button id="btnPlay" class="primary">Play</button>
+          <button id="btnNext">Next &rarr;</button>
+        </div>
+        <button id="btnReset" style="width:100%;">Reset</button>
+      </div>
+
+      <hr class="divider">
+
+      <div class="control-group">
+        <span class="control-label">Step</span>
+        <div class="step-counter">Move <strong id="stepNow">0</strong> of <strong id="stepTotal">0</strong></div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Logic</span>
+        <div class="logic-box">
+          <div class="step-title">Recursive rule for n disks</div>
+          <ol class="logic-list" id="logicList">
+            <li id="logic1">Move top n&minus;1 disks: source &rarr; auxiliary</li>
+            <li id="logic2">Move disk n: source &rarr; destination</li>
+            <li id="logic3">Move n&minus;1 disks: auxiliary &rarr; destination</li>
+          </ol>
+          <div style="margin-top:8px;">Total moves = <code id="totalMovesFormula">2^3 &minus; 1 = 7</code></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel code-panel">
+    <div class="code-panel-title">Code &mdash; highlighted line shows what just executed</div>
+    <pre class="code-block" id="codeBlock"></pre>
+  </div>
+</div>
+
+<script>
+(function() {
+  var svg = document.getElementById('stage');
+  var diskSlider = document.getElementById('diskSlider');
+  var diskCount = document.getElementById('diskCount');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var btnPlay = document.getElementById('btnPlay');
+  var btnReset = document.getElementById('btnReset');
+  var moveBanner = document.getElementById('moveBanner');
+  var stepNow = document.getElementById('stepNow');
+  var stepTotal = document.getElementById('stepTotal');
+  var totalMovesFormula = document.getElementById('totalMovesFormula');
+  var logic1 = document.getElementById('logic1');
+  var logic2 = document.getElementById('logic2');
+  var logic3 = document.getElementById('logic3');
+
+  var diskColors = ['#d85a30','#1d9e75','#378ade','#d4537e','#ba7517','#639922','#993c1d'];
+  var rodX = [100, 240, 380];
+  var rodLabels = ['A (Source)', 'B (Auxiliary)', 'C (Destination)'];
+  var baseY = 230;
+  var rodTopY = 60;
+
+  var n = 3;
+  var moves = [];       // list of {disk, from, to}
+  var states = [];      // list of rod arrays after each move, states[0] = initial
+  var step = 0;
+  var playing = null;
+
+  var codeBlock = document.getElementById('codeBlock');
+  var codeLines = [
+    { n: 1,  html: '<span class="kw">def</span> <span class="fn">tower_of_hanoi</span>(n, source, auxiliary, destination):' },
+    { n: 2,  html: '    <span class="cm"># Base case: only 1 disk, move it directly</span>' },
+    { n: 3,  html: '    <span class="kw">if</span> n == 1:' },
+    { n: 4,  html: '        print(<span class="st">f"Move disk 1 from {source} to {destination}"</span>)' },
+    { n: 5,  html: '        <span class="kw">return</span>' },
+    { n: 6,  html: '' },
+    { n: 7,  html: '    <span class="cm"># Step 1: Move top n-1 disks source &rarr; auxiliary</span>' },
+    { n: 8,  html: '    <span class="fn">tower_of_hanoi</span>(n - 1, source, destination, auxiliary)' },
+    { n: 9,  html: '' },
+    { n: 10, html: '    <span class="cm"># Step 2: Move the nth (largest) disk source &rarr; destination</span>' },
+    { n: 11, html: '    print(<span class="st">f"Move disk {n} from {source} to {destination}"</span>)' },
+    { n: 12, html: '' },
+    { n: 13, html: '    <span class="cm"># Step 3: Move n-1 disks auxiliary &rarr; destination</span>' },
+    { n: 14, html: '    <span class="fn">tower_of_hanoi</span>(n - 1, auxiliary, source, destination)' },
+    { n: 15, html: '' },
+    { n: 16, html: '<span class="cm"># Driver code</span>' },
+    { n: 17, html: 'n = <span class="kw">int</span>(input(<span class="st">"Enter number of disks: "</span>))' },
+    { n: 18, html: '<span class="fn">tower_of_hanoi</span>(n, <span class="st">\'A\'</span>, <span class="st">\'B\'</span>, <span class="st">\'C\'</span>)' },
+    { n: 19, html: 'print(<span class="st">f"Total moves = {2**n - 1}"</span>)' }
+  ];
+
+  function renderCode() {
+    codeBlock.innerHTML = '';
+    codeLines.forEach(function(line) {
+      var span = document.createElement('span');
+      span.className = 'code-line';
+      span.id = 'code-line-' + line.n;
+      span.innerHTML = line.html.length ? line.html : '&nbsp;';
+      codeBlock.appendChild(span);
+    });
+  }
+
+  function clearHighlights() {
+    codeLines.forEach(function(line) {
+      var el = document.getElementById('code-line-' + line.n);
+      if (el) el.classList.remove('hl');
+    });
+  }
+
+  function highlightLines(nums) {
+    clearHighlights();
+    nums.forEach(function(num) {
+      var el = document.getElementById('code-line-' + num);
+      if (el) el.classList.add('hl');
+    });
+    if (nums.length) {
+      var first = document.getElementById('code-line-' + nums[0]);
+      if (first) first.scrollIntoView({ block: 'nearest' });
+    }
+  }
+
+  function updateCodeHighlight() {
+    if (step === 0) {
+      highlightLines([17, 18]);
+      return;
+    }
+    if (step === moves.length) {
+      highlightLines([19]);
+      return;
+    }
+    var m = moves[step - 1];
+    var isFirstHalf = step <= Math.floor(moves.length / 2);
+    var lines = [];
+    if (m.disk === 1) {
+      lines = [3, 4, 5];
+    } else {
+      lines = [10, 11];
+    }
+    if (m.disk !== n) {
+      lines = lines.concat(isFirstHalf ? [7, 8] : [13, 14]);
+    }
+    highlightLines(lines);
+  }
+
+  function generateMoves(n) {
+    var seq = [];
+    function hanoi(k, src, aux, dst) {
+      if (k === 0) return;
+      hanoi(k - 1, src, dst, aux);
+      seq.push({ disk: k, from: src, to: dst });
+      hanoi(k - 1, aux, src, dst);
+    }
+    hanoi(n, 0, 1, 2);
+    return seq;
+  }
+
+  function computeStates(n, moveList) {
+    var rods = [[], [], []];
+    for (var i = n; i >= 1; i--) rods[0].push(i);
+    var snapshots = [cloneRods(rods)];
+    moveList.forEach(function(m) {
+      var idx = m.from;
+      var disk = rods[idx].pop();
+      rods[m.to].push(disk);
+      snapshots.push(cloneRods(rods));
+    });
+    return snapshots;
+  }
+
+  function cloneRods(rods) {
+    return rods.map(function(r) { return r.slice(); });
+  }
+
+  function diskWidth(d) {
+    return 26 + d * 16;
+  }
+
+  function svgEl(tag, attrs) {
+    var el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (var k in attrs) el.setAttribute(k, attrs[k]);
+    return el;
+  }
+
+  function render() {
+    svg.innerHTML = '';
+    // base
+    svg.appendChild(svgEl('rect', { x: 40, y: baseY, width: 400, height: 10, rx: 3, class: 'base' }));
+    // rods + labels
+    for (var r = 0; r < 3; r++) {
+      svg.appendChild(svgEl('rect', {
+        x: rodX[r] - 4, y: rodTopY, width: 8, height: baseY - rodTopY, rx: 3, class: 'rod'
+      }));
+      var label = svgEl('text', {
+        x: rodX[r], y: baseY + 30, class: 'rod-label', 'text-anchor': 'middle'
+      });
+      label.textContent = rodLabels[r];
+      svg.appendChild(label);
+    }
+
+    var currentState = states[step];
+    var diskHeight = 20;
+    currentState.forEach(function(rodDisks, rodIdx) {
+      rodDisks.forEach(function(disk, i) {
+        var w = diskWidth(disk);
+        var x = rodX[rodIdx] - w / 2;
+        var y = baseY - (i + 1) * (diskHeight + 3);
+        var g = svgEl('g', {});
+        var rect = svgEl('rect', {
+          x: x, y: y, width: w, height: diskHeight, rx: 5,
+          fill: diskColors[(disk - 1) % diskColors.length]
+        });
+        var text = svgEl('text', { x: rodX[rodIdx], y: y + diskHeight / 2 + 1, class: 'disk-text' });
+        text.textContent = disk;
+        g.appendChild(rect);
+        g.appendChild(text);
+        svg.appendChild(g);
+      });
+    });
+  }
+
+  function updateBanner() {
+    if (step === 0) {
+      moveBanner.textContent = 'Initial state \u2014 all disks on source rod A';
+      logic1.classList.remove('active');
+      logic2.classList.remove('active');
+      logic3.classList.remove('active');
+    } else {
+      var m = moves[step - 1];
+      var rodChar = ['A', 'B', 'C'];
+      moveBanner.textContent = 'Move disk ' + m.disk + ' from ' + rodChar[m.from] + ' to ' + rodChar[m.to];
+      // highlight logic step heuristically: if disk === n it's the "middle" move type conceptually,
+      // otherwise alternate between phase 1 / phase 3 based on position in sequence
+      logic1.classList.remove('active');
+      logic2.classList.remove('active');
+      logic3.classList.remove('active');
+      if (m.disk === n) {
+        logic2.classList.add('active');
+      } else if (step <= Math.floor(moves.length / 2)) {
+        logic1.classList.add('active');
+      } else {
+        logic3.classList.add('active');
+      }
+    }
+    stepNow.textContent = step;
+    stepTotal.textContent = moves.length;
+  }
+
+  function goto(s) {
+    step = Math.max(0, Math.min(moves.length, s));
+    render();
+    updateBanner();
+    updateCodeHighlight();
+    btnPrev.disabled = step === 0;
+    btnNext.disabled = step === moves.length;
+  }
+
+  function rebuild() {
+    n = parseInt(diskSlider.value, 10);
+    diskCount.textContent = n;
+    moves = generateMoves(n);
+    states = computeStates(n, moves);
+    step = 0;
+    totalMovesFormula.textContent = '2^' + n + ' \u2212 1 = ' + moves.length;
+    stopPlay();
+    goto(0);
+  }
+
+  function stopPlay() {
+    if (playing) {
+      clearInterval(playing);
+      playing = null;
+      btnPlay.textContent = 'Play';
+    }
+  }
+
+  diskSlider.addEventListener('input', rebuild);
+  btnReset.addEventListener('click', rebuild);
+  btnNext.addEventListener('click', function() { stopPlay(); goto(step + 1); });
+  btnPrev.addEventListener('click', function() { stopPlay(); goto(step - 1); });
+  btnPlay.addEventListener('click', function() {
+    if (playing) { stopPlay(); return; }
+    if (step >= moves.length) goto(0);
+    btnPlay.textContent = 'Pause';
+    playing = setInterval(function() {
+      if (step >= moves.length) { stopPlay(); return; }
+      goto(step + 1);
+    }, 700);
+  });
+
+  renderCode();
+  rebuild();
+})();
+</script>
+</body>
+</html>

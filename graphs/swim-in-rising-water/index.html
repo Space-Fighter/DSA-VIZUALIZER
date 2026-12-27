@@ -1,0 +1,400 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>Swim in Rising Water</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: controls on top, then a side view (water against the best path) beside a top view (grid flooding). */
+:root {
+  --bg: #f2f6f7;
+  --surface: #ffffff;
+  --fg: #12262e;
+  --muted: #587079;
+  --line: #cbd6da;
+  --land: #d6dde0;
+  --water: #2f8fc6;
+  --water-soft: #bcdcee;
+  --water-deep: #1b6a9a;
+  --on-water: #ffffff;
+  --accent: #e0560f;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1a1f; --surface: #14262d; --fg: #e4eff3; --muted: #8fa9b3; --line: #2a4049;
+    --land: #2c3f47; --water: #3a9fd6; --water-soft: #1f4a62; --water-deep: #7cc6ec; --on-water: #08171d; --accent: #ff8a4c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1a1f; --surface: #14262d; --fg: #e4eff3; --muted: #8fa9b3; --line: #2a4049;
+  --land: #2c3f47; --water: #3a9fd6; --water-soft: #1f4a62; --water-deep: #7cc6ec; --on-water: #08171d; --accent: #ff8a4c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--display); font-size: 15px; line-height: 1.5;
+  padding-block: 24px 40px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+h1 { font-size: 30px; line-height: 1.1; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+.sub { margin: 6px 0 0; color: var(--muted); max-width: 62ch; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 14px; color: var(--fg); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--water-deep); border-color: var(--water-deep); color: var(--bg); }
+.chip:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.control {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 16px; display: grid; gap: 14px; grid-template-columns: auto 1fr; align-items: center;
+}
+.tbig { font-size: 44px; line-height: 1; font-weight: 700; min-width: 3.4ch; }
+.tbig small { display: block; font-size: 12px; font-weight: 500; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; font-family: var(--display); }
+.slider-row { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+input[type=range] { width: 100%; accent-color: var(--water-deep); }
+.btns { display: flex; flex-wrap: wrap; gap: 8px; }
+button.act {
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--fg); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; cursor: pointer;
+}
+button.act.primary { background: var(--water-deep); color: var(--bg); border-color: var(--water-deep); }
+.unit { font-size: 20px; font-weight: 500; color: var(--muted); }
+.tl-wrap { grid-column: 1 / -1; min-width: 0; }
+.tl-title { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.tl-title span { text-transform: none; letter-spacing: 0; }
+.tl { display: flex; gap: 2px; }
+.tk { flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; font-family: var(--mono); color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.tk .add { font-size: 11px; height: 14px; line-height: 14px; color: var(--water-deep); }
+.tk .blk { width: 100%; height: 12px; border-radius: 3px; background: var(--land); transition: background 0.2s; }
+.tk.past .blk { background: var(--water); }
+.tk.now .blk { background: var(--accent); }
+.tk .sec { font-size: 11px; height: 14px; line-height: 14px; }
+.tk.now .sec { color: var(--accent); font-weight: 500; }
+.tk.goal .blk { box-shadow: inset 0 -3px 0 var(--fg); }
+.chk { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); cursor: pointer; }
+.status { grid-column: 1 / -1; margin: 0; padding-top: 12px; border-top: 1px solid var(--line); min-height: 3em; }
+.status b { color: var(--accent); }
+.panels { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 14px 12px; min-width: 0; margin: 0; }
+.panel h2 { font-size: 13px; margin: 0 0 8px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.panel svg { display: block; width: 100%; height: auto; margin: 0 auto; }
+.panel p.cap { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; border: 1px solid var(--line); }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 0; }
+.rule code { font-family: var(--mono); font-size: 13px; background: var(--bg); padding: 1px 6px; border-radius: 4px; }
+/* svg */
+.bar { fill: var(--land); stroke: none; transition: stroke 0.2s; }
+.bar.open { stroke: var(--water-deep); stroke-width: 2; }
+.bar.peak { stroke: var(--accent); stroke-dasharray: 4 3; stroke-width: 2; }
+.bar.peak.open { stroke-dasharray: none; }
+.wlevel { fill: var(--water); opacity: 0.5; transition: y 0.25s, height 0.25s; }
+.wline { stroke: var(--water-deep); stroke-width: 2; transition: y1 0.25s, y2 0.25s; }
+.svgtxt { fill: var(--muted); font-family: var(--mono); font-size: 13px; }
+.svgtxt.num { fill: var(--fg); text-anchor: middle; }
+.svgtxt.num.open { fill: var(--water-deep); font-weight: 500; }
+.svgtxt.lbl { fill: var(--water-deep); font-weight: 500; }
+.cell { fill: var(--land); transition: fill 0.25s; }
+.cell.wet { fill: var(--water-soft); }
+.cell.linked { fill: var(--water); }
+.cnum { fill: var(--fg); font-family: var(--mono); font-size: 17px; paint-order: stroke; stroke: var(--surface); stroke-width: 0; text-anchor: middle; dominant-baseline: central; transition: fill 0.25s; }
+.cnum.linked { fill: var(--on-water); }
+.tag { fill: var(--fg); font-family: var(--mono); font-size: 11px; font-weight: 500; }
+.tag.linked { fill: var(--on-water); }
+.route { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity 0.3s; }
+.route.show { opacity: 1; }
+@media (max-width: 720px) {
+  .panels { grid-template-columns: minmax(0, 1fr); }
+  .control { grid-template-columns: 1fr; }
+  h1 { font-size: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <header>
+    <h1>Swim in Rising Water</h1>
+    <p class="sub">Rain raises the water by 1 unit every second, so the water level and the seconds passed are the same number. Elevations never change. A cell opens once the water level reaches its elevation.</p>
+  </header>
+
+  <div class="presets" id="presets" role="group" aria-label="Example grids"></div>
+
+  <section class="control" aria-label="Water level">
+    <div class="tbig mono"><small>Seconds passed = water level</small><span id="tval">0</span><span class="unit"> s</span></div>
+    <div class="slider-row">
+      <input type="range" id="slider" min="0" max="6" step="1" value="0" aria-label="Water level">
+      <div class="btns">
+        <button class="act primary" id="play" type="button">Play</button>
+        <button class="act" id="next" type="button">Next elevation</button>
+        <button class="act" id="reset" type="button">Reset</button>
+        <label class="chk"><input type="checkbox" id="eff"> Show surface height</label>
+      </div>
+    </div>
+    <div class="tl-wrap">
+      <div class="tl-title">Timeline in seconds <span>(+n = cells that open at that second)</span></div>
+      <div class="tl" id="tl" role="group" aria-label="Timeline"></div>
+    </div>
+    <p class="status" id="status" aria-live="polite"></p>
+  </section>
+
+  <div class="panels">
+    <figure class="panel">
+      <h2>Side view</h2>
+      <svg id="side" role="img" aria-label="Bars for the cells on the best path with the water line"></svg>
+      <p class="cap">Cells along the best path, in order. The water line is the water level. The path is only usable once the water covers its tallest bar.</p>
+    </figure>
+    <figure class="panel">
+      <h2>Top view</h2>
+      <svg id="top" role="img" aria-label="Grid of cells flooding as the water level rises"></svg>
+      <p class="cap" id="topcap"></p>
+    </figure>
+  </div>
+
+  <div class="legend" aria-label="Legend">
+    <span><i style="background:var(--land)"></i>Dry (elevation above the water level)</span>
+    <span><i style="background:var(--water-soft)"></i>Under water, cut off from the start</span>
+    <span><i style="background:var(--water)"></i>Under water, reachable from the start</span>
+    <span><i style="background:var(--accent)"></i>Best path</span>
+  </div>
+
+  <p class="rule">You can step between two neighbouring cells when <code>water level &ge; elevation of both</code>. Swimming takes no time, so the answer is the smallest water level (equal to the seconds passed) at which the start and end cells are connected by open cells. That equals the lowest possible "tallest cell on the path".</p>
+</main>
+
+<script>
+(function () {
+  var PRESETS = [
+    { id: 'abc', label: 'a, b, c', grid: [[2, 4, 6]], note: 'Your example: a = 2, b = 4, c = 6.' },
+    { id: 'two', label: '2 × 2', grid: [[0, 2], [1, 3]], note: 'LeetCode example 1.' },
+    { id: 'detour', label: 'Detour', grid: [[0, 9, 9], [1, 2, 9], [9, 3, 4]], note: 'The straight route hits 9. The detour never goes above 4.' },
+    { id: 'five', label: '5 × 5', grid: [[0, 1, 2, 3, 4], [24, 23, 22, 21, 5], [12, 13, 14, 15, 16], [11, 17, 18, 19, 20], [10, 9, 8, 7, 6]], note: 'LeetCode example 2. The ring around the edge forces a high point.' }
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  var S = null, timer = null;
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, attrs, parent) {
+    var e = document.createElementNS(NS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  // Dijkstra with max instead of +. Returns the answer and one best path.
+  function solve(g) {
+    var R = g.length, C = g[0].length, N = R * C;
+    var best = new Array(N).fill(Infinity), done = new Array(N).fill(false), par = new Array(N).fill(-1);
+    best[0] = g[0][0];
+    for (var step = 0; step < N; step++) {
+      var u = -1;
+      for (var i = 0; i < N; i++) if (!done[i] && (u < 0 || best[i] < best[u])) u = i;
+      if (u < 0) break;
+      done[u] = true;
+      var r = Math.floor(u / C), c = u % C;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var nr = r + d[0], nc = c + d[1];
+        if (nr < 0 || nc < 0 || nr >= R || nc >= C) return;
+        var v = nr * C + nc, cost = Math.max(best[u], g[nr][nc]);
+        if (!done[v] && cost < best[v]) { best[v] = cost; par[v] = u; }
+      });
+    }
+    var path = [], cur = N - 1;
+    while (cur !== -1) { path.push(cur); cur = par[cur]; }
+    path.reverse();
+    return { ans: best[N - 1], path: path };
+  }
+
+  function reachable(g, t) {
+    var R = g.length, C = g[0].length, seen = {};
+    if (g[0][0] > t) return seen;
+    var q = [0]; seen[0] = true;
+    while (q.length) {
+      var u = q.shift(), r = Math.floor(u / C), c = u % C;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) {
+        var nr = r + d[0], nc = c + d[1];
+        if (nr < 0 || nc < 0 || nr >= R || nc >= C) return;
+        var v = nr * C + nc;
+        if (!seen[v] && g[nr][nc] <= t) { seen[v] = true; q.push(v); }
+      });
+    }
+    return seen;
+  }
+
+  function load(p) {
+    stop();
+    var g = p.grid, R = g.length, C = g[0].length;
+    var sol = solve(g), maxE = 0;
+    g.forEach(function (row) { row.forEach(function (v) { if (v > maxE) maxE = v; }); });
+    S = { p: p, g: g, R: R, C: C, ans: sol.ans, path: sol.path, maxE: maxE, t: 0, cells: [], bars: [] };
+    $('slider').max = maxE; $('slider').value = 0;
+    buildTop(); buildSide(); buildTimeline();
+    document.querySelectorAll('#presets .chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === p.id ? 'true' : 'false'); });
+    S.note = p.note; $('topcap').textContent = p.note + ' S = start, E = end.';
+    render();
+  }
+
+  function buildTimeline() {
+    var tl = $('tl'); tl.innerHTML = ''; S.tk = [];
+    var cnt = {}, lab = S.maxE > 12 ? 5 : 1;
+    S.g.forEach(function (row) { row.forEach(function (v) { cnt[v] = (cnt[v] || 0) + 1; }); });
+    for (var i = 0; i <= S.maxE; i++) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'tk'; b.setAttribute('aria-label', 'Go to second ' + i);
+      var showLab = (i % lab === 0) || i === S.ans;
+      b.innerHTML = '<span class="add">' + (cnt[i] ? '+' + cnt[i] : '') + '</span><span class="blk"></span><span class="sec">' + (showLab ? i : '') + '</span>';
+      (function (n) { b.addEventListener('click', function () { stop(); setT(n); }); })(i);
+      tl.appendChild(b); S.tk.push(b);
+    }
+  }
+
+  function buildTop() {
+    var svg = $('top'), size = 56, gap = 4, W = S.C * (size + gap) + gap, H = S.R * (size + gap) + gap;
+    svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.style.maxWidth = Math.min(W * 1.2, 380) + 'px';
+    var pts = [], r, c;
+    for (r = 0; r < S.R; r++) for (c = 0; c < S.C; c++) {
+      var x = gap + c * (size + gap), y = gap + r * (size + gap);
+      S.cells[r * S.C + c] = { rect: el('rect', { x: x, y: y, width: size, height: size, rx: 6, 'class': 'cell' }, svg) };
+    }
+    S.path.forEach(function (i) {
+      var rr = Math.floor(i / S.C), cc = i % S.C;
+      pts.push((gap + cc * (size + gap) + size / 2) + ',' + (gap + rr * (size + gap) + size / 2));
+    });
+    S.route = el('polyline', { points: pts.join(' '), 'class': 'route' }, svg);
+    for (r = 0; r < S.R; r++) for (c = 0; c < S.C; c++) {
+      var x2 = gap + c * (size + gap), y2 = gap + r * (size + gap), idx = r * S.C + c;
+      var txt = el('text', { x: x2 + size / 2, y: y2 + size / 2 + 2, 'class': 'cnum' }, svg);
+      txt.textContent = S.g[r][c];
+      S.cells[idx].txt = txt;
+      S.cells[idx].tag = null;
+      if (idx === 0 || idx === S.R * S.C - 1) {
+        var tag = el('text', { x: x2 + 5, y: y2 + 14, 'class': 'tag' }, svg);
+        tag.textContent = idx === 0 ? 'S' : 'E';
+        S.cells[idx].tag = tag;
+      }
+    }
+  }
+
+  function buildSide() {
+    var svg = $('side'), n = S.path.length, step = 38, left = 50, top = 28, base = 190;
+    var W = left + n * step + 8, H = base + 26;
+    svg.innerHTML = '';
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    S.sc = (base - top) / S.maxE; S.base = base; S.left = left; S.W = W;
+    var peakIdx = 0, peakVal = -1;
+    S.path.forEach(function (cellIdx, i) {
+      var v = S.g[Math.floor(cellIdx / S.C)][cellIdx % S.C];
+      if (v > peakVal) { peakVal = v; peakIdx = i; }
+    });
+    el('line', { x1: left - 6, x2: W - 4, y1: base, y2: base, stroke: 'var(--line)', 'stroke-width': 1 }, svg);
+    S.path.forEach(function (cellIdx, i) {
+      var v = S.g[Math.floor(cellIdx / S.C)][cellIdx % S.C];
+      var h = Math.max(v * S.sc, 3), x = left + i * step + 3;
+      var bar = el('rect', { x: x, y: base - h, width: 30, height: h, rx: 3, 'class': 'bar' + (i === peakIdx ? ' peak' : '') }, svg);
+      var lab = el('text', { x: x + 15, y: base - h - 6, 'class': 'svgtxt num' }, svg);
+      lab.textContent = v;
+      var nm = el('text', { x: x + 15, y: base + 17, 'class': 'svgtxt num' }, svg);
+      nm.textContent = i === 0 ? 'S' : (i === n - 1 ? 'E' : '');
+      S.bars[i] = { bar: bar, lab: lab, v: v };
+    });
+    S.ticks = [];
+    var tstep = S.maxE <= 8 ? 1 : (S.maxE <= 16 ? 2 : 4);
+    for (var k = tstep; k <= S.maxE; k += tstep) {
+      var ty = base - k * S.sc;
+      el('line', { x1: left - 6, x2: W - 4, y1: ty, y2: ty, stroke: 'var(--line)', 'stroke-width': 1, 'stroke-dasharray': '2 4' }, svg);
+      var tl = el('text', { x: left - 10, y: ty + 4, 'class': 'svgtxt', 'text-anchor': 'end' }, svg);
+      tl.textContent = k + 's';
+      S.ticks.push({ y: ty, t: tl });
+    }
+    S.wr = el('rect', { x: left - 6, y: base, width: W - left + 2, height: 0, 'class': 'wlevel' }, svg);
+    S.wl = el('line', { x1: left - 6, x2: W - 4, y1: base, y2: base, 'class': 'wline' }, svg);
+    S.wt = el('text', { x: 2, y: base - 6, 'class': 'svgtxt lbl' }, svg);
+  }
+
+  function render() {
+    var t = S.t, g = S.g, N = S.R * S.C;
+    $('tval').textContent = t; $('slider').value = t;
+    var reach = reachable(g, t), open = 0, linked = 0;
+    for (var i = 0; i < N; i++) {
+      var v = g[Math.floor(i / S.C)][i % S.C];
+      var cls = 'cell' + (v <= t ? (reach[i] ? ' linked' : ' wet') : '');
+      S.cells[i].rect.setAttribute('class', cls);
+      S.cells[i].txt.setAttribute('class', 'cnum' + (reach[i] ? ' linked' : ''));
+      if (S.cells[i].tag) S.cells[i].tag.setAttribute('class', 'tag' + (reach[i] ? ' linked' : ''));
+      S.cells[i].txt.textContent = $('eff').checked ? Math.max(v, t) : v;
+      if (v <= t) open++;
+      if (reach[i]) linked++;
+    }
+    var done = !!reach[N - 1];
+    S.route.setAttribute('class', 'route' + (t >= S.ans ? ' show' : ''));
+    S.bars.forEach(function (b) {
+      var isOpen = b.v <= t;
+      var base = b.bar.getAttribute('class').replace(' open', '');
+      b.bar.setAttribute('class', base + (isOpen ? ' open' : ''));
+      b.lab.setAttribute('class', 'svgtxt num' + (isOpen ? ' open' : ''));
+    });
+    var wy = S.base - t * S.sc;
+    S.wr.setAttribute('y', wy); S.wr.setAttribute('height', t * S.sc);
+    S.wl.setAttribute('y1', wy); S.wl.setAttribute('y2', wy);
+    S.wt.setAttribute('y', Math.max(wy - 6, 14)); S.wt.textContent = t + ' s';
+    S.ticks.forEach(function (k) { k.t.style.display = Math.abs(k.y - wy) < 13 ? 'none' : ''; });
+    S.tk.forEach(function (b, i) { b.className = 'tk' + (i < t ? ' past' : '') + (i === t ? ' now' : '') + (i === S.ans ? ' goal' : ''); if (i <= t && i !== t) b.className = 'tk past' + (i === S.ans ? ' goal' : ''); if (i === t) b.className = 'tk now' + (i === S.ans ? ' goal' : ''); });
+
+    var msg;
+    if (g[0][0] > t) {
+      msg = 'The start cell has elevation <span class="mono">' + g[0][0] + '</span>, so it stays dry until second ' + g[0][0] + '. You cannot enter the pool yet.';
+    } else if (done) {
+      msg = t === S.ans
+        ? 'The water just reached the highest cell on the best path. Start and end are connected after <b class="mono">' + S.ans + ' seconds</b>. That is the answer.'
+        : 'Start and end are connected (first happened at second <span class="mono">' + S.ans + '</span>). Raising the water further changes nothing.';
+    } else {
+      msg = open + ' of ' + N + ' cells are under water, ' + linked + ' reachable from the start. The end is not connected yet, so keep waiting (now at second ' + t + ').';
+    }
+    $('status').innerHTML = msg;
+  }
+
+  function setT(v) { S.t = Math.max(0, Math.min(S.maxE, v)); render(); }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } var b = $('play'); if (b) b.textContent = 'Play'; }
+  function play() {
+    if (timer) { stop(); return; }
+    if (S.t >= S.maxE) setT(0);
+    $('play').textContent = 'Pause';
+    timer = setInterval(function () {
+      if (S.t >= S.maxE) { stop(); return; }
+      setT(S.t + 1);
+    }, 700);
+  }
+
+  var wrap = $('presets');
+  PRESETS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip'; b.textContent = p.label; b.dataset.id = p.id;
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { load(p); });
+    wrap.appendChild(b);
+  });
+  $('slider').addEventListener('input', function (e) { stop(); setT(parseInt(e.target.value, 10)); });
+  $('eff').addEventListener('change', function () {
+    $('topcap').textContent = $('eff').checked ? 'Numbers now show the surface height of each cell: max(elevation, water level). Cells below the water level sit at it. Cells above keep their own height.' : S.note + ' S = start, E = end.';
+    render();
+  });
+  $('play').addEventListener('click', play);
+  $('reset').addEventListener('click', function () { stop(); setT(0); });
+  $('next').addEventListener('click', function () {
+    stop();
+    var next = Infinity;
+    S.g.forEach(function (row) { row.forEach(function (v) { if (v > S.t && v < next) next = v; }); });
+    if (next !== Infinity) setT(next);
+  });
+  load(PRESETS[0]);
+})();
+</script>
+
+</body></html>

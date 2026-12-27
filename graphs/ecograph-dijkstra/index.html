@@ -1,0 +1,651 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>EcoGraph Dijkstra Stepper</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: road-sign header, then a two-pane workbench (map | code), then the three data structures run() keeps */
+:root {
+  --bg: #f3f5f4;
+  --panel: #ffffff;
+  --ink: #17201d;
+  --muted: #5c6863;
+  --line: #d6ddd9;
+  --accent: #0f6e63;      /* signal teal: current step, final path */
+  --accent-soft: #d5ece8;
+  --warn: #b4441f;        /* stale / banned */
+  --warn-soft: #f6e1d8;
+  --z-res: #3f8a3a;       /* residential */
+  --z-com: #c08a14;       /* commercial */
+  --z-ind: #5a6b8c;       /* industrial */
+  --z-art: #7b807e;       /* arterial */
+  --node: #ffffff;
+  --code-bg: #f7f9f8;
+  --f-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --f-body: "Barlow", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111715; --panel: #18201d; --ink: #e4ebe8; --muted: #93a19b; --line: #2c3833;
+    --accent: #3fc1ae; --accent-soft: #163a35; --warn: #ef8a62; --warn-soft: #3d2219;
+    --z-res: #6cc062; --z-com: #e3ae3a; --z-ind: #8fa2c9; --z-art: #9aa19e;
+    --node: #18201d; --code-bg: #131a17; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111715; --panel: #18201d; --ink: #e4ebe8; --muted: #93a19b; --line: #2c3833;
+  --accent: #3fc1ae; --accent-soft: #163a35; --warn: #ef8a62; --warn-soft: #3d2219;
+  --z-res: #6cc062; --z-com: #e3ae3a; --z-ind: #8fa2c9; --z-art: #9aa19e;
+  --node: #18201d; --code-bg: #131a17; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+.wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: .01em; }
+h1 { font-size: clamp(2rem, 5vw, 2.9rem); font-weight: 700; line-height: 1.05; }
+h2 { font-size: 1.55rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+p { margin: 0; max-width: 68ch; }
+.eyebrow { font-family: var(--f-mono); font-size: .78rem; color: var(--accent); letter-spacing: .04em; }
+header { display: flex; flex-direction: column; gap: 8px; }
+header p { color: var(--muted); }
+code, .mono { font-family: var(--f-mono); font-size: .86em; }
+
+.controls {
+  display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+}
+.ctl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ctl > span { font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); font-weight: 600; }
+.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.seg button {
+  font: 500 .92rem var(--f-body); background: transparent; color: var(--ink); border: 0; padding: 7px 12px; cursor: pointer;
+  border-right: 1px solid var(--line);
+}
+.seg button:last-child { border-right: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.seg button:focus-visible, .btn:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.player { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; }
+.btn {
+  font: 600 .92rem var(--f-body); border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  border-radius: 8px; padding: 7px 14px; cursor: pointer;
+}
+.btn.primary { background: var(--ink); color: var(--panel); border-color: var(--ink); }
+.btn:disabled { opacity: .4; cursor: default; }
+.counter { font-family: var(--f-mono); font-size: .82rem; color: var(--muted); min-width: 92px; text-align: right; font-variant-numeric: tabular-nums; }
+#scrub { width: 100%; accent-color: var(--accent); }
+
+.bench { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.mapbox { overflow-x: auto; }
+svg#map { width: 100%; height: auto; display: block; min-width: 460px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .84rem; color: var(--muted); }
+.legend i { display: inline-block; width: 22px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+
+.say {
+  border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0;
+  font-size: 1.02rem; min-height: 4.6em;
+}
+.say.warn { border-color: var(--warn); background: var(--warn-soft); }
+.say b { font-weight: 600; }
+pre.code {
+  margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 0;
+  font-family: var(--f-mono); font-size: .8rem; line-height: 1.65; overflow-x: auto;
+}
+pre.code .ln { display: block; padding: 0 12px; white-space: pre; border-left: 3px solid transparent; color: var(--ink); }
+pre.code .ln .c { color: var(--muted); }
+pre.code .ln.on { background: var(--accent-soft); border-left-color: var(--accent); }
+pre.code .ln.on.warn { background: var(--warn-soft); border-left-color: var(--warn); }
+
+.state { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.state .sub { font-size: .86rem; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+td, th { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); font-size: .92rem; }
+th { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+td.num { font-family: var(--f-mono); text-align: right; }
+tr.flash td { background: var(--accent-soft); }
+tr.done td:first-child::after { content: " ✓"; color: var(--accent); }
+.heap { display: flex; flex-direction: column; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.heap li {
+  display: flex; justify-content: space-between; gap: 8px; font-family: var(--f-mono); font-size: .86rem;
+  border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px;
+}
+.heap li.top { border-color: var(--accent); background: var(--accent-soft); }
+.heap li.stale { color: var(--muted); text-decoration: line-through; }
+.heap .empty { color: var(--muted); font-family: var(--f-body); border-style: dashed; }
+
+.result { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: baseline; }
+.result .big { font-family: var(--f-display); font-size: 1.6rem; font-weight: 600; }
+.compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.cmp { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.cmp.sel { border-color: var(--accent); }
+.cmp .k { font-size: .74rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.cmp .route { font-family: var(--f-mono); font-size: .82rem; overflow-wrap: anywhere; }
+.cmp .bad { color: var(--warn); font-weight: 600; }
+
+.flow pre.mermaid { background: transparent; margin: 0; overflow-x: auto; }
+.notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+.notes p { font-size: .96rem; }
+
+/* graph */
+.edge { stroke-width: 4; stroke-linecap: round; fill: none; transition: stroke-width .2s, opacity .2s; }
+.edge.banned { opacity: .22; stroke-dasharray: 2 8; }
+.edge.tree { stroke-width: 7; }
+.edge.path { stroke: var(--accent) !important; stroke-width: 9; }
+.edge.hot { stroke: var(--ink) !important; stroke-width: 8; }
+.elabel { font-family: var(--f-mono); font-size: 12.5px; fill: var(--ink); paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+.elabel.dim { fill: var(--muted); }
+.nd circle { fill: var(--node); stroke: var(--line); stroke-width: 3; transition: stroke .2s, fill .2s; }
+.nd.queued circle { stroke: var(--muted); }
+.nd.done circle { stroke: var(--accent); fill: var(--accent-soft); }
+.nd.cur circle { stroke: var(--ink); stroke-width: 5; }
+.nd.dest circle { stroke-dasharray: 5 4; }
+.nd text.id { font-family: var(--f-display); font-weight: 700; font-size: 15px; fill: var(--ink); text-anchor: middle; }
+.nd text.nm { font-family: var(--f-body); font-size: 11.5px; fill: var(--muted); text-anchor: middle; }
+.nd text.dv { font-family: var(--f-mono); font-size: 12.5px; fill: var(--accent); text-anchor: middle; font-weight: 600; }
+
+@media (max-width: 880px) {
+  .bench, .state, .notes { grid-template-columns: 1fr; }
+  .compare { grid-template-columns: 1fr; }
+  .player { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">server/src/dijkstra.cpp · run()</div>
+    <h1>Dijkstra, one step at a time</h1>
+    <p>A small piece of the EcoGraph city: a depot, a market, a colony with a clinic inside it, and a hazard bin across town. Press <b>Next</b> to watch <code>run()</code> fill its scoreboard, breadcrumbs and to-do heap exactly as the C++ does. Switch the mode to see why the hazard truck uses weighted roads.</p>
+  </header>
+
+  <div class="controls">
+    <div class="ctl">
+      <span>Mode (which factors run() gets)</span>
+      <div class="seg" id="modeSeg">
+        <button data-v="normal" aria-pressed="true">Normal truck</button>
+        <button data-v="banned" aria-pressed="false">Ban colony + market</button>
+        <button data-v="weighted" aria-pressed="false">Hazard weights</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span>Destination</span>
+      <div class="seg" id="destSeg">
+        <button data-v="BIN" aria-pressed="true">BIN</button>
+        <button data-v="HZ" aria-pressed="false">HZ clinic</button>
+      </div>
+    </div>
+    <div class="ctl">
+      <span>stopAt</span>
+      <div class="seg" id="stopSeg">
+        <button data-v="dest" aria-pressed="true">Stop at destination</button>
+        <button data-v="tree" aria-pressed="false">"" (whole tree)</button>
+      </div>
+    </div>
+    <div class="player">
+      <button class="btn" id="reset">Reset</button>
+      <button class="btn" id="prev">◀ Back</button>
+      <button class="btn primary" id="next">Next ▶</button>
+      <button class="btn" id="play">Play</button>
+      <span class="counter" id="counter">0 / 0</span>
+    </div>
+    <input type="range" id="scrub" min="0" max="0" value="0" aria-label="Step">
+  </div>
+
+  <div class="bench">
+    <section class="card">
+      <div class="mapbox"><svg id="map" viewBox="0 0 640 420" role="img" aria-label="Example road graph"></svg></div>
+      <div class="legend">
+        <span><i style="background:var(--z-art)"></i>arterial (×1.5 hazard)</span>
+        <span><i style="background:var(--z-ind)"></i>industrial (×1)</span>
+        <span><i style="background:var(--z-com)"></i>commercial (×10)</span>
+        <span><i style="background:var(--z-res)"></i>residential (×15)</span>
+      </div>
+    </section>
+    <section class="card">
+      <h3>What the code is doing</h3>
+      <div class="say" id="say"></div>
+      <pre class="code" id="code"></pre>
+    </section>
+  </div>
+
+  <div class="state">
+    <section class="card">
+      <h3>dist · scoreboard</h3>
+      <p class="sub">unordered_map: place → best cost so far. Missing means ∞.</p>
+      <table><thead><tr><th>place</th><th style="text-align:right">cost</th></tr></thead><tbody id="distT"></tbody></table>
+    </section>
+    <section class="card">
+      <h3>prev · breadcrumbs</h3>
+      <p class="sub">unordered_map: place → where you came from. This is the tree.</p>
+      <table><thead><tr><th>place</th><th>came from</th></tr></thead><tbody id="prevT"></tbody></table>
+    </section>
+    <section class="card">
+      <h3>pq · min-heap</h3>
+      <p class="sub">priority_queue with std::greater: smallest cost on top. Old entries stay until popped.</p>
+      <ul class="heap" id="heap"></ul>
+    </section>
+  </div>
+
+  <section class="card">
+    <h3>Result · pathTo(destination)</h3>
+    <div class="result" id="result"></div>
+    <div class="compare" id="compare"></div>
+  </section>
+
+  <section class="card flow">
+    <h2>How the five functions share one run()</h2>
+    <pre class="mermaid">
+flowchart LR
+  SP["shortestPath(A,B)"] --> CSP["constrainedShortestPath(A,B,bans)"]
+  CSP --> FB["forbidding(bans)<br/>banned zone = ∞"]
+  SPT["shortestPathTree(A)"] --> FB
+  FB --> RUN
+  WSP["weightedShortestPath(A,B,factors)"] --> RUN
+  WSPT["weightedShortestPathTree(A,factors)"] --> RUN
+  RUN["run(graph, source, stopAt, factors)<br/>the one Dijkstra"] --> TREE["ShortestPathTree<br/>dist + prev"]
+  TREE --> CT["costTo(B)<br/>km or -1"]
+  TREE --> PT["pathTo(B)<br/>walk prev back, reverse"]
+    </pre>
+    <div class="notes">
+      <p><b>Normal trucks</b> call <code>shortestPath</code> (router.cpp) with no bans, so every factor is 1 and cost is real km.</p>
+      <p><b>Hazard trucks</b> call <code>weightedShortestPath</code> and <code>weightedShortestPathTree</code> with <code>hazardZoneFactors()</code>: residential 15, commercial 10, arterial 1.5, industrial 1.</p>
+      <p><b>Nearest bin</b> and <b>reachable homes</b> use a tree (<code>stopAt = ""</code>): one run, then <code>costTo</code> for each candidate in O(1).</p>
+      <p><b>Complexity:</b> O((V + E) log V). Weights must be non-negative, which is why <code>addEdge</code> rejects negative km.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  // ---------- the example city ----------
+  var NODES = {
+    DEPOT: { x: 70,  y: 210, name: "depot" },
+    J1:    { x: 200, y: 60,  name: "highway jn" },
+    J2:    { x: 450, y: 60,  name: "highway jn" },
+    M:     { x: 310, y: 160, name: "market" },
+    C1:    { x: 310, y: 300, name: "colony" },
+    HZ:    { x: 175, y: 370, name: "clinic" },
+    BIN:   { x: 570, y: 210, name: "hazard bin" }
+  };
+  // insertion order matters: neighbors() returns roads in the order addEdge added them
+  var EDGES = [
+    ["DEPOT", "J1", 2, "art"], ["J1", "J2", 3, "art"], ["J2", "BIN", 1, "ind"],
+    ["DEPOT", "M", 1.5, "com"], ["M", "J2", 1.5, "com"],
+    ["DEPOT", "C1", 1, "res"], ["C1", "BIN", 2, "res"], ["C1", "HZ", 0.5, "res"]
+  ];
+  var ZONE_NAME = { art: "arterial", ind: "industrial", com: "commercial", res: "residential" };
+  var ZONE_VAR = { art: "--z-art", ind: "--z-ind", com: "--z-com", res: "--z-res" };
+  var FACTORS = {
+    normal:   { art: 1, ind: 1, com: 1, res: 1 },
+    banned:   { art: 1, ind: 1, com: Infinity, res: Infinity },
+    weighted: { art: 1.5, ind: 1, com: 10, res: 15 }
+  };
+  var MODE_LABEL = { normal: "Normal truck", banned: "Ban colony + market", weighted: "Hazard weights" };
+  var ADJ = {};
+  Object.keys(NODES).forEach(function (k) { ADJ[k] = []; });
+  EDGES.forEach(function (e, i) {
+    ADJ[e[0]].push({ to: e[1], w: e[2], z: e[3], i: i });
+    ADJ[e[1]].push({ to: e[0], w: e[2], z: e[3], i: i });
+  });
+
+  var CODE = [
+    ["init", "dist[source] = 0;"],
+    ["init", "pq.push(Entry(0, source));"],
+    ["loop", "while (!pq.empty()) {"],
+    ["pop",  "    Entry top = pq.top(); pq.pop();"],
+    ["pop",  "    double d = top.first; std::string u = top.second;"],
+    ["stale","    if (d > dist[u]) continue;  <c>// stale entry</c>"],
+    ["stop", "    if (u == stopAt) break;     <c>// dest final</c>"],
+    ["for",  "    for (const Edge& e : g.neighbors(u)) {"],
+    ["ban",  "        double factor = factors.of(e.zone);"],
+    ["ban",  "        if (factor == INF) continue;  <c>// banned</c>"],
+    ["nd",   "        double nd = d + e.weight * factor;"],
+    ["cmp",  "        if (nd < current) {"],
+    ["upd",  "            dist[e.to] = nd;"],
+    ["upd",  "            prev[e.to] = u;"],
+    ["upd",  "            pq.push(Entry(nd, e.to));"],
+    ["",     "        }"],
+    ["",     "    }"],
+    ["",     "}"],
+    ["ret",  "return tree;  <c>// then tree.pathTo(dest)</c>"]
+  ];
+
+  function fmt(n) {
+    if (n === undefined) return "∞";
+    if (n === Infinity) return "∞";
+    return (Math.round(n * 100) / 100).toString();
+  }
+  function cmpEntry(a, b) { return a[0] - b[0] || (a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0); }
+
+  // ---------- simulate run() and record every step ----------
+  function simulate(mode, dest, stopEarly) {
+    var f = FACTORS[mode], steps = [];
+    var dist = {}, prev = {}, pq = [], done = [];
+    function snap(tag, text, extra) {
+      var s = { tag: tag, text: text, dist: Object.assign({}, dist), prev: Object.assign({}, prev),
+        pq: pq.slice().sort(cmpEntry).map(function (p) { return p.slice(); }), done: done.slice() };
+      Object.assign(s, extra || {});
+      steps.push(s);
+    }
+    var S = "DEPOT";
+    dist[S] = 0; pq.push([0, S]);
+    snap("init", "Start: the depot costs <b>0</b>. Every other place is missing from <code>dist</code>, which the code treats as <b>∞</b>. Push <b>(0, DEPOT)</b> onto the heap.", { flash: S });
+    while (true) {
+      if (pq.length === 0) {
+        snap("loop", "The heap is empty, so every reachable place has its final cost. The loop ends.");
+        break;
+      }
+      pq.sort(cmpEntry);
+      var top = pq.shift(), d = top[0], u = top[1];
+      if (d > dist[u]) {
+        snap("stale", "Popped <b>(" + fmt(d) + ", " + u + ")</b>, but <code>dist[" + u + "]</code> is already <b>" + fmt(dist[u]) + "</b>. This is an old entry from before a shorter road was found. <b>Skip it</b> (lazy deletion).", { cur: u, warn: true });
+        continue;
+      }
+      done.push(u);
+      snap("pop", "Pop the smallest entry: <b>(" + fmt(d) + ", " + u + ")</b>. Nothing in the heap is cheaper, so <b>" + u + " is final</b> at " + fmt(d) + ".", { cur: u });
+      if (stopEarly && u === dest) {
+        snap("stop", "<b>" + u + "</b> is <code>stopAt</code>. Its cost can't improve any more, so <b>break</b> early instead of exploring the rest of the city.", { cur: u });
+        break;
+      }
+      var es = ADJ[u];
+      for (var i = 0; i < es.length; i++) {
+        var e = es[i], fac = f[e.z];
+        if (fac === Infinity) {
+          snap("ban", "Road " + u + " → " + e.to + " is <b>" + ZONE_NAME[e.z] + "</b>. Its factor is ∞ in this mode, so the code acts as if the road <b>does not exist</b>.", { cur: u, edge: e.i, warn: true });
+          continue;
+        }
+        var nd = d + e.w * fac, cur = dist[e.to] === undefined ? Infinity : dist[e.to];
+        var calc = fmt(d) + " + " + fmt(e.w) + " km" + (fac !== 1 ? " × " + fmt(fac) : "") + " = <b>" + fmt(nd) + "</b>";
+        if (nd < cur) {
+          dist[e.to] = nd; prev[e.to] = u; pq.push([nd, e.to]);
+          snap("upd", "Try road " + u + " → " + e.to + ": " + calc + ". That beats " + fmt(cur) + ", so <b>update</b> " + e.to + ", drop a breadcrumb (" + e.to + " ← " + u + ") and push it on the heap.", { cur: u, edge: e.i, flash: e.to });
+        } else {
+          snap("cmp", "Try road " + u + " → " + e.to + ": " + calc + ". Not better than " + fmt(cur) + ", so <b>keep the old value</b>.", { cur: u, edge: e.i });
+        }
+      }
+    }
+    // pathTo(dest)
+    var res = { cost: dist[dest] === undefined ? -1 : dist[dest], path: [], km: 0 };
+    if (res.cost >= 0) {
+      var c = dest; res.path.push(c);
+      while (c !== S) { c = prev[c]; res.path.push(c); }
+      res.path.reverse();
+      res.km = pathKm(res.path);
+      snap("ret", "<code>pathTo(" + dest + ")</code>: follow the breadcrumbs backwards (" + res.path.slice().reverse().join(" ← ") + ") and reverse them. Cost <b>" + fmt(res.cost) + "</b>, real distance <b>" + fmt(res.km) + " km</b>.", { path: res.path });
+    } else {
+      snap("ret", "<code>pathTo(" + dest + ")</code>: " + dest + " never got an entry in <code>dist</code>, so <code>costTo</code> returns <b>-1</b>. No allowed road reaches it.", { warn: true });
+    }
+    return { steps: steps, res: res };
+  }
+  function pathKm(path) {
+    var km = 0;
+    for (var k = 0; k + 1 < path.length; k++) {
+      var a = path[k], b = path[k + 1];
+      for (var j = 0; j < ADJ[a].length; j++) if (ADJ[a][j].to === b) { km += ADJ[a][j].w; break; }
+    }
+    return km;
+  }
+
+  // ---------- rendering ----------
+  var svg = document.getElementById("map");
+  var NS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs, parent) {
+    var n = document.createElementNS(NS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  var gEdges = el("g", {}, svg), gLabels = el("g", {}, svg), gNodes = el("g", {}, svg);
+  var edgeEls = [], labelEls = [], nodeEls = {};
+  EDGES.forEach(function (e, i) {
+    var a = NODES[e[0]], b = NODES[e[1]];
+    edgeEls.push(el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "edge", style: "stroke: var(" + ZONE_VAR[e[3]] + ")" }, gEdges));
+    var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, dx = b.y - a.y, dy = a.x - b.x, L = Math.hypot(dx, dy) || 1;
+    var t = el("text", { x: mx + dx / L * 16, y: my + dy / L * 16 + 4, "text-anchor": "middle", class: "elabel" }, gLabels);
+    labelEls.push(t);
+  });
+  Object.keys(NODES).forEach(function (k) {
+    var n = NODES[k], g = el("g", { class: "nd", transform: "translate(" + n.x + "," + n.y + ")" }, gNodes);
+    el("circle", { r: 27 }, g);
+    var id = el("text", { class: "id", y: 1 }, g); id.textContent = k;
+    var dv = el("text", { class: "dv", y: 15 }, g);
+    var nm = el("text", { class: "nm", y: k === "J1" || k === "J2" ? -36 : 44 }, g); nm.textContent = n.name;
+    nodeEls[k] = { g: g, dv: dv };
+  });
+
+  var codeEl = document.getElementById("code");
+  CODE.forEach(function (c) {
+    var s = document.createElement("span");
+    s.className = "ln"; s.dataset.tag = c[0];
+    s.innerHTML = c[1].replace(/</g, "&lt;").replace(/&lt;c>/g, '<span class="c">').replace(/&lt;\/c>/g, "</span>");
+    codeEl.appendChild(s);
+  });
+  var codeLines = Array.prototype.slice.call(codeEl.children);
+  var TAG_LINES = { init: ["init"], loop: ["loop"], pop: ["pop"], stale: ["stale"], stop: ["stop"], ban: ["for", "ban"], upd: ["nd", "cmp", "upd"], cmp: ["nd", "cmp"], ret: ["ret"] };
+
+  var state = { mode: "normal", dest: "BIN", stop: "dest", i: 0, run: null, timer: null };
+
+  function rebuild() {
+    state.run = simulate(state.mode, state.dest, state.stop === "dest");
+    state.i = 0;
+    var scrub = document.getElementById("scrub");
+    scrub.max = state.run.steps.length - 1; scrub.value = 0;
+    renderCompare();
+    render();
+  }
+
+  function render() {
+    var steps = state.run.steps, s = steps[state.i], f = FACTORS[state.mode];
+    var last = state.i === steps.length - 1;
+    // edges
+    var treeEdges = {};
+    Object.keys(s.prev).forEach(function (to) {
+      var fr = s.prev[to];
+      EDGES.forEach(function (e, i) { if ((e[0] === fr && e[1] === to) || (e[1] === fr && e[0] === to)) treeEdges[i] = true; });
+    });
+    var pathEdges = {};
+    if (s.path) for (var k = 0; k + 1 < s.path.length; k++) {
+      EDGES.forEach(function (e, i) { if ((e[0] === s.path[k] && e[1] === s.path[k + 1]) || (e[1] === s.path[k] && e[0] === s.path[k + 1])) pathEdges[i] = true; });
+    }
+    EDGES.forEach(function (e, i) {
+      var fac = f[e[3]], cls = "edge";
+      if (fac === Infinity) cls += " banned";
+      if (treeEdges[i]) cls += " tree";
+      if (pathEdges[i]) cls += " path";
+      if (s.edge === i) cls += " hot";
+      edgeEls[i].setAttribute("class", cls);
+      var t = labelEls[i];
+      t.textContent = fac === Infinity ? fmt(e[2]) + " km · banned" : fac === 1 ? fmt(e[2]) + " km" : fmt(e[2]) + "×" + fmt(fac) + " = " + fmt(e[2] * fac);
+      t.setAttribute("class", "elabel" + (fac === Infinity ? " dim" : ""));
+    });
+    // nodes
+    Object.keys(NODES).forEach(function (k) {
+      var cls = "nd";
+      if (s.dist[k] !== undefined) cls += " queued";
+      if (s.done.indexOf(k) >= 0) cls += " done";
+      if (s.cur === k) cls += " cur";
+      if (k === state.dest) cls += " dest";
+      nodeEls[k].g.setAttribute("class", cls);
+      nodeEls[k].dv.textContent = fmt(s.dist[k]);
+    });
+    // explanation + code
+    var say = document.getElementById("say");
+    say.innerHTML = s.text; say.className = "say" + (s.warn ? " warn" : "");
+    var on = TAG_LINES[s.tag] || [];
+    codeLines.forEach(function (ln) {
+      var hit = on.indexOf(ln.dataset.tag) >= 0;
+      ln.className = "ln" + (hit ? " on" + (s.warn ? " warn" : "") : "");
+    });
+    // tables
+    var distT = document.getElementById("distT"), prevT = document.getElementById("prevT"), heap = document.getElementById("heap");
+    distT.innerHTML = ""; prevT.innerHTML = ""; heap.innerHTML = "";
+    Object.keys(NODES).forEach(function (k) {
+      var tr = document.createElement("tr");
+      if (s.flash === k) tr.className = "flash";
+      if (s.done.indexOf(k) >= 0) tr.className += " done";
+      tr.innerHTML = "<td>" + k + "</td><td class='num'>" + fmt(s.dist[k]) + "</td>";
+      distT.appendChild(tr);
+    });
+    var pk = Object.keys(s.prev);
+    if (!pk.length) prevT.innerHTML = "<tr><td colspan='2' style='color:var(--muted)'>no breadcrumbs yet</td></tr>";
+    pk.forEach(function (k) {
+      var tr = document.createElement("tr");
+      if (s.flash === k) tr.className = "flash";
+      tr.innerHTML = "<td>" + k + "</td><td>← " + s.prev[k] + "</td>";
+      prevT.appendChild(tr);
+    });
+    if (!s.pq.length) heap.innerHTML = "<li class='empty'>empty</li>";
+    s.pq.forEach(function (p, idx) {
+      var li = document.createElement("li");
+      var stale = s.dist[p[1]] !== undefined && p[0] > s.dist[p[1]];
+      li.className = (idx === 0 ? "top" : "") + (stale ? " stale" : "");
+      li.innerHTML = "<span>(" + fmt(p[0]) + ", " + p[1] + ")</span><span>" + (idx === 0 ? "top" : stale ? "stale" : "") + "</span>";
+      heap.appendChild(li);
+    });
+    // result
+    var r = state.run.res, resEl = document.getElementById("result");
+    if (!last) {
+      resEl.innerHTML = "<span style='color:var(--muted)'>Step to the end to see <code>pathTo(" + state.dest + ")</code>.</span>";
+    } else if (r.cost < 0) {
+      resEl.innerHTML = "<span class='big' style='color:var(--warn)'>cost −1 · unreachable</span><span>No allowed road reaches " + state.dest + " in this mode.</span>";
+    } else {
+      resEl.innerHTML = "<span class='big'>" + r.path.join(" → ") + "</span><span>search cost <b class='mono'>" + fmt(r.cost) + "</b></span><span>real distance <b class='mono'>" + fmt(r.km) + " km</b></span>";
+    }
+    // player
+    document.getElementById("counter").textContent = (state.i + 1) + " / " + steps.length;
+    document.getElementById("scrub").value = state.i;
+    document.getElementById("prev").disabled = state.i === 0;
+    document.getElementById("next").disabled = last;
+    if (last) stopPlay();
+  }
+
+  function renderCompare() {
+    var box = document.getElementById("compare"); box.innerHTML = "";
+    ["normal", "banned", "weighted"].forEach(function (m) {
+      var r = simulate(m, state.dest, true).res;
+      var d = document.createElement("div");
+      d.className = "cmp" + (m === state.mode ? " sel" : "");
+      d.innerHTML = "<span class='k'>" + MODE_LABEL[m] + " → " + state.dest + "</span>" +
+        (r.cost < 0 ? "<span class='bad'>unreachable (−1)</span>"
+          : "<span class='route'>" + r.path.join(" → ") + "</span><span class='mono'>cost " + fmt(r.cost) + " · " + fmt(r.km) + " km</span>");
+      box.appendChild(d);
+    });
+  }
+
+  function go(i) { state.i = Math.max(0, Math.min(state.run.steps.length - 1, i)); render(); }
+  function stopPlay() { if (state.timer) { clearInterval(state.timer); state.timer = null; document.getElementById("play").textContent = "Play"; } }
+  document.getElementById("next").onclick = function () { go(state.i + 1); };
+  document.getElementById("prev").onclick = function () { stopPlay(); go(state.i - 1); };
+  document.getElementById("reset").onclick = function () { stopPlay(); go(0); };
+  document.getElementById("scrub").oninput = function (e) { stopPlay(); go(+e.target.value); };
+  document.getElementById("play").onclick = function () {
+    if (state.timer) { stopPlay(); return; }
+    if (state.i === state.run.steps.length - 1) go(0);
+    this.textContent = "Pause";
+    state.timer = setInterval(function () { go(state.i + 1); }, 1400);
+  };
+  document.addEventListener("keydown", function (e) {
+    if (e.target.tagName === "INPUT") return;
+    if (e.key === "ArrowRight") go(state.i + 1);
+    if (e.key === "ArrowLeft") go(state.i - 1);
+  });
+  function seg(id, key) {
+    var btns = document.querySelectorAll("#" + id + " button");
+    btns.forEach(function (b) {
+      b.onclick = function () {
+        btns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        state[key] = b.dataset.v; stopPlay(); rebuild();
+      };
+    });
+  }
+  seg("modeSeg", "mode"); seg("destSeg", "dest"); seg("stopSeg", "stop");
+  rebuild();
+  go(3); // open on a real working step, not an empty start
+})();
+</script>
+
+<!--claude-mermaid-runtime-begin:3477-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:pre.textContent||''};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+
+</body></html>

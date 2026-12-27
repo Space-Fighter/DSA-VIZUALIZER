@@ -1,0 +1,461 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->
+<title>Delete Node in a BST</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: two columns — code on the left, controls + tree + link table stacked on the right; one column under 960px */
+:root{
+  --bg:#f3f5f6; --surface:#ffffff; --ink:#16232b; --muted:#5d6d76; --line:#d9e0e4;
+  --accent:#1f6f9a; --accent-ink:#ffffff; --root:#4b3c8f; --danger:#c2412d; --good:#1e7f4f; --warn:#b07a12;
+  --code-bg:#f8fafb; --hl:#dcecf5; --hl-soft:#eef5f9; --node:#ffffff; --node-ink:#16232b; --path:#e6eef2;
+  --btn:#e3f0f7; --btn-ink:#1f6f9a; --btn-hover:#1f6f9a; --btn-primary:#2a85b5; --btn-primary-2:#1f6f9a; --btn-primary-ink:#ffffff;
+  --code-panel:#f6f8fa; --code-txt:#1f2933; --code-kw:#1f63b8; --code-num:#c45a12; --code-cm:#7b8794; --code-ln:#8a96a3;
+  --code-on:#fbefc4; --code-soft:#fdf7e1; --code-edge:#1f63b8;
+  --f-ui:"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-code:"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f161a; --surface:#172127; --ink:#e3ebef; --muted:#93a4ad; --line:#2a3840;
+  --accent:#5fb2dd; --accent-ink:#0c1418; --root:#a99cf0; --danger:#f0806c; --good:#5fd197; --warn:#e8b94d;
+  --code-bg:#121b20; --hl:#1f3a4a; --hl-soft:#18272f; --node:#1d2a31; --node-ink:#e3ebef; --path:#22323b;
+  --btn:#1f3a4a; --btn-ink:#a8dbf3; --btn-hover:#5fb2dd; --btn-primary:#74c0e6; --btn-primary-2:#5fb2dd; --btn-primary-ink:#0c1418;
+  --code-panel:#17202a; --code-txt:#e4eaf1; --code-kw:#73aaea; --code-num:#e6873e; --code-cm:#7d8896; --code-ln:#5f6a76;
+  --code-on:#3d3517; --code-soft:#241f12; --code-edge:#73aaea;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0f161a; --surface:#172127; --ink:#e3ebef; --muted:#93a4ad; --line:#2a3840;
+  --accent:#5fb2dd; --accent-ink:#0c1418; --root:#a99cf0; --danger:#f0806c; --good:#5fd197; --warn:#e8b94d;
+  --code-bg:#121b20; --hl:#1f3a4a; --hl-soft:#18272f; --node:#1d2a31; --node-ink:#e3ebef; --path:#22323b;
+  --btn:#1f3a4a; --btn-ink:#a8dbf3; --btn-hover:#5fb2dd; --btn-primary:#74c0e6; --btn-primary-2:#5fb2dd; --btn-primary-ink:#0c1418;
+  --code-panel:#17202a; --code-txt:#e4eaf1; --code-kw:#73aaea; --code-num:#e6873e; --code-cm:#7d8896; --code-ln:#5f6a76;
+  --code-on:#3d3517; --code-soft:#241f12; --code-edge:#73aaea;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--f-ui); font-size:15px; line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-block:20px 40px}
+.wrap{max-width:1280px; margin:0 auto; display:flex; flex-direction:column; gap:16px}
+header{display:flex; flex-wrap:wrap; gap:12px 20px; align-items:flex-end; justify-content:space-between}
+h1{font-size:1.6rem; margin:0; letter-spacing:-0.01em; text-wrap:balance}
+.sub{margin:2px 0 0; color:var(--muted); max-width:62ch}
+.hctl{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+label.sm{font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted)}
+select, button, input, textarea{font:inherit; color:var(--ink)}
+select, input, textarea{background:var(--surface); border:1px solid var(--line); border-radius:6px; padding:6px 8px}
+button{background:var(--btn); color:var(--btn-ink); border:1px solid transparent; border-radius:8px; padding:7px 14px; cursor:pointer; font-weight:500; transition:filter .12s, border-color .12s}
+button:hover:not(:disabled){border-color:var(--btn-hover); filter:brightness(1.03)}
+button.primary{background:linear-gradient(180deg, var(--btn-primary), var(--btn-primary-2)); color:var(--btn-primary-ink); border-color:transparent; font-weight:600}
+button:disabled{opacity:.45; cursor:default}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+.grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:16px; align-items:start}
+@media (max-width:960px){ .grid{grid-template-columns:minmax(0,1fr)} }
+.col{display:flex; flex-direction:column; gap:16px; min-width:0}
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:14px 16px; min-width:0}
+.panel h2{font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 10px; font-weight:600; display:flex; justify-content:space-between; gap:8px}
+.panel h2 span{text-transform:none; letter-spacing:0; font-weight:500; color:var(--ink)}
+.code{overflow-x:auto; background:var(--code-panel); color:var(--code-txt); border-radius:8px; border:1px solid var(--line)}
+.code ol{margin:0; padding:8px 0; list-style:none; counter-reset:ln; font-family:var(--f-code); font-size:12.5px; line-height:1.6; font-variant-ligatures:contextual; font-feature-settings:"calt" 1}
+.code li{counter-increment:ln; white-space:pre; padding:0 14px 0 0; border-left:3px solid transparent}
+.code li::before{content:counter(ln); display:inline-block; width:2.6em; text-align:right; margin-right:12px; color:var(--code-ln)}
+.code li.soft{background:var(--code-soft)}
+.code li.on{background:var(--code-on); border-left-color:var(--code-edge)}
+.kw{color:var(--code-kw)} .ty{color:var(--code-txt)} .nu{color:var(--code-num)} .cm{color:var(--code-cm); font-style:italic}
+.ctrl-row{display:flex; flex-wrap:wrap; gap:8px; align-items:center}
+.stepn{font-variant-numeric:tabular-nums; font-weight:600; margin-right:auto}
+.bar{height:4px; background:var(--line); border-radius:2px; margin:12px 0 10px; overflow:hidden}
+.bar i{display:block; height:100%; background:var(--accent); width:0; transition:width .15s}
+.phase{font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--accent); font-weight:700}
+.note{margin:4px 0 10px; font-size:1rem; min-height:3em}
+.chips{display:flex; flex-wrap:wrap; gap:6px}
+.chip{font-family:var(--f-code); font-size:12px; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--code-bg)}
+.chip b{font-weight:500; color:var(--muted)}
+.chip.ch{border-color:var(--good); color:var(--good)}
+.svgbox{overflow-x:auto}
+svg text{font-family:var(--f-code)}
+.legend{display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.8rem; color:var(--muted); margin-top:8px}
+.legend i{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:5px; vertical-align:-1px; border:2px solid transparent}
+.out{font-family:var(--f-code); font-size:13px; padding:8px 10px; background:var(--code-bg); border:1px solid var(--line); border-radius:6px; overflow-x:auto; white-space:pre}
+table{border-collapse:collapse; font-family:var(--f-code); font-size:12.5px; font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line); padding:4px 10px; text-align:center}
+th{color:var(--muted); font-weight:500; font-family:var(--f-ui); font-size:.75rem; text-transform:uppercase; letter-spacing:.05em}
+td.ch{background:var(--hl); color:var(--good); font-weight:600}
+tr.del td{color:var(--danger); text-decoration:line-through}
+.tbox{overflow-x:auto}
+.custom{display:flex; flex-wrap:wrap; gap:8px; align-items:flex-end; margin-top:10px}
+.custom textarea{width:min(100%,360px); height:44px; font-family:var(--f-code); font-size:13px}
+.custom input{width:90px; font-family:var(--f-code)}
+.err{color:var(--danger); font-size:.85rem; width:100%}
+@media (prefers-reduced-motion:reduce){ .bar i, button{transition:none} }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Delete Node in a BST</h1>
+      <p class="sub">Your approach: walk to_del down to the key, then put l in its place and hang r under l's rightmost node (or put r in directly when l is missing).</p>
+    </div>
+    <div class="hctl">
+      <label class="sm" for="ex">Example</label>
+      <select id="ex"></select>
+      <button id="theme" type="button" aria-label="Toggle theme">Theme</button>
+    </div>
+  </header>
+  <div class="panel" id="customPanel" hidden>
+    <h2>Your own tree</h2>
+    <div class="custom">
+      <div><label class="sm" for="ctree">Tree (level order, LeetCode style)</label><br><textarea id="ctree">[50,30,70,20,40,60,80]</textarea></div>
+      <div><label class="sm" for="ckey">key</label><br><input id="ckey" value="30"></div>
+      <button id="crun" type="button" class="primary">Run</button>
+      <div class="err" id="cerr"></div>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="col">
+      <div class="panel"><h2>Your code <span>Python</span></h2><div class="code"><ol id="code"></ol></div></div>
+    </div>
+    <div class="col">
+      <div class="panel">
+        <div class="ctrl-row">
+          <span class="stepn" id="stepn">Step 1 of 1</span>
+          <button id="restart" type="button">Restart</button>
+          <button id="prev" type="button">Previous</button>
+          <button id="next" type="button" class="primary">Next</button>
+        </div>
+        <div class="bar"><i id="prog"></i></div>
+        <div class="phase" id="phase"></div>
+        <p class="note" id="note"></p>
+        <div class="chips" id="vars"></div>
+      </div>
+      <div class="panel">
+        <h2>Tree <span id="tinfo"></span></h2>
+        <div class="svgbox" id="tree"></div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>to_del (searching) / l_rightmost</span>
+          <span><i style="border-color:var(--root)"></i>parent</span>
+          <span><i style="background:var(--danger)"></i>to_del (found)</span>
+          <span><i style="background:var(--good)"></i>l</span>
+          <span><i style="background:var(--warn)"></i>r</span>
+          <span><i style="background:var(--path)"></i>search path</span>
+          <span><i style="background:var(--good);border-radius:2px;height:4px"></i>link just changed</span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Pointers <span>left / right of every node</span></h2>
+        <div class="tbox" id="links"></div>
+      </div>
+      <div class="panel">
+        <h2>Returned tree <span>level order</span></h2>
+        <div class="out" id="out">not returned yet</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const CODE = `class Solution:
+    def deleteNode(self, root: Optional[TreeNode], key: int) -> Optional[TreeNode]:
+        parent = None
+        to_del = root
+        while to_del is not None:
+            if key == to_del.val: break
+            parent = to_del
+            if   key < to_del.val: to_del = to_del.left
+            elif key > to_del.val: to_del = to_del.right
+        if to_del is None: return root # key not found
+        l = to_del.left
+        r = to_del.right
+        if l is None:
+            # if l does not exist r will replace to_del node
+            if parent is None: return r
+            if parent.left is to_del: parent.left = r
+            if parent.right is to_del: parent.right = r
+        else: # if l exist shift r to rightmost leaf of l
+            l_rightmost = l
+            while l_rightmost.right is not None: l_rightmost = l_rightmost.right
+            l_rightmost.right = r
+            if parent is None: return l
+            if parent.left is to_del: parent.left = l
+            if parent.right is to_del: parent.right = l
+        return root`;
+const LINES = CODE.split("\n");
+function L(s, k){ k = k||0; for(let i=0;i<LINES.length;i++){ if(LINES[i].includes(s)){ if(k===0) return i; k--; } } throw new Error("line not found: "+s); }
+
+const PRESETS = [
+  {name:"Delete 3: two children", tree:[5,3,6,2,4,null,7], key:3},
+  {name:"Delete 5: the root", tree:[5,3,6,2,4,null,7], key:5},
+  {name:"Delete 6: no left child", tree:[5,3,6,2,4,null,7], key:6},
+  {name:"Delete 0: key not in tree", tree:[5,3,6,2,4,null,7], key:0},
+  {name:"Delete 6: root with no left child", tree:[6,null,8,7,9], key:6},
+  {name:"Delete 4: bigger tree", tree:[8,4,12,2,6,10,14,1,3,5,7], key:4},
+];
+
+function build(arr){
+  const nodes=[]; if(!arr.length || arr[0]===null) return {nodes, root:-1};
+  nodes.push({v:arr[0], l:-1, r:-1}); const q=[0]; let i=1;
+  while(q.length && i<arr.length){
+    const n=q.shift();
+    if(i<arr.length && arr[i]!==null){ nodes.push({v:arr[i],l:-1,r:-1}); nodes[n].l=nodes.length-1; q.push(nodes.length-1); } i++;
+    if(i<arr.length && arr[i]!==null){ nodes.push({v:arr[i],l:-1,r:-1}); nodes[n].r=nodes.length-1; q.push(nodes.length-1); } i++;
+  }
+  return {nodes, root:0};
+}
+function ser(nodes, root){
+  if(root<0) return "[]";
+  const out=[], q=[root];
+  while(q.length){ const n=q.shift(); if(n<0){ out.push("null"); continue; } out.push(String(nodes[n].v)); q.push(nodes[n].l, nodes[n].r); }
+  while(out.length && out[out.length-1]==="null") out.pop();
+  return "["+out.join(",")+"]";
+}
+
+function simulate(input){
+  const {nodes, root} = build(input.tree); const key = input.key;
+  const S=[];
+  const st = {parent:-1, to_del:root, found:false, l:null, r:null, walk:null};
+  let path=[]; let curRoot = root;
+  const nm = id => id<0 ? "None" : "node("+nodes[id].v+")";
+  function vars(){
+    const o = {key:String(key), root:nm(root), parent:nm(st.parent), to_del:nm(st.to_del)};
+    if(st.l!==null) o.l = nm(st.l);
+    if(st.r!==null) o.r = nm(st.r);
+    if(st.walk!==null) o.l_rightmost = nm(st.walk);
+    return o;
+  }
+  function snap(phase, lines, note, extra){
+    extra = extra||{};
+    S.push({phase, lines, note, nodes:nodes.map(n=>({...n})), root:curRoot, vars:vars(), changedVar:extra.changedVar||[],
+      marks:{curr: st.found?null:(st.to_del>=0?st.to_del:null), parent:st.parent, to_del: st.found?st.to_del:-1,
+             replace:st.l, right_side:st.r, walk:st.walk, path:path.slice()},
+      changed:extra.changed||null, out:extra.out||null, detached:extra.detached!==undefined?extra.detached:null});
+  }
+  snap("Setup", [L("parent = None"), L("to_del = root")],
+    "parent = None and to_del = root ("+nm(root)+"). to_del walks down the tree looking for key = "+key+".", {changedVar:["parent","to_del"]});
+  while(true){
+    if(st.to_del<0){
+      snap("Search", [L("while to_del is not None")], "to_del is None, so the loop ends. The key was never found.");
+      break;
+    }
+    const c=nodes[st.to_del]; path.push(st.to_del);
+    if(key===c.v){
+      st.found=true;
+      snap("Found", [L("while to_del is not None"), L("if key == to_del.val: break")],
+        "key == to_del.val ("+c.v+"), so break. to_del is the node to delete and its parent is "+nm(st.parent)+".");
+      break;
+    }
+    st.parent=st.to_del;
+    if(key<c.v){
+      st.to_del=c.l;
+      snap("Search", [L("if key == to_del.val: break"), L("parent = to_del"), L("if   key < to_del.val")],
+        key+" < "+c.v+": parent = "+c.v+", go left to "+nm(c.l)+".", {changedVar:["parent","to_del"]});
+    } else {
+      st.to_del=c.r;
+      snap("Search", [L("if key == to_del.val: break"), L("parent = to_del"), L("elif key > to_del.val")],
+        key+" > "+c.v+": parent = "+c.v+", go right to "+nm(c.r)+".", {changedVar:["parent","to_del"]});
+    }
+  }
+  if(!st.found){
+    snap("Return", [L("if to_del is None: return root")],
+      "to_del is None, so the key is not in the tree. Return root unchanged.", {out:ser(nodes, curRoot)});
+    return S;
+  }
+  const d = st.to_del;
+  st.l = nodes[d].l; st.r = nodes[d].r;
+  snap("Split children", [L("if to_del is None: return root"), L("l = to_del.left"), L("r = to_del.right")],
+    "to_del is not None. l = to_del.left = "+nm(st.l)+", r = to_del.right = "+nm(st.r)+".", {changedVar:["l","r"]});
+  function relink(rep, repName){
+    const p=st.parent;
+    if(p<0){
+      curRoot = rep;
+      snap("Return", [L("if parent is None: return "+repName)],
+        "parent is None, so to_del was the root. Return "+repName+" ("+nm(rep)+") as the new root.", {out:ser(nodes, rep), detached:d});
+      return;
+    }
+    if(nodes[p].l===d){
+      nodes[p].l = rep;
+      snap("Relink parent", [L("if parent is None: return "+repName), L("if parent.left is to_del: parent.left = "+repName)],
+        "to_del is parent ("+nodes[p].v+")'s left child, so parent.left = "+repName+" ("+nm(rep)+"). Node "+nodes[d].v+" is cut out.",
+        {changed:{from:p, side:"l", to:rep}, detached:d});
+    } else {
+      nodes[p].r = rep;
+      snap("Relink parent", [L("if parent is None: return "+repName), L("if parent.left is to_del: parent.left = "+repName), L("if parent.right is to_del: parent.right = "+repName)],
+        "to_del is parent ("+nodes[p].v+")'s right child, so parent.right = "+repName+" ("+nm(rep)+"). Node "+nodes[d].v+" is cut out.",
+        {changed:{from:p, side:"r", to:rep}, detached:d});
+    }
+    snap("Return", [L("        return root")], "Return root = "+nm(root)+".", {out:ser(nodes, root), detached:d});
+  }
+  if(st.l<0){
+    snap("No left subtree", [L("if l is None:")],
+      "l is None, so r ("+nm(st.r)+") takes to_del's place directly.");
+    relink(st.r, "r");
+  } else {
+    st.walk = st.l;
+    snap("Find l's max", [L("else: # if l exist"), L("l_rightmost = l")],
+      "l exists. Start l_rightmost at l ("+nodes[st.l].v+") and walk right to the largest value on the left side.", {changedVar:["l_rightmost"]});
+    while(nodes[st.walk].r>=0){
+      const from=nodes[st.walk].v; st.walk = nodes[st.walk].r;
+      snap("Find l's max", [L("while l_rightmost.right is not None")],
+        "l_rightmost.right is not None, so move from "+from+" to "+nodes[st.walk].v+".", {changedVar:["l_rightmost"]});
+    }
+    const w=st.walk; nodes[w].r = st.r;
+    snap("Attach r", [L("while l_rightmost.right is not None"), L("l_rightmost.right = r")],
+      nodes[w].v+" has no right child, so it is l's max. Set "+nodes[w].v+".right = r ("+nm(st.r)+")."+(st.r>=0?" Everything in r is bigger than "+nodes[w].v+", so the order holds.":""),
+      {changed:{from:w, side:"r", to:st.r}});
+    relink(st.l, "l");
+  }
+  return S;
+}
+
+globalThis.simulate = simulate; globalThis.PRESETS = PRESETS;
+
+/* ---------- UI ---------- */
+if(typeof document!=="undefined" && document.getElementById){
+  const $ = id => document.getElementById(id);
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  function hl(line){
+    const re = /(#.*$)|\b(class|def|if|elif|else|while|for|in|return|break|continue|is|not|and|or|from|import|lambda|None|True|False|self|int|len|abs|min|max|range)\b|\b(Solution|TreeNode|Optional|deleteNode)\b|\b(\d+)\b|([^#\w]+|\w+)/g;
+    let out="", m;
+    while((m=re.exec(line))){
+      if(m[1]) out+='<span class="cm">'+esc(m[1])+'</span>';
+      else if(m[2]) out+='<span class="kw">'+m[2]+'</span>';
+      else if(m[3]) out+='<span class="ty">'+m[3]+'</span>';
+      else if(m[4]) out+='<span class="nu">'+m[4]+'</span>';
+      else out+=esc(m[5]);
+    }
+    return out;
+  }
+  $("code").innerHTML = LINES.map(l=>"<li>"+(hl(l)||" ")+"</li>").join("");
+  const lis = [...$("code").children];
+
+  const sel=$("ex");
+  PRESETS.forEach((p,i)=>{ const o=document.createElement("option"); o.value=i; o.textContent=p.name; sel.appendChild(o); });
+  { const o=document.createElement("option"); o.value="custom"; o.textContent="Your own tree…"; sel.appendChild(o); }
+
+  let steps=[], k=0;
+  function load(input){ steps=simulate(input); k=0; render(); }
+
+  function layout(nodes, root){
+    const pos={}, edges=[], extra=[], seen=new Set(); let x=0, maxD=0;
+    (function go(id,d){
+      if(id<0) return; seen.add(id); const n=nodes[id]; maxD=Math.max(maxD,d);
+      if(n.l>=0){ if(seen.has(n.l)) extra.push([id,n.l,"l"]); else { edges.push([id,n.l,"l"]); go(n.l,d+1); } }
+      pos[id]={x:x++, d};
+      if(n.r>=0){ if(seen.has(n.r)) extra.push([id,n.r,"r"]); else { edges.push([id,n.r,"r"]); go(n.r,d+1); } }
+    })(root,0);
+    return {pos, edges, extra, count:x, height: root<0?0:maxD+1};
+  }
+
+  function drawTree(s){
+    const {pos, edges, extra, count, height} = layout(s.nodes, s.root);
+    const det = s.detached!==null && !(s.detached in pos) ? s.detached : null;
+    const GX=50, GY=66, PAD=30, R=17;
+    const cols = count + (det!==null?1.5:0);
+    const W = Math.max(cols,1)*GX + PAD*2, H = Math.max(height,1)*GY + PAD;
+    const P = id => id in pos ? [PAD+pos[id].x*GX+GX/2, PAD+pos[id].d*GY] : null;
+    const m=s.marks, path=new Set(m.path);
+    let g = '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="Binary search tree">';
+    const isCh = (a,side) => s.changed && s.changed.from===a && s.changed.side===side;
+    function edge(a,b,side,dashed){
+      const p=P(a), q=P(b); if(!p||!q) return "";
+      const ch = isCh(a,side) && s.changed.to===b;
+      const col = ch ? "var(--good)" : "var(--muted)";
+      const w = ch ? 3 : 1.5;
+      if(dashed){
+        const mx=(p[0]+q[0])/2 + 30, my=Math.min(p[1],q[1]) - 10;
+        return '<path d="M'+p[0]+' '+p[1]+' Q'+mx+' '+my+' '+q[0]+' '+q[1]+'" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-dasharray="4 4" opacity=".8"/>';
+      }
+      const dx=q[0]-p[0], dy=q[1]-p[1], len=Math.hypot(dx,dy);
+      const x1=p[0]+dx/len*R, y1=p[1]+dy/len*R, x2=q[0]-dx/len*R, y2=q[1]-dy/len*R;
+      return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+col+'" stroke-width="'+w+'"/>';
+    }
+    edges.forEach(e=>g+=edge(e[0],e[1],e[2],false));
+    extra.forEach(e=>g+=edge(e[0],e[1],e[2],true));
+    function nodeSvg(id, x, y, ghost){
+      let fill="var(--node)", ink="var(--node-ink)", stroke="var(--line)", sw=1.5;
+      if(path.has(id)) fill="var(--path)";
+      if(id===m.right_side){ fill="var(--warn)"; ink="var(--accent-ink)"; }
+      if(id===m.replace){ fill="var(--good)"; ink="var(--accent-ink)"; }
+      if(id===m.curr || id===m.walk){ fill="var(--accent)"; ink="var(--accent-ink)"; }
+      if(id===m.to_del){ fill="var(--danger)"; ink="var(--accent-ink)"; }
+      if(id===m.parent){ stroke="var(--root)"; sw=3.5; }
+      if(s.changed && s.changed.from===id){ stroke="var(--good)"; sw=3.5; }
+      let t='<g'+(ghost?' opacity=".5"':'')+'><circle cx="'+x+'" cy="'+y+'" r="'+R+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"'+(ghost?' stroke-dasharray="3 3"':'')+'/>';
+      t+='<text x="'+x+'" y="'+(y+4.5)+'" text-anchor="middle" font-size="13" font-weight="600" fill="'+ink+'">'+s.nodes[id].v+'</text>';
+      if(id===s.root) t+='<text x="'+x+'" y="'+(y-R-6)+'" text-anchor="middle" font-size="10" fill="var(--root)">root</text>';
+      if(ghost) t+='<text x="'+x+'" y="'+(y+R+14)+'" text-anchor="middle" font-size="10" fill="var(--danger)">removed</text>';
+      return t+'</g>';
+    }
+    Object.keys(pos).forEach(id=>{ id=+id; const p=P(id); g+=nodeSvg(id,p[0],p[1],false); });
+    if(det!==null) g+=nodeSvg(det, PAD+(count+0.75)*GX, PAD, true);
+    if(s.root<0) g+='<text x="'+(W/2)+'" y="'+(H/2)+'" text-anchor="middle" font-size="13" fill="var(--muted)">empty tree</text>';
+    g+='</svg>';
+    $("tree").innerHTML=g;
+    $("tinfo").textContent = count+" nodes reachable · height "+height;
+  }
+
+  function drawLinks(s){
+    const ids = s.nodes.map((n,i)=>i).sort((a,b)=>s.nodes[a].v-s.nodes[b].v);
+    const nm = id => id<0 ? "None" : s.nodes[id].v;
+    let h='<table><thead><tr><th>node</th><th>left</th><th>right</th></tr></thead><tbody>';
+    ids.forEach(i=>{
+      const cl = s.detached===i ? ' class="del"' : '';
+      const chl = s.changed && s.changed.from===i && s.changed.side==="l" ? ' class="ch"' : '';
+      const chr = s.changed && s.changed.from===i && s.changed.side==="r" ? ' class="ch"' : '';
+      h+='<tr'+cl+'><td>'+s.nodes[i].v+'</td><td'+chl+'>'+nm(s.nodes[i].l)+'</td><td'+chr+'>'+nm(s.nodes[i].r)+'</td></tr>';
+    });
+    $("links").innerHTML = h+'</tbody></table>';
+  }
+
+  function render(){
+    const s=steps[k];
+    lis.forEach((li,i)=>{ li.className = i===s.lines[s.lines.length-1] ? "on" : (s.lines.includes(i) ? "soft" : ""); });
+    const on = lis[s.lines[s.lines.length-1]]; if(on && on.scrollIntoView){ const box=on.closest(".code"); const r=on.getBoundingClientRect(), b=box.getBoundingClientRect(); if(r.top<b.top||r.bottom>b.bottom) on.scrollIntoView({block:"nearest"}); }
+    $("stepn").textContent = "Step "+(k+1)+" of "+steps.length;
+    $("prog").style.width = ((k+1)/steps.length*100)+"%";
+    $("phase").textContent = s.phase;
+    $("note").textContent = s.note;
+    $("vars").innerHTML = Object.entries(s.vars).map(([n,v])=>'<span class="chip'+(s.changedVar.includes(n)?' ch':'')+'"><b>'+esc(n)+' =</b> '+esc(v)+'</span>').join("");
+    drawTree(s); drawLinks(s);
+    let out=null; for(let i=k;i>=0;i--){ if(steps[i].out){ out=steps[i].out; break; } }
+    $("out").textContent = out || "not returned yet";
+    $("prev").disabled = k===0; $("restart").disabled = k===0; $("next").disabled = k===steps.length-1;
+  }
+
+  $("next").onclick=()=>{ if(k<steps.length-1){ k++; render(); } };
+  $("prev").onclick=()=>{ if(k>0){ k--; render(); } };
+  $("restart").onclick=()=>{ k=0; render(); };
+  document.addEventListener("keydown", e=>{
+    const t=e.target.tagName; if(t==="TEXTAREA"||t==="INPUT"||t==="SELECT") return;
+    if(e.key==="ArrowRight") $("next").click(); else if(e.key==="ArrowLeft") $("prev").click();
+  });
+  sel.onchange=()=>{
+    if(sel.value==="custom"){ $("customPanel").hidden=false; runCustom(); }
+    else { $("customPanel").hidden=true; load(PRESETS[+sel.value]); }
+  };
+  function runCustom(){
+    const err=$("cerr"); err.textContent="";
+    let arr; try{ arr=JSON.parse($("ctree").value); } catch(e){ err.textContent="The tree isn't valid JSON. Use a list like [5,3,6,2,4,null,7]."; return; }
+    if(!Array.isArray(arr) || !arr.every(x=>x===null || Number.isInteger(x))){ err.textContent="Use a list of whole numbers and null, like [5,3,6,null,4]."; return; }
+    const key=Number($("ckey").value.trim());
+    if(!Number.isInteger(key)){ err.textContent="key must be a whole number."; return; }
+    const {nodes, root}=build(arr);
+    if(nodes.length>31){ err.textContent="Keep it to 31 nodes or fewer so the tree stays readable."; return; }
+    const vals=nodes.map(n=>n.v); if(new Set(vals).size!==vals.length){ err.textContent="Values must be unique, as in a BST."; return; }
+    let ok=true; (function chk(id,lo,hi){ if(id<0) return; const v=nodes[id].v; if(v<=lo||v>=hi){ ok=false; return; } chk(nodes[id].l,lo,v); chk(nodes[id].r,v,hi); })(root,-Infinity,Infinity);
+    if(!ok){ err.textContent="That tree isn't a valid BST: every left value must be smaller and every right value bigger than its ancestor."; return; }
+    load({tree:arr, key});
+  }
+  $("crun").onclick=runCustom;
+
+  function setTheme(t){ document.documentElement.setAttribute("data-theme", t); try{ localStorage.setItem("bstdel-theme", t); }catch(e){} }
+  try{ const t=localStorage.getItem("bstdel-theme"); if(t) document.documentElement.setAttribute("data-theme", t); }catch(e){}
+  $("theme").onclick=()=>{
+    const cur=document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
+    setTheme(cur==="dark"?"light":"dark");
+  };
+  load(PRESETS[0]);
+}
+</script>
+
+</body></html>

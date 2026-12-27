@@ -1,0 +1,367 @@
+[
+ {
+  "slug": "sort-an-array-bubble-sort",
+  "topic": "sorting",
+  "title": "Sort an Array (Bubble Sort)",
+  "idea": "Swap neighbours that are out of order; each pass settles the largest value left.",
+  "tags": [
+   "O(n²)",
+   "LeetCode 912"
+  ],
+  "link": "https://leetcode.com/problems/sort-an-array/",
+  "date": "2026-11-14"
+ },
+ {
+  "slug": "sort-an-array-insertion-sort",
+  "topic": "sorting",
+  "title": "Sort an Array (Insertion Sort)",
+  "idea": "Lift out one value, shift bigger ones right, and drop it in the gap.",
+  "tags": [
+   "O(n²)",
+   "LeetCode 912"
+  ],
+  "link": "https://leetcode.com/problems/sort-an-array/",
+  "date": "2026-11-14"
+ },
+ {
+  "slug": "sort-an-array-merge-sort",
+  "topic": "sorting",
+  "title": "Sort an Array (Merge Sort)",
+  "idea": "Split down to single values, then merge sorted halves back together.",
+  "tags": [
+   "O(n log n)",
+   "divide and conquer",
+   "LeetCode 912"
+  ],
+  "link": "https://leetcode.com/problems/sort-an-array/",
+  "date": "2026-11-14"
+ },
+ {
+  "slug": "sort-an-array-quick-sort",
+  "topic": "sorting",
+  "title": "Sort an Array (Quick Sort)",
+  "idea": "Sweep smaller values left of a pivot, then sort each side.",
+  "tags": [
+   "O(n log n) average",
+   "partition",
+   "LeetCode 912"
+  ],
+  "link": "https://leetcode.com/problems/sort-an-array/",
+  "date": "2026-11-14"
+ },
+ {
+  "slug": "sort-an-array-selection-sort",
+  "topic": "sorting",
+  "title": "Sort an Array (Selection Sort)",
+  "idea": "Find the smallest value left and swap it into the next place.",
+  "tags": [
+   "O(n²)",
+   "LeetCode 912"
+  ],
+  "link": "https://leetcode.com/problems/sort-an-array/",
+  "date": "2026-11-14"
+ },
+ {
+  "slug": "round-robin-time-slots",
+  "topic": "linked-lists",
+  "title": "Round Robin Scheduling",
+  "idea": "Processes sit in a circular linked list and take turns on the CPU.",
+  "tags": [
+   "circular list",
+   "scheduling"
+  ],
+  "link": "",
+  "date": "2026-11-08"
+ },
+ {
+  "slug": "design-circular-queue",
+  "topic": "stacks-queues",
+  "title": "Design Circular Queue",
+  "idea": "An array whose front and rear wrap around with modulo.",
+  "tags": [
+   "ring buffer",
+   "LeetCode 622"
+  ],
+  "link": "https://leetcode.com/problems/design-circular-queue/",
+  "date": "2026-09-18"
+ },
+ {
+  "slug": "implement-queue-using-stacks",
+  "topic": "stacks-queues",
+  "title": "Implement Queue using Stacks",
+  "idea": "Pouring one stack into another reverses it, so the oldest value lands on top.",
+  "tags": [
+   "amortized",
+   "LeetCode 232"
+  ],
+  "link": "https://leetcode.com/problems/implement-queue-using-stacks/",
+  "date": "2026-09-17"
+ },
+ {
+  "slug": "tower-of-hanoi",
+  "topic": "recursion",
+  "title": "Tower of Hanoi",
+  "idea": "Watch the recursive solution move the disks, one move at a time.",
+  "tags": [
+   "recursion"
+  ],
+  "link": "",
+  "date": "2026-09-20"
+ },
+ {
+  "slug": "tower-of-hanoi-explicit-stack",
+  "topic": "recursion",
+  "title": "Tower of Hanoi with a Stack",
+  "idea": "Replace recursion with a to-do stack of smaller moves.",
+  "tags": [
+   "explicit stack"
+  ],
+  "link": "",
+  "date": "2026-09-20"
+ },
+ {
+  "slug": "tower-of-hanoi-recursion",
+  "topic": "recursion",
+  "title": "Tower of Hanoi: The Recursion",
+  "idea": "The same puzzle, with the focus on the recursive calls.",
+  "tags": [
+   "call stack"
+  ],
+  "link": "",
+  "date": "2026-09-20"
+ },
+ {
+  "slug": "closest-nodes-queries-in-a-binary-search-tree",
+  "topic": "trees",
+  "title": "Closest Nodes Queries in a Binary Search Tree",
+  "idea": "Find the nearest value at or below, and at or above, each query.",
+  "tags": [
+   "BST",
+   "binary search",
+   "LeetCode 2476"
+  ],
+  "link": "https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/",
+  "date": "2026-11-03"
+ },
+ {
+  "slug": "sibling-node-counter",
+  "topic": "trees",
+  "title": "Count Nodes with a Sibling",
+  "idea": "Every node with two children adds 2 to the count on the way back up.",
+  "tags": [
+   "DFS"
+  ],
+  "link": "",
+  "date": "2026-11-08"
+ },
+ {
+  "slug": "delete-node-in-a-bst",
+  "topic": "trees",
+  "title": "Delete Node in a BST",
+  "idea": "Put the left child in the deleted spot and hang the right side under its largest node.",
+  "tags": [
+   "BST",
+   "LeetCode 450"
+  ],
+  "link": "https://leetcode.com/problems/delete-node-in-a-bst/",
+  "date": "2026-11-06"
+ },
+ {
+  "slug": "lowest-common-ancestor-of-a-binary-search-tree",
+  "topic": "trees",
+  "title": "Lowest Common Ancestor of a Binary Search Tree",
+  "idea": "Walk down until the two targets fall on different sides.",
+  "tags": [
+   "BST",
+   "LeetCode 235"
+  ],
+  "link": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+  "date": "2026-11-08"
+ },
+ {
+  "slug": "lowest-common-ancestor-of-a-binary-tree",
+  "topic": "trees",
+  "title": "Lowest Common Ancestor of a Binary Tree",
+  "idea": "The first node that hears back from both sides is the answer.",
+  "tags": [
+   "DFS",
+   "LeetCode 236"
+  ],
+  "link": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+  "date": "2026-11-08"
+ },
+ {
+  "slug": "one-pass-tree-traversals",
+  "topic": "trees",
+  "title": "Three Traversals in One Pass",
+  "idea": "Visit each node three times with one stack to get preorder, inorder and postorder.",
+  "tags": [
+   "stack",
+   "iterative"
+  ],
+  "link": "",
+  "date": "2026-11-02"
+ },
+ {
+  "slug": "bellman-ford-walkthrough",
+  "topic": "graphs",
+  "title": "Bellman-Ford",
+  "idea": "Relax every edge again and again until the distances settle.",
+  "tags": [
+   "shortest path"
+  ],
+  "link": "",
+  "date": "2026-10-15"
+ },
+ {
+  "slug": "bellman-ford-cycle-detector",
+  "topic": "graphs",
+  "title": "Bellman-Ford: Negative Cycles",
+  "idea": "If one extra pass still improves a distance, there is a negative cycle.",
+  "tags": [
+   "cycle detection"
+  ],
+  "link": "",
+  "date": "2026-10-14"
+ },
+ {
+  "slug": "ecograph-dijkstra",
+  "topic": "graphs",
+  "title": "Dijkstra on a Small City",
+  "idea": "Follow the distances, parents and heap as Dijkstra crosses a street map in C++.",
+  "tags": [
+   "heap",
+   "shortest path"
+  ],
+  "link": "",
+  "date": "2026-10-22"
+ },
+ {
+  "slug": "number-of-ways-to-arrive-at-destination-ways-array",
+  "topic": "graphs",
+  "title": "Number of Ways to Arrive at Destination (the ways[] fix)",
+  "idea": "Tight edges form an ordered graph, so counts can be added as Dijkstra runs.",
+  "tags": [
+   "dijkstra",
+   "shortest path",
+   "counting",
+   "LeetCode 1976"
+  ],
+  "link": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
+  "date": "2026-09-19"
+ },
+ {
+  "slug": "number-of-ways-to-arrive-at-destination-lost-paths",
+  "topic": "graphs",
+  "title": "Number of Ways to Arrive at Destination (why paths get lost)",
+  "idea": "See the moment a tie makes the simple version drop a shortest path.",
+  "tags": [
+   "dijkstra",
+   "shortest path",
+   "counting",
+   "LeetCode 1976"
+  ],
+  "link": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
+  "date": "2026-09-19"
+ },
+ {
+  "slug": "swim-in-rising-water",
+  "topic": "graphs",
+  "title": "Swim in Rising Water",
+  "idea": "Cells open as the water climbs; find the earliest time a path exists.",
+  "tags": [
+   "grid",
+   "LeetCode 778"
+  ],
+  "link": "https://leetcode.com/problems/swim-in-rising-water/",
+  "date": "2026-10-16"
+ },
+ {
+  "slug": "accounts-merge-by-index",
+  "topic": "union-find",
+  "title": "Accounts Merge (account indexes as nodes)",
+  "idea": "Account numbers are the nodes, and a repeated email joins two of them.",
+  "tags": [
+   "union by size",
+   "dictionary",
+   "LeetCode 721"
+  ],
+  "link": "https://leetcode.com/problems/accounts-merge/",
+  "date": "2026-10-28"
+ },
+ {
+  "slug": "accounts-merge-by-email",
+  "topic": "union-find",
+  "title": "Accounts Merge (emails as nodes)",
+  "idea": "Every email is a node, and a shared email links two accounts.",
+  "tags": [
+   "union by size",
+   "LeetCode 721"
+  ],
+  "link": "https://leetcode.com/problems/accounts-merge/",
+  "date": "2026-10-27"
+ },
+ {
+  "slug": "redundant-connection",
+  "topic": "union-find",
+  "title": "Redundant Connection",
+  "idea": "Join edges one by one; the edge whose ends are already joined closes the cycle.",
+  "tags": [
+   "cycle detection",
+   "LeetCode 684"
+  ],
+  "link": "https://leetcode.com/problems/redundant-connection/",
+  "date": "2026-10-25"
+ },
+ {
+  "slug": "best-time-to-buy-and-sell-stock-ii",
+  "topic": "dynamic-programming",
+  "title": "Best Time to Buy and Sell Stock II",
+  "idea": "Seven solutions compared, from recursion with memo down to two numbers.",
+  "tags": [
+   "memo",
+   "state machine",
+   "LeetCode 122"
+  ],
+  "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
+  "date": "2026-12-27"
+ },
+ {
+  "slug": "count-square-submatrices-with-all-ones",
+  "topic": "dynamic-programming",
+  "title": "Count Square Submatrices with All Ones",
+  "idea": "Each cell asks how big a square of 1s can start there; the answers add up to the count.",
+  "tags": [
+   "grid",
+   "2D DP",
+   "LeetCode 1277"
+  ],
+  "link": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/",
+  "date": "2026-12-24"
+ },
+ {
+  "slug": "maximal-square",
+  "topic": "dynamic-programming",
+  "title": "Maximal Square",
+  "idea": "The biggest all-1s square starting at a cell depends on its three neighbours.",
+  "tags": [
+   "grid",
+   "2D DP",
+   "LeetCode 221"
+  ],
+  "link": "https://leetcode.com/problems/maximal-square/",
+  "date": "2026-12-24"
+ },
+ {
+  "slug": "number-of-subarrays-with-bitwise-and-equal-to-gcd-i",
+  "topic": "bit-manipulation",
+  "title": "Number of Subarrays With Bitwise AND Equal to GCD I",
+  "idea": "Group runs that share the same GCD and AND, and carry only the groups forward.",
+  "tags": [
+   "gcd",
+   "dictionary"
+  ],
+  "link": "",
+  "date": "2026-12-27"
+ }
+]
