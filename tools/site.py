@@ -12,6 +12,7 @@ import argparse, datetime, html, json, re, sys
 from html.parser import HTMLParser
 from pathlib import Path
 
+SITE = "https://space-fighter.github.io/DSA-VIZUALIZER/"
 ROOT = Path(__file__).resolve().parent.parent
 CATALOG = ROOT / "catalog.json"
 TOPICS = {  # folder: heading, in home page order
@@ -120,9 +121,10 @@ def build():
     (ROOT / "index.html").write_text(page, "utf8")
     md = ["# DSA Viz", "",
           "Step through data structure and algorithm solutions one line at a time.", "",
-          "Open `index.html` for the searchable home page. Every visualizer is one self-contained HTML file.", ""]
+          f"**Open the site: {SITE}**", "",
+          f"{len(items)} visualizers, searchable by problem, topic or technique.", ""]
     for k, name, xs in groups:
-        md += [f"## {name}", ""] + [f'- [{x["title"]}]({k}/{x["slug"]}/index.html): {x["idea"]}' for x in xs] + [""]
+        md += [f"## {name}", ""] + [f'- [{x["title"]}]({SITE}{k}/{x["slug"]}/): {x["idea"]}' for x in xs] + [""]
     md += ["## Adding one", "", "```", "python3 tools/site.py add page.html --topic graphs --slug my-problem \\",
            '  --title "My Problem" --idea "One plain sentence."', "```", "",
            "`index.html` and this file are generated from `catalog.json`; do not edit them by hand.", ""]
