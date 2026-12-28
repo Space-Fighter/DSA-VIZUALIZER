@@ -1,5 +1,20 @@
 [
  {
+  "slug": "3sum",
+  "topic": "arrays",
+  "title": "3Sum",
+  "idea": "Sort, fix one number, then find the other two with pointers from both ends.",
+  "tags": [
+   "LeetCode 15",
+   "Medium",
+   "Array",
+   "Two Pointers",
+   "Sorting"
+  ],
+  "link": "https://leetcode.com/problems/3sum/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "best-time-to-buy-and-sell-stock",
   "topic": "arrays",
   "title": "Best Time to Buy and Sell Stock",
@@ -25,6 +40,21 @@
    "Simulation"
   ],
   "link": "https://leetcode.com/problems/concatenation-of-array/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "container-with-most-water",
+  "topic": "arrays",
+  "title": "Container With Most Water",
+  "idea": "Start as wide as possible, and always move the shorter line.",
+  "tags": [
+   "LeetCode 11",
+   "Medium",
+   "Array",
+   "Two Pointers",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/container-with-most-water/",
   "date": "2026-12-29"
  },
  {
@@ -58,6 +88,19 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "count-frequency-staircase-subarray",
+  "topic": "arrays",
+  "title": "Count Frequency Staircase Subarrays",
+  "idea": "Fix the left end, grow to the right, and keep count of how many values have the right frequency.",
+  "tags": [
+   "LeetCode contest",
+   "Array",
+   "Hash Table"
+  ],
+  "link": "",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "encode-and-decode-strings",
   "topic": "arrays",
   "title": "Encode and Decode Strings",
@@ -70,6 +113,20 @@
    "Design"
   ],
   "link": "https://neetcode.io/problems/string-encode-and-decode/question",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "find-pivot-index",
+  "topic": "arrays",
+  "title": "Find Pivot Index",
+  "idea": "Know the total and the left sum, and the right sum follows.",
+  "tags": [
+   "LeetCode 724",
+   "Easy",
+   "Array",
+   "Prefix Sum"
+  ],
+  "link": "https://leetcode.com/problems/find-pivot-index/",
   "date": "2026-12-29"
  },
  {
@@ -115,6 +172,20 @@
    "Sliding Window"
   ],
   "link": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "longest-subarray-with-sum-k",
+  "topic": "arrays",
+  "title": "Longest Subarray with Sum K",
+  "idea": "Remember where each running total first appeared, so the subarray is as long as possible.",
+  "tags": [
+   "Medium",
+   "GeeksforGeeks",
+   "Prefix Sum",
+   "Hash Table"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/longest-sub-array-with-sum-k0809/1",
   "date": "2026-12-29"
  },
  {
@@ -251,6 +322,64 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "range-sum-query-immutable",
+  "topic": "arrays",
+  "title": "Range Sum Query - Immutable",
+  "idea": "Store running totals once, then every range sum is one subtraction.",
+  "tags": [
+   "LeetCode 303",
+   "Easy",
+   "Array",
+   "Design",
+   "Prefix Sum"
+  ],
+  "link": "https://leetcode.com/problems/range-sum-query-immutable/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "range-sum-query-2d-immutable",
+  "topic": "arrays",
+  "title": "Range Sum Query 2D - Immutable",
+  "idea": "Store the sum of every corner rectangle, then combine four of them.",
+  "tags": [
+   "LeetCode 304",
+   "Medium",
+   "Array",
+   "Design",
+   "Matrix"
+  ],
+  "link": "https://leetcode.com/problems/range-sum-query-2d-immutable/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "remove-duplicates-from-sorted-array",
+  "topic": "arrays",
+  "title": "Remove Duplicates from Sorted Array",
+  "idea": "One pointer reads every number, the other marks where the next new one goes.",
+  "tags": [
+   "LeetCode 26",
+   "Easy",
+   "Array",
+   "Two Pointers"
+  ],
+  "link": "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "remove-duplicates-from-sorted-array-ii",
+  "topic": "arrays",
+  "title": "Remove Duplicates from Sorted Array II",
+  "idea": "A number may stay unless it equals the one two places back in the kept part.",
+  "tags": [
+   "LeetCode 80",
+   "Medium",
+   "Array",
+   "Two Pointers"
+  ],
+  "link": "https://leetcode.com/problems/remove-duplicates-from-sorted-array-ii/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "sliding-window-maximum",
   "topic": "arrays",
   "title": "Sliding Window Maximum",
@@ -296,6 +425,21 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "trapping-rain-water",
+  "topic": "arrays",
+  "title": "Trapping Rain Water",
+  "idea": "The lower side decides the water level, so always settle that side first.",
+  "tags": [
+   "LeetCode 42",
+   "Hard",
+   "Array",
+   "Two Pointers",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/trapping-rain-water/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "two-sum",
   "topic": "arrays",
   "title": "Two Sum",
@@ -307,6 +451,21 @@
    "Hash Table"
   ],
   "link": "https://leetcode.com/problems/two-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "two-sum-ii-input-array-is-sorted",
+  "topic": "arrays",
+  "title": "Two Sum II - Input Array Is Sorted",
+  "idea": "Too small? Move the left pointer. Too big? Move the right one.",
+  "tags": [
+   "LeetCode 167",
+   "Medium",
+   "Array",
+   "Two Pointers",
+   "Binary Search"
+  ],
+  "link": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
   "date": "2026-12-29"
  },
  {
@@ -322,6 +481,20 @@
    "Sorting"
   ],
   "link": "https://leetcode.com/problems/valid-anagram/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "valid-palindrome",
+  "topic": "arrays",
+  "title": "Valid Palindrome",
+  "idea": "Walk in from both ends, skip what is not a letter or digit, and compare.",
+  "tags": [
+   "LeetCode 125",
+   "Easy",
+   "Two Pointers",
+   "String"
+  ],
+  "link": "https://leetcode.com/problems/valid-palindrome/",
   "date": "2026-12-29"
  },
  {

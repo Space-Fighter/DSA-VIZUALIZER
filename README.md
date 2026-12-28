@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-54 visualizers, grouped like my notes and searchable by problem, topic or technique.
+66 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -48,11 +48,34 @@ Step through data structure and algorithm solutions one line at a time.
 - [Minimum Window Substring](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/minimum-window-substring/): Grow until every needed letter is inside, then shrink as far as possible.
 - [Sliding Window Maximum](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/sliding-window-maximum/): Keep a queue of indices whose values only fall, so the front is always the maximum.
 
+### Two pointers
+
+- [Valid Palindrome](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/valid-palindrome/): Walk in from both ends, skip what is not a letter or digit, and compare.
+- [Two Sum II - Input Array Is Sorted](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/two-sum-ii-input-array-is-sorted/): Too small? Move the left pointer. Too big? Move the right one.
+- [3Sum](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/3sum/): Sort, fix one number, then find the other two with pointers from both ends.
+- [Remove Duplicates from Sorted Array](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/remove-duplicates-from-sorted-array/): One pointer reads every number, the other marks where the next new one goes.
+- [Remove Duplicates from Sorted Array II](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/remove-duplicates-from-sorted-array-ii/): A number may stay unless it equals the one two places back in the kept part.
+- [Container With Most Water](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/container-with-most-water/): Start as wide as possible, and always move the shorter line.
+- [Trapping Rain Water](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/trapping-rain-water/): The lower side decides the water level, so always settle that side first.
+
 ### Prefix sum
+
+#### Basic 1D prefix sum
+
+- [Range Sum Query - Immutable](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/range-sum-query-immutable/): Store running totals once, then every range sum is one subtraction.
 
 #### Prefix sum + hashmap
 
 - [Subarray Sum Equals K](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/subarray-sum-equals-k/): A subarray sums to k when two running totals differ by k, so count earlier totals in a dict.
+- [Longest Subarray with Sum K](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-subarray-with-sum-k/): Remember where each running total first appeared, so the subarray is as long as possible.
+
+#### Pivot
+
+- [Find Pivot Index](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/find-pivot-index/): Know the total and the left sum, and the right sum follows.
+
+#### Range sum 2D
+
+- [Range Sum Query 2D - Immutable](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/range-sum-query-2d-immutable/): Store the sum of every corner rectangle, then combine four of them.
 
 <br>
 
@@ -60,6 +83,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 #### Two pointers
 
+- [Count Frequency Staircase Subarrays](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/count-frequency-staircase-subarray/): Fix the left end, grow to the right, and keep count of how many values have the right frequency.
 - [Number of Subarrays With Bitwise AND Equal to GCD I](https://space-fighter.github.io/DSA-VIZUALIZER/bit-manipulation/number-of-subarrays-with-bitwise-and-equal-to-gcd-i/): Group subarrays that share the same GCD and AND, and carry only the groups forward.
 
 ## Hashing
