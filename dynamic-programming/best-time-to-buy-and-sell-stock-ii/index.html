@@ -57,7 +57,7 @@ td.now{background:var(--cur);font-weight:600}td.new{background:var(--good-bg);fo
 <nav class="tabs" aria-label="Sections"><div class="tabs" style="margin:0" id="who"></div></nav>
 <nav class="tabs" aria-label="Method" id="metnav"><span>Method</span><div class="tabs" style="margin:0" id="met"></div></nav>
 <main>
-<div><section class="panel code"><h2><b id="ctitle"></b><span>Python</span></h2><div id="lnk" style="padding:0 16px 6px;margin-top:-8px"></div><div class="scroll"><ol id="code" class="mono"></ol></div><div id="cxs"></div></section>
+<div><section class="panel code"><h2><b id="ctitle"></b><span>Python</span></h2><div class="scroll"><ol id="code" class="mono"></ol></div><div id="cxs"></div></section>
 <section class="panel" id="fxp"><h2 id="fh"></h2><div id="fst"></div><h3 id="fh3"></h3><div id="ffx"></div></section>
 <section class="panel" id="stkw"><h2>Call stack</h2><ol id="stk" class="mono"></ol><p class="cap">The newest call is at the bottom.</p></section></div>
 <div class="right">
@@ -74,7 +74,6 @@ td.now{background:var(--cur);font-weight:600}td.new{background:var(--good-bg);fo
 #con table{margin:4px 0}#con td.ok{cursor:pointer}#con td.ok:hover{text-decoration:underline}#con .need{margin:10px 0 8px;padding:8px 12px;border-left:3px solid var(--c1);background:var(--bg);border-radius:0 8px 8px 0}h3.nd{margin:12px 0 6px!important}.st{margin:0 0 12px;padding-left:20px}.st ul{padding-left:20px;margin:4px 0 0;list-style:circle}.st li,#con .st li{margin:0 0 4px}.fx,#con pre.fx{margin:0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:12.5px;line-height:1.65;overflow-x:auto;border:1px solid var(--line)}#fxp h3,#con .sf h3{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 6px}#chart.ln{display:block;height:auto}#chart.ln svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#chart.ln svg .m{fill:var(--muted)}#con .sf h3:not(:first-child){margin-top:14px}.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px 24px;align-items:start}#con .sf table{margin:0}#con .sf th{padding:4px 8px;line-height:1.35}#con .sf td{padding:0 8px;white-space:nowrap;font-weight:500}.sk{display:inline-block;width:16px;height:16px;border:1px solid var(--line);border-radius:4px;vertical-align:-3px}.sk.new{background:var(--good-bg)}#con .big{font-size:19px;font-weight:600;color:var(--good)}#con li{margin-bottom:6px;max-width:75ch}
 </style>
 <div id="con" hidden>
-<nav class="go jump" id="jump" aria-label="Jump to a method"></nav>
 <section class="panel"><h2>Take every trade that pays, one stock at a time</h2><p>You may buy and sell as often as you like, even on the same day, but you can hold only one stock. For <code>[7, 1, 5, 3, 6, 4]</code> the best plan makes two trades.</p><div id="d1"></div><p class="big mono">(5 − 1) + (6 − 3) = 7</p><p>Problem 121 allows one trade only, so its answer for the same prices is 5.</p></section>
 <section class="panel"><h2>Every day you are in one of two situations</h2><p>Either you own nothing, or you own a stock. Each day you pick an arrow. That is the whole problem.</p><div id="d2"></div></section>
 <section class="panel"><h2>The one difference: when do you count the money?</h2><p>Buy at 2 and sell at 9. Both ways end with 7.</p><div class="cols"><div><h3>State = day bought: count at selling time</h3><div id="d3a"></div><p>To work out <code>9 − 2</code> later, the state must remember <b>which day</b> you bought. So there are n + 1 states.</p></div><div><h3>State = holding or buy flag: count as it happens</h3><div id="d3b"></div><p>The 2 is paid at once and can be forgotten. So there are only 2 states.</p></div></div></section>
@@ -95,7 +94,7 @@ hold = max(hold,  p + free)     # keep, or sell
 #question h2{font-size:22px;line-height:1.2;margin-bottom:8px}#question p{max-width:70ch;margin:0 0 12px}#question li{margin-bottom:5px;max-width:75ch}#question h3{font-size:16px;font-weight:600;margin:18px 0 8px}#question .exm{border-left:2px solid var(--line);padding-left:16px;margin-bottom:18px}#question svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#question svg .m{fill:var(--muted)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.head h2{margin:0}
 summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px;padding:4px 8px;border-radius:8px;font-weight:600}summary::-webkit-details-marker{display:none}summary:hover{background:var(--btn)}summary::before{content:"";flex:none;border-left:8px solid var(--ink);border-block:5px solid transparent;margin:0 4px;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}
-.tabs>.by{width:auto;white-space:nowrap;margin-left:12px}@media(max-width:480px){.tabs>.by{margin:0;width:100%}}.cx{width:100%;border-collapse:collapse;font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif;text-align:left;margin-top:12px;color:var(--ink)}.cx th,.cx td{border:0;border-top:1px solid var(--line);padding:7px 16px;height:auto;min-width:0;text-align:left;vertical-align:top}.cx th{color:var(--muted);font-weight:500;width:1%;white-space:nowrap;font-size:14px}.cx td:nth-child(2){font-weight:600;width:1%;white-space:nowrap}.go{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center;font:500 14px/1.4 "Schibsted Grotesk",system-ui,sans-serif}.go a{color:var(--accent);text-underline-offset:3px;padding:9px 0}.go a:hover{text-decoration-thickness:2px}h3 .go{display:inline-flex;margin-left:12px}h3 .go a{padding:4px 0}.jump{margin-bottom:16px;gap:0 18px}.jump b{font-weight:500;color:var(--muted)}.hit{animation:hit 2.2s ease-out}@keyframes hit{0%,55%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}.lang>summary{font-size:20px}.grp>summary{font-size:17px}.kids{border-left:1px solid var(--line);margin-left:15px}.kids{padding-left:12px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:0 10px 4px 16px}@media(max-width:480px){.kids{padding-left:2px;margin-left:8px}}
+.tabs>.by{width:auto;white-space:nowrap;margin-left:12px}@media(max-width:480px){.tabs>.by{margin:0;width:100%}}.cx{width:100%;border-collapse:collapse;font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif;text-align:left;margin-top:12px;color:var(--ink)}.cx th,.cx td{border:0;border-top:1px solid var(--line);padding:7px 16px;height:auto;min-width:0;text-align:left;vertical-align:top}.cx th{color:var(--muted);font-weight:500;width:1%;white-space:nowrap;font-size:14px}.cx td:nth-child(2){font-weight:600;width:1%;white-space:nowrap}.hl{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}.hl:hover{color:var(--accent)}.fl{display:block;min-height:1.65em}.mark{outline:3px solid var(--c1);outline-offset:4px;border-radius:8px}section.mark{outline-offset:0;border-radius:12px}.lang>summary{font-size:20px}.grp>summary{font-size:17px}.kids{border-left:1px solid var(--line);margin-left:15px}.kids{padding-left:12px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;flex-wrap:wrap;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:2px;margin-left:8px}}
 .src{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}.src li{white-space:pre;padding:0 14px 0 16px}
 </style>
 <section class="panel" id="codes" hidden><div class="head"><h2>All solutions</h2><div class="tools"><button type="button" id="oa">Open all</button><button type="button" id="ca">Close all</button></div></div><div id="tog"></div></section>
@@ -243,7 +242,7 @@ s_opt:`cur[1] ← ahead[1]  # skip
 cur[0] ← ahead[1]  # sell
          ahead[0]  # keep
 # only the next row, so two arrays are enough`};
-const pre=s=>`<pre class="fx mono">${s.split('\n').map(l=>{const c=l.indexOf('#');return c<0?l:l.slice(0,c)+'<span class="cm">'+l.slice(c)+'</span>'}).join('\n')}</pre>`;
+const pre=s=>`<pre class="fx mono">${s.split('\n').map(l=>{const c=l.indexOf('#');return c<0?l:l.slice(0,c)+'<span class="cm">'+l.slice(c)+'</span>'}).map(l=>`<span class="fl">${l||' '}</span>`).join('')}</pre>`;
 const fx=k=>pre(FX[k])+(ND[k]?`<h3 class="nd">What each state needs</h3>${pre(ND[k])}`:'');
 // click a box: which states does it need?
 const NEEDS={
@@ -287,7 +286,7 @@ function concept(){
 }
 const $=i=>document.getElementById(i);
 const WHO={q:['Question',[]],k:['Code',[]],c:['Concept',[]],u:['Yours',['dfs','it','gr']],m:['Mine',['dfs','it']],s:["Striver's",['dfs','tab','opt']]};
-const TYPES=[['State: day bought','(i, state)',[['u_dfs','DFS + memo','top-down, O(n²) space'],['u_it','Loop, one array','bottom-up, O(n) space']]],['State: holding or not','(i, holding)',[['m_dfs','DFS + memo','top-down, O(n) space'],['m_it','Loop, two numbers','bottom-up, O(1) space']]],['State: buy flag','(ind, buy)',[['s_dfs','DFS + memo','top-down, O(n) space'],['s_tab','Loop, 2D table','bottom-up, O(n) space'],['s_opt','Loop, two arrays','bottom-up, O(1) space']]],['No state: greedy','take every climb',[['u_gr','Greedy','one pass, O(1) space']]]];
+const TYPES=[['State: day bought','(i, state)',[['u_dfs','DFS + memo','top-down, O(n²) space'],['u_it','Loop, one array','bottom-up, O(n) space']],'u'],['State: holding or not','(i, holding)',[['m_dfs','DFS + memo','top-down, O(n) space'],['m_it','Loop, two numbers','bottom-up, O(1) space']],'m'],['State: buy flag','(ind, buy)',[['s_dfs','DFS + memo','top-down, O(n) space'],['s_tab','Loop, 2D table','bottom-up, O(n) space'],['s_opt','Loop, two arrays','bottom-up, O(1) space']],'s'],['No state: greedy','take every climb',[['u_gr','Greedy','one pass, O(1) space']],'g']];
 const typeOf=k=>TYPES.findIndex(t=>t[2].some(v=>v[0]===k)),setKey=k=>{[who,met]=k.split('_')};
 const HOW={u_gr:'No table at all: walk along the price line once and add every upward step.',u_dfs:'The state is the day you bought, or n when you own nothing.',u_it:'The loop keeps one array of n + 1 slots, one per state, and runs from the last day back.',m_dfs:'The state is only a yes or no: do you hold a stock? Pay when you buy, collect when you sell.',m_it:'The same recurrence from the last day back, with two numbers.',s_dfs:'f(ind, buy): buy is 1 when you are allowed to buy, 0 when you must hold or sell.',s_tab:"The same recurrence as a table with two columns.",s_opt:'Each day only needs the day after it, so two small arrays are enough.'};
 const LINES={
@@ -430,12 +429,12 @@ function draw(){
 }
 const go=k=>{at=Math.max(0,Math.min(S.length-1,k));draw()};
 function load(k=0){
-  const c='ckq'.includes(who),ty=c?-1:typeOf(key());
+  unmark();const c='ckq'.includes(who),ty=c?-1:typeOf(key());
  for(const b of document.querySelectorAll('#who button'))b.setAttribute('aria-pressed',b.dataset.w?b.dataset.w===who:+b.dataset.t===ty);
  $('metnav').hidden=c||TYPES[ty][2].length<2;$('con').hidden=who!=='c';$('codes').hidden=who!=='k';$('question').hidden=who!=='q';{const h=c?HASH[who]:'steps-'+key().replace('_','-');if(!location.hash.slice(1).startsWith(h))try{history.replaceState(null,'','#'+h)}catch{}}document.querySelector('main').hidden=c;$('tools').hidden=c;
  if(c){$('how').textContent='The problem: buy and sell as often as you like, hold at most one stock, and make the most profit.';return}
  $('met').innerHTML=TYPES[ty][2].map(([k,n])=>`<button type="button" data-m="${k}" aria-pressed="${k===key()}">${n}</button>`).join('');
- $('how').textContent=HOW[key()];$('cxs').innerHTML=cx(key());const g=met==='gr';$('fh').textContent=g?'Idea and formula':'State and DP formula';$('fh3').textContent=g?'Formula':'DP formula';$('fst').innerHTML=g?GST:ST[who];$('ffx').innerHTML=fx(key());$('ctitle').textContent=TYPES[ty][2].find(v=>v[0]===key())[1];$('lnk').innerHTML=links(key(),'concept','code');last=key();
+ $('how').textContent=HOW[key()];$('cxs').innerHTML=cx(key());const g=met==='gr';$('fh').textContent=g?'Idea and formula':'State and DP formula';$('fh3').textContent=g?'Formula':'DP formula';$('fst').innerHTML=g?GST:ST[who];$('ffx').innerHTML=fx(key());$('ctitle').innerHTML=hl('concept',key(),TYPES[ty][2].find(v=>v[0]===key())[1]);last=key();
  doc=false;$('code').innerHTML=SRC[key()].map(l=>`<li>${hi(l)||" "}</li>`).join('');
  S=simulate(key(),P);go(k)}
 $('who').innerHTML=['q','k','c'].map(k=>`<button type="button" data-w="${k}">${WHO[k][0]}</button>`).join('')+'<span class="by">Step through by state:</span>'+TYPES.map(([n],i)=>`<button type="button" data-t="${i}">${['Day bought','Holding or not','Buy flag','Greedy'][i]}</button>`).join('');
@@ -454,26 +453,29 @@ addEventListener('keydown',e=>{if('ckq'.includes(who)||/^(SELECT|INPUT|TEXTAREA)
 concept();
 // ---------- code toggles and question ----------
 const HASH={q:'question',k:'code',c:'concept'};let last='';
-// links: #concept-u-dfs, #code-u-dfs, #steps-u-dfs
-const goTo=(tab,k)=>`<a href="#${tab}-${k.replace('_','-')}">`,TO={concept:'Concept',code:'Full code',steps:'Step through'};
-const links=(k,...tabs)=>`<span class="go">${tabs.map(t=>goTo(t,k)+TO[t]+'</a>').join('')}</span>`;
+const unmark=()=>document.querySelectorAll('.mark').forEach(x=>x.classList.remove('mark'));
+// headings are links. #concept-u = a state, #concept-u-dfs = one method; the same for #code- and #steps-
+const readHash=()=>{const[tab,a,b]=location.hash.slice(1).split('-'),w=Object.keys(HASH).find(x=>HASH[x]===tab),k=CODE[a+'_'+b]?a+'_'+b:null;return w||tab==='steps'?{w,k,s:k?null:TYPES.some(t=>t[3]===a)?a:null}:null};
+const hl=(tab,id,text)=>`<a class="hl" href="#${tab}-${id.replace('_','-')}">${text}</a>`;
+function spot({w,k,s}){let e;
+ if(w==='c')e=k?document.querySelector(`#con [data-fx="${k}"]`):s&&document.querySelector(s==='g'?'#gst':`#con [data-st=${s}]`);
+ if(w==='k')e=document.querySelector(k?`#tog [data-k="${k}"]`:`#tog [data-s="${s}"]`);
+ if(!e)return;if(w==='c'&&(s||k==='u_gr'))e=e.closest('section');for(let d=e;w==='k'&&d;d=d.parentElement.closest('details'))d.open=true;
+ unmark();e.classList.add('mark');const r=e.getBoundingClientRect();scrollTo({top:scrollY+r.top-60})}
+addEventListener('hashchange',()=>{const r=readHash();if(!r)return;if(r.w){who=r.w;load();spot(r)}else{const k=r.k||last||'u_dfs';setKey(k);load(k===last?at:0);$('who').scrollIntoView({block:'start'})}});
+document.querySelectorAll('#con [data-fx]').forEach(e=>{const h=e.previousElementSibling;h.innerHTML=hl('code',e.dataset.fx,h.textContent)});
+document.querySelectorAll('#con .sf [data-st]').forEach(e=>{const h=e.closest('section').querySelector('h2');h.innerHTML=hl('code',e.dataset.st,h.textContent)});
+{const h=$('gst').closest('section').querySelector('h2');h.innerHTML=hl('code','g',h.textContent)}
 const togs=open=>document.querySelectorAll('#tog details').forEach(d=>d.open=open);
-const one=([k,a,b])=>{doc=false;return `<details data-k="${k}"><summary>${a} <span>${b}</span></summary><div class="code"><div class="cp">${links(k,'concept','steps')}<button type="button" data-c="${k}">Copy</button></div><div class="scroll"><ol class="src mono">${SRC[k].map(l=>`<li>${hi(l)||" "}</li>`).join('')}</ol></div>${cx(k)}</div></details>`};
-$('tog').innerHTML=`<details class="lang" open><summary>Python</summary><div class="kids">${TYPES.map(([g,n,xs])=>`<details class="grp"><summary>${g} <span>${n} · ${xs.length} method${xs.length>1?'s':''}</span></summary><div class="kids">${xs.map(one).join('')}</div></details>`).join('')}</div></details>`;
+const one=([k,a,b])=>{doc=false;return `<details data-k="${k}"><summary>${hl('concept',k,a)} <span>${b}</span></summary><div class="code"><div class="cp"><button type="button" data-c="${k}">Copy</button></div><div class="scroll"><ol class="src mono">${SRC[k].map(l=>`<li>${hi(l)||" "}</li>`).join('')}</ol></div>${cx(k)}</div></details>`};
+$('tog').innerHTML=`<details class="lang" open><summary>Python</summary><div class="kids">${TYPES.map(([g,n,xs,s])=>`<details class="grp" data-s="${s}"><summary>${hl('concept',s,g)} <span>${n} · ${xs.length} method${xs.length>1?'s':''}</span></summary><div class="kids">${xs.map(one).join('')}</div></details>`).join('')}</div></details>`;
 $('oa').onclick=()=>togs(true);$('ca').onclick=()=>togs(false);
 $('tog').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const code=CODE[b.dataset.c];let ok=true;try{await navigator.clipboard.writeText(code)}catch{const t=document.createElement('textarea');t.value=code;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}b.textContent=ok?'Copied':'Copy blocked';setTimeout(()=>b.textContent='Copy',1500)};
 document.querySelectorAll('[data-sl]').forEach(e=>{const a=e.dataset.sl.split(',').map(Number);e.innerHTML=slope(a,a.length-1)});
-const readHash=()=>{const[tab,a,b]=location.hash.slice(1).split('-'),k=CODE[a+'_'+b]?a+'_'+b:null,w=Object.keys(HASH).find(x=>HASH[x]===tab);return w||tab==='steps'?{w,k}:null};
-function spot(w,k){let e=document.querySelector(w==='c'?`#con [data-fx="${k}"]`:`#tog [data-k="${k}"]`);if(!e)return;
- if(w==='k')for(let d=e;d;d=d.parentElement.closest('details'))d.open=true;else if(e.parentElement.querySelector('[data-fx]')===e)e=e.closest('section');
- (w==='c'&&e.tagName!=='SECTION'?e.previousElementSibling:e).scrollIntoView({block:'start'});document.querySelectorAll('.hit').forEach(x=>x.classList.remove('hit'));void e.offsetWidth;e.classList.add('hit')}
-addEventListener('hashchange',()=>{const r=readHash();if(!r)return;if(r.w){who=r.w;load();if(r.k)spot(r.w,r.k)}else{const k=r.k||last||'u_dfs';setKey(k);load(k===last?at:0);$('who').scrollIntoView({block:'start'})}});
-document.querySelectorAll('#con [data-fx]').forEach(e=>e.previousElementSibling.insertAdjacentHTML('beforeend',links(e.dataset.fx,'code','steps')));
-$('jump').innerHTML='<b>Jump to:</b>'+TYPES.flatMap(([n,,v])=>v.map(([k,m])=>goTo('concept',k)+(v.length>1?n.replace('State: ','').replace(/^./,c=>c.toUpperCase())+': '+m:m)+'</a>')).join('');
 const root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,lab=()=>$('theme').textContent=dark()?'Light theme':'Dark theme';
 try{const t=localStorage.getItem('s2-theme');if(t)root.dataset.theme=t}catch{}
 $('theme').onclick=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('s2-theme',t)}catch{}lab()};lab();
-const start=d=>{d=d||{};if(WHO[d.who])who=d.who;const r=readHash();if(r){if(r.w)who=r.w;else setKey(r.k||'u_dfs')}if(LINES[who+'_'+d.met])met=d.met;if(d.own!=null)$('own').value=d.own;pick(d.ex??'0',d.at||0);if(r&&r.w&&r.k)setTimeout(()=>spot(r.w,r.k),60)};
+const start=d=>{d=d||{};if(WHO[d.who])who=d.who;const r=readHash();if(r){if(r.w)who=r.w;else setKey(r.k||'u_dfs')}if(LINES[who+'_'+d.met])met=d.met;if(d.own!=null)$('own').value=d.own;pick(d.ex??'0',d.at||0);if(r&&r.w&&(r.k||r.s))setTimeout(()=>spot(r),60)};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({who,met,ex,at,own:$('own').value}));hot?.ready?hot.ready(start):start(hot?.data);
 globalThis.__t={simulate,AT,CODE,parse};
 
