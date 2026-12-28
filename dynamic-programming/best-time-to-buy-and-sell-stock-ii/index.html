@@ -72,13 +72,13 @@ td.now{background:var(--cur);font-weight:600}td.new{background:var(--good-bg);fo
 #con svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#con svg .m{fill:var(--muted)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.cols>div{border:1px solid var(--line);border-radius:10px;padding:14px}
 #con pre{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:13px;line-height:1.8;overflow-x:auto}
-#con table{margin:4px 0}.st{margin:0 0 12px;padding-left:20px}.st ul{padding-left:20px;margin:4px 0 0;list-style:circle}.st li,#con .st li{margin:0 0 4px}.fx,#con pre.fx{margin:0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:12.5px;line-height:1.65;overflow-x:auto;border:1px solid var(--line)}#fxp h3,#con .sf h3{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 6px}#chart.ln{display:block;height:auto}#chart.ln svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#chart.ln svg .m{fill:var(--muted)}#con .sf h3:not(:first-child){margin-top:14px}.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px 24px;align-items:start}#con .sf table{margin:0}#con .sf th{padding:4px 8px;line-height:1.35}#con .sf td{padding:0 8px;white-space:nowrap;font-weight:500}.sk{display:inline-block;width:16px;height:16px;border:1px solid var(--line);border-radius:4px;vertical-align:-3px}.sk.new{background:var(--good-bg)}#con .big{font-size:19px;font-weight:600;color:var(--good)}#con li{margin-bottom:6px;max-width:75ch}
+#con table{margin:4px 0}#con td.ok{cursor:pointer}#con td.ok:hover{text-decoration:underline}#con .need{margin:10px 0 8px;padding:8px 12px;border-left:3px solid var(--c1);background:var(--bg);border-radius:0 8px 8px 0}h3.nd{margin:12px 0 6px!important}.st{margin:0 0 12px;padding-left:20px}.st ul{padding-left:20px;margin:4px 0 0;list-style:circle}.st li,#con .st li{margin:0 0 4px}.fx,#con pre.fx{margin:0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:12.5px;line-height:1.65;overflow-x:auto;border:1px solid var(--line)}#fxp h3,#con .sf h3{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 6px}#chart.ln{display:block;height:auto}#chart.ln svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#chart.ln svg .m{fill:var(--muted)}#con .sf h3:not(:first-child){margin-top:14px}.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px 24px;align-items:start}#con .sf table{margin:0}#con .sf th{padding:4px 8px;line-height:1.35}#con .sf td{padding:0 8px;white-space:nowrap;font-weight:500}.sk{display:inline-block;width:16px;height:16px;border:1px solid var(--line);border-radius:4px;vertical-align:-3px}.sk.new{background:var(--good-bg)}#con .big{font-size:19px;font-weight:600;color:var(--good)}#con li{margin-bottom:6px;max-width:75ch}
 </style>
 <div id="con" hidden>
 <section class="panel"><h2>Take every trade that pays, one stock at a time</h2><p>You may buy and sell as often as you like, even on the same day, but you can hold only one stock. For <code>[7, 1, 5, 3, 6, 4]</code> the best plan makes two trades.</p><div id="d1"></div><p class="big mono">(5 − 1) + (6 − 3) = 7</p><p>Problem 121 allows one trade only, so its answer for the same prices is 5.</p></section>
 <section class="panel"><h2>Every day you are in one of two situations</h2><p>Either you own nothing, or you own a stock. Each day you pick an arrow. That is the whole problem.</p><div id="d2"></div></section>
 <section class="panel"><h2>The one difference: when do you count the money?</h2><p>Buy at 2 and sell at 9. Both ways end with 7.</p><div class="cols"><div><h3>Yours: count at selling time</h3><div id="d3a"></div><p>To work out <code>9 − 2</code> later, the state must remember <b>which day</b> you bought. So there are n + 1 states.</p></div><div><h3>Striver's and mine: count as it happens</h3><div id="d3b"></div><p>The 2 is paid at once and can be forgotten. So there are only 2 states.</p></div></div></section>
-<section class="panel"><h2>The states and formulas</h2><p>Three ways to describe the same problem. In each table a box is one state, for 6 days, so <code>n = 6</code>.</p><p><span class="sk new"></span> can happen<br><span class="sk"></span> can never happen: you only own a stock from the day after you buy it</p></section><section class="panel"><h2>Yours: (i, state)</h2><div class="sf"><div><h3>State variables</h3><div data-st="u"></div><h3>State table, 6 days</h3><div class="scroll" id="t_u"></div><p class="cap"><b>(3, 1)</b>: day 3, you own the stock bought on day 1. State 5 is left out, because a stock bought on the last day can never be sold.<br><b>Size:</b> about n × n / 2 states. At n = 30,000 that is about 450 million, too slow on LeetCode.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="u_dfs"></div><h3>DP formula: loop</h3><div data-fx="u_it"></div></div></div></section><section class="panel"><h2>Mine: (i, holding)</h2><div class="sf"><div><h3>State variables</h3><div data-st="m"></div><h3>State table, 6 days</h3><div class="scroll" id="t_m"></div><p class="cap"><b>(3, True)</b>: day 3, you own a stock. Which day you bought it does not matter, since it is already paid for.<br><b>Size:</b> n × 2 states. At n = 30,000 that is 60,000, easily fast enough.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="m_dfs"></div><h3>DP formula: loop</h3><div data-fx="m_it"></div></div></div></section><section class="panel"><h2>Striver's: (ind, buy)</h2><div class="sf"><div><h3>State variables</h3><div data-st="s"></div><h3>State table, 6 days</h3><div class="scroll" id="t_s"></div><p class="cap"><b>(3, 0)</b>: day 3, you may not buy, because you own a stock.<br><b>Same as mine, with the flag flipped:</b> <code>buy = 1</code> is <code>holding = False</code>, and <code>buy = 0</code> is <code>holding = True</code>.<br><b>Size:</b> n × 2 states.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="s_dfs"></div><h3>DP formula: 2D table</h3><div data-fx="s_tab"></div><h3>DP formula: two arrays</h3><div data-fx="s_opt"></div></div></div></section>
+<section class="panel"><h2>The states and formulas</h2><p>Three ways to describe the same problem. In each table a box is one state, for 6 days, so <code>n = 6</code>.</p><p><span class="sk new"></span> can happen<br><span class="sk"></span> can never happen: you only own a stock from the day after you buy it</p><p><b>Click any green box</b> to see what it needs: <span class="sk" style="background:var(--cur)"></span> the state you picked, <span class="sk" style="box-shadow:inset 0 0 0 3px var(--c1)"></span> the states it needs. They are always one day later, so the days are filled from last to first.</p></section><section class="panel"><h2>Yours: (i, state)</h2><div class="sf"><div><h3>State variables</h3><div data-st="u"></div><h3>State table, 6 days</h3><div class="scroll" id="t_u"></div><p class="need" id="n_u" aria-live="polite"></p><p class="cap">State 5 is left out, because a stock bought on the last day can never be sold.<br><b>Size:</b> about n × n / 2 states. At n = 30,000 that is about 450 million, too slow on LeetCode.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="u_dfs"></div><h3>DP formula: loop</h3><div data-fx="u_it"></div></div></div></section><section class="panel"><h2>Mine: (i, holding)</h2><div class="sf"><div><h3>State variables</h3><div data-st="m"></div><h3>State table, 6 days</h3><div class="scroll" id="t_m"></div><p class="need" id="n_m" aria-live="polite"></p><p class="cap">Which day you bought does not matter, since the stock is already paid for.<br><b>Size:</b> n × 2 states. At n = 30,000 that is 60,000, easily fast enough.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="m_dfs"></div><h3>DP formula: loop</h3><div data-fx="m_it"></div></div></div></section><section class="panel"><h2>Striver's: (ind, buy)</h2><div class="sf"><div><h3>State variables</h3><div data-st="s"></div><h3>State table, 6 days</h3><div class="scroll" id="t_s"></div><p class="need" id="n_s" aria-live="polite"></p><p class="cap"><b>Same as mine, with the flag flipped:</b> <code>buy = 1</code> is <code>holding = False</code>, and <code>buy = 0</code> is <code>holding = True</code>.<br><b>Size:</b> n × 2 states.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="s_dfs"></div><h3>DP formula: 2D table</h3><div data-fx="s_tab"></div><h3>DP formula: two arrays</h3><div data-fx="s_opt"></div></div></div></section>
 <section class="panel"><h2>Why "sell and rebuy today" adds nothing</h2><p><code>b</code> is the buy price, <code>p</code> today's price, <code>s</code> the final sale price.</p><div id="d5"></div><p>Keep holding earns <code>s − b</code>. Selling and rebuying earns <code>(p − b) + (s − p) = s − b</code>. So <code>keep</code> already covers it, and the code leaves that choice out. The same split shows that any long trade is a chain of one-day trades.</p></section>
 <section class="panel"><h2>Your greedy: take every climb</h2><p>Look at the price line. Add up the steps that go <b>up</b>, ignore the steps that go down.</p><div class="sf"><div><div id="g1"></div><p class="cap">[7, 1, 5, 3, 6, 4]: 4 + 3 = 7</p><div id="g2"></div><p class="cap">[1, 2, 3, 4, 5]: 1 + 1 + 1 + 1 = 4, the same as buying at 1 and selling at 5</p></div><div><h3>Variables</h3><div id="gst"></div><h3>Formula</h3><div data-fx="u_gr"></div><h3 style="margin-top:14px">Why it works</h3><ul class="st"><li>Owning a stock overnight earns <code>prices[i+1] − prices[i]</code>.</li><li>So any plan earns the sum of the steps where you own the stock.</li><li>You choose freely, step by step:<ul><li>step goes up: own it</li><li>step goes down: own nothing</li></ul></li><li>No plan can beat taking every positive step and no negative one.</li></ul><h3>How you get here</h3><p class="cap" style="margin:0">DFS + memo → loop → two numbers → greedy. The DP tries both choices each day. The greedy sees that the better choice is always known: just check whether tomorrow is higher.</p></div></div></section>
 <section class="panel"><h2>Recursion asks, memo remembers</h2><p>A call asks each choice for the best future profit, then takes the max. Different paths reach the same <code>(day, state)</code>, and memo answers the second visit at once.</p><div id="d6"></div></section>
@@ -188,7 +188,55 @@ ahead = cur
 
 ahead = [0, 0] at the start        # no days left
 answer = ahead[1]`};
-const fx=k=>`<pre class="fx mono">${FX[k].split('\n').map(l=>{const c=l.indexOf('#');return c<0?l:l.slice(0,c)+'<span class="cm">'+l.slice(c)+'</span>'}).join('\n')}</pre>`;
+const ND={
+u_dfs:`(i, n)     ← (i+1, n)      # skip
+             (i+1, i)      # buy today
+(i, state) ← (i+1, n)      # sell
+             (i+1, state)  # keep`,
+u_it:`dp[n]     ← old dp[n]      # skip
+            old dp[i]      # buy today
+dp[state] ← new dp[n]      # sell
+            old dp[state]  # keep
+# old = day i+1, new = day i, so do dp[n] first`,
+m_dfs:`(i, False) ← (i+1, False)  # skip
+             (i+1, True)   # buy
+(i, True)  ← (i+1, False)  # sell
+             (i+1, True)   # keep`,
+m_it:`free ← old free   # skip
+       old hold   # buy
+hold ← old free   # sell
+       old hold   # keep
+# old = day i+1, so update both together`,
+s_dfs:`(ind, 1) ← (ind+1, 1)  # skip
+           (ind+1, 0)  # buy
+(ind, 0) ← (ind+1, 1)  # sell
+           (ind+1, 0)  # keep`,
+s_tab:`dp[ind][1] ← dp[ind+1][1]  # skip
+             dp[ind+1][0]  # buy
+dp[ind][0] ← dp[ind+1][1]  # sell
+             dp[ind+1][0]  # keep
+# only the next row, so fill ind from n-1 to 0`,
+s_opt:`cur[1] ← ahead[1]  # skip
+         ahead[0]  # buy
+cur[0] ← ahead[1]  # sell
+         ahead[0]  # keep
+# only the next row, so two arrays are enough`};
+const pre=s=>`<pre class="fx mono">${s.split('\n').map(l=>{const c=l.indexOf('#');return c<0?l:l.slice(0,c)+'<span class="cm">'+l.slice(c)+'</span>'}).join('\n')}</pre>`;
+const fx=k=>pre(FX[k])+(ND[k]?`<h3 class="nd">What each state needs</h3>${pre(ND[k])}`:'');
+// click a box: which states does it need?
+const NEEDS={
+u:(i,s)=>s===6?[[6,'skip'],[i,'buy today']]:[[6,'sell'],[s,'keep']],
+m:(i,s)=>s==='F'?[['F','skip'],['T','buy']]:[['F','sell'],['T','keep']],
+s:(i,s)=>s===1?[[1,'skip'],[0,'buy']]:[[1,'sell'],[0,'keep']]};
+const SAY={u:s=>s===6?'you own nothing':`you own the stock bought on day ${s}`,m:s=>s==='F'?'you own nothing':'you own a stock',s:s=>s===1?'you own nothing, so you may buy':'you own a stock, so you may sell'};
+function wire(k,rows,i0,s0){
+ const box=$('t_'+k),trs=[...box.querySelectorAll('tr')].slice(1),at=(i,s)=>trs[rows.indexOf(s)].children[i+1];
+ const pick=(i,s)=>{for(const c of box.querySelectorAll('td.ok'))c.className='ok new';at(i,s).className='ok now';
+  const nd=NEEDS[k](i,s);if(i<5)for(const[q]of nd)at(i+1,q).className='ok new read';
+  $('n_'+k).innerHTML=`<b>(${i}, ${s})</b>: day ${i}, ${SAY[k](s)}.<br><b>Needs</b> `+(i<5?nd.map(([q,w])=>`<b>(${i+1}, ${q})</b> to ${w}`).join(' and '):'nothing more: day 6 is past the end, so both choices use 0')+'.'};
+ rows.forEach(s=>{for(let i=0;i<6;i++){const c=at(i,s);if(!c.classList.contains('new'))continue;c.className='ok new';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',`State ${i}, ${s}. Show what it needs`);
+  c.onclick=()=>pick(i,s);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i,s)}}}});
+ pick(i0,s0)}
 function concept(){
  const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px" role="img" aria-label="${label}">${body}</svg>`;
  const box=(x,y,w,t,c='var(--surface)',s='var(--accent)')=>`<rect x="${x}" y="${y}" width="${w}" height="38" rx="8" fill="${c}" stroke="${s}" stroke-width="2"/><text x="${x+w/2}" y="${y+24}">${t}</text>`;
@@ -207,6 +255,7 @@ function concept(){
  $('t_u').innerHTML=grid('state \\ i',days,['n = 6<br>own nothing',...[0,1,2,3,4].map(d=>`${d}<br>bought day ${d}`)],(x,y)=>y===0||x>y-1?'new':'na',(x,y)=>`(${x}, ${y?y-1:6})`);
  $('t_m').innerHTML=grid('holding \\ i',days,['False<br>own nothing','True<br>own a stock'],(x,y)=>y===0||x>0?'new':'na',(x,y)=>`(${x}, ${y?'T':'F'})`);
  $('t_s').innerHTML=grid('buy \\ ind',days,['1<br>own nothing','0<br>own a stock'],(x,y)=>y===0||x>0?'new':'na',(x,y)=>`(${x}, ${y?0:1})`);
+ wire('u',[6,0,1,2,3,4],3,1);wire('m',['F','T'],3,'T');wire('s',[1,0],3,0);
  $('d5').innerHTML=svg(440,170,ln('M60 130L220 80L380 30','c1')+ln('M60 142L220 92','c2',1)+ln('M220 92L380 42','c3',1)+[[60,130,'buy b=2'],[220,80,'today p=5'],[380,30,'sell s=9']].map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="6" fill="var(--ink)"/>`+txt(x,y-14,t)).join('')+txt(165,135,'p − b = 3')+txt(335,85,'s − p = 4')+txt(100,40,'s − b = 7'),'One long trade split into two shorter trades with the same total');
  $('d6').innerHTML=svg(520,230,box(200,8,120,'(0, free)','var(--cur)')+ln('M260 46L150 92','c1')+ln('M260 46L370 92','c2')+txt(180,66,'skip')+txt(340,66,'buy')+box(90,92,120,'(1, free)')+box(310,92,120,'(1, hold)')+ln('M150 130L70 176','c1')+ln('M150 130L220 176','c2')+ln('M370 130L300 176','c3')+ln('M370 130L455 176','c1')+box(10,176,110,'(2, free)')+box(165,176,110,'(2, hold)')+box(285,176,100,'(2, free)','var(--surface)','var(--root)')+box(400,176,110,'(2, hold)','var(--surface)','var(--root)')+txt(335,226,'seen: memo','m')+txt(455,226,'seen: memo','m'),'Decision tree where the same day and state is reached twice');
  const P2=[1,5,3],F=[4,0,0,0],H=[5,5,3,0];
