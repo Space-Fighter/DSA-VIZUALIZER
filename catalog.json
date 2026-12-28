@@ -1137,6 +1137,124 @@
   "date": "2026-09-20"
  },
  {
+  "slug": "balanced-binary-tree",
+  "topic": "trees",
+  "title": "Balanced Binary Tree",
+  "idea": "Compute heights from the bottom and compare both sides at every node.",
+  "tags": [
+   "LeetCode 110",
+   "Easy",
+   "Tree",
+   "Depth-First Search",
+   "Binary Tree"
+  ],
+  "link": "https://leetcode.com/problems/balanced-binary-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "binary-tree-inorder-traversal",
+  "topic": "trees",
+  "title": "Binary Tree Inorder Traversal",
+  "idea": "Finish the whole left side, write the node, then do the right side.",
+  "tags": [
+   "LeetCode 94",
+   "Easy",
+   "Stack",
+   "Tree",
+   "Depth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "binary-tree-level-order-traversal",
+  "topic": "trees",
+  "title": "Binary Tree Level Order Traversal",
+  "idea": "A queue hands out the nodes level by level; its size tells where a level ends.",
+  "tags": [
+   "LeetCode 102",
+   "Medium",
+   "Tree",
+   "Breadth-First Search",
+   "Binary Tree"
+  ],
+  "link": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "binary-tree-maximum-path-sum",
+  "topic": "trees",
+  "title": "Binary Tree Maximum Path Sum",
+  "idea": "Each node returns its best one-sided path, and records the best path that bends at it.",
+  "tags": [
+   "LeetCode 124",
+   "Hard",
+   "Dynamic Programming",
+   "Tree",
+   "Depth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "binary-tree-postorder-traversal",
+  "topic": "trees",
+  "title": "Binary Tree Postorder Traversal",
+  "idea": "Finish both sides first and write the node last.",
+  "tags": [
+   "LeetCode 145",
+   "Easy",
+   "Stack",
+   "Tree",
+   "Depth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "binary-tree-preorder-traversal",
+  "topic": "trees",
+  "title": "Binary Tree Preorder Traversal",
+  "idea": "Write the node first, then everything on its left, then everything on its right.",
+  "tags": [
+   "LeetCode 144",
+   "Easy",
+   "Stack",
+   "Tree",
+   "Depth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "binary-tree-right-side-view",
+  "topic": "trees",
+  "title": "Binary Tree Right Side View",
+  "idea": "Go level by level and keep the last node of each level.",
+  "tags": [
+   "LeetCode 199",
+   "Medium",
+   "Tree",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/binary-tree-right-side-view/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "ceil-in-bst",
+  "topic": "trees",
+  "title": "Ceil in BST",
+  "idea": "Every node that is large enough is a candidate; then try for a smaller one on its left.",
+  "tags": [
+   "GeeksforGeeks",
+   "Tree",
+   "Binary Search Tree"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/implementing-ceil-in-bst/1",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "closest-nodes-queries-in-a-binary-search-tree",
   "topic": "trees",
   "title": "Closest Nodes Queries in a Binary Search Tree",
@@ -1148,6 +1266,36 @@
   ],
   "link": "https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/",
   "date": "2026-11-03"
+ },
+ {
+  "slug": "construct-binary-tree-from-preorder-and-inorder-traversal",
+  "topic": "trees",
+  "title": "Construct Binary Tree from Preorder and Inorder Traversal",
+  "idea": "Preorder names the root, and inorder shows what is left and right of it.",
+  "tags": [
+   "LeetCode 105",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "Divide and Conquer"
+  ],
+  "link": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "count-good-nodes-in-binary-tree",
+  "topic": "trees",
+  "title": "Count Good Nodes in Binary Tree",
+  "idea": "Carry the largest value on the path; a node that is not smaller is good.",
+  "tags": [
+   "LeetCode 1448",
+   "Medium",
+   "Tree",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+  "date": "2026-12-29"
  },
  {
   "slug": "sibling-node-counter",
@@ -1171,6 +1319,120 @@
   ],
   "link": "https://leetcode.com/problems/delete-node-in-a-bst/",
   "date": "2026-11-06"
+ },
+ {
+  "slug": "depth-of-a-node-in-a-binary-tree",
+  "topic": "trees",
+  "title": "Depth of a Node in a Binary Tree",
+  "idea": "Carry the distance from the root along with each node.",
+  "tags": [
+   "Tree",
+   "Binary Tree",
+   "Stack"
+  ],
+  "link": "",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "design-add-and-search-words-data-structure",
+  "topic": "trees",
+  "title": "Design Add and Search Words Data Structure",
+  "idea": "A trie, where a dot in the search tries every child.",
+  "tags": [
+   "LeetCode 211",
+   "Medium",
+   "String",
+   "Depth-First Search",
+   "Design"
+  ],
+  "link": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "diameter-of-binary-tree",
+  "topic": "trees",
+  "title": "Diameter of Binary Tree",
+  "idea": "The longest path through a node is its left height plus its right height.",
+  "tags": [
+   "LeetCode 543",
+   "Easy",
+   "Tree",
+   "Depth-First Search",
+   "Binary Tree"
+  ],
+  "link": "https://leetcode.com/problems/diameter-of-binary-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "floor-in-bst",
+  "topic": "trees",
+  "title": "Floor in BST",
+  "idea": "Every node that is small enough is a candidate; then try for a larger one on its right.",
+  "tags": [
+   "GeeksforGeeks",
+   "Tree",
+   "Binary Search Tree"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/closest-neighbor-in-bst/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "height-of-a-node-in-a-binary-tree",
+  "topic": "trees",
+  "title": "Height of a Node in a Binary Tree",
+  "idea": "Go down to the leaves first, then count the edges on the way back up.",
+  "tags": [
+   "Tree",
+   "Binary Tree",
+   "Stack"
+  ],
+  "link": "",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "implement-trie-prefix-tree",
+  "topic": "trees",
+  "title": "Implement Trie (Prefix Tree)",
+  "idea": "Words that start the same share the same path of letters.",
+  "tags": [
+   "LeetCode 208",
+   "Medium",
+   "Hash Table",
+   "String",
+   "Design"
+  ],
+  "link": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "insert-into-a-binary-search-tree",
+  "topic": "trees",
+  "title": "Insert into a Binary Search Tree",
+  "idea": "Walk down as if searching; the empty place you reach is where the value goes.",
+  "tags": [
+   "LeetCode 701",
+   "Medium",
+   "Tree",
+   "Binary Search Tree",
+   "Binary Tree"
+  ],
+  "link": "https://leetcode.com/problems/insert-into-a-binary-search-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "kth-smallest-element-in-a-bst",
+  "topic": "trees",
+  "title": "Kth Smallest Element in a BST",
+  "idea": "Inorder visits a search tree in sorted order, so stop at the k-th node.",
+  "tags": [
+   "LeetCode 230",
+   "Medium",
+   "Tree",
+   "Depth-First Search",
+   "Binary Search Tree"
+  ],
+  "link": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+  "date": "2026-12-29"
  },
  {
   "slug": "lowest-common-ancestor-of-a-binary-search-tree",
@@ -1197,6 +1459,134 @@
   "date": "2026-11-08"
  },
  {
+  "slug": "max-value-in-bst",
+  "topic": "trees",
+  "title": "Max Value in BST",
+  "idea": "Keep going right; the last node is the largest.",
+  "tags": [
+   "Tree",
+   "Binary Search Tree"
+  ],
+  "link": "https://www.codechef.com/learn/course/trees/BSTREES/problems/BSTMAX",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "maximum-depth-of-binary-tree",
+  "topic": "trees",
+  "title": "Maximum Depth of Binary Tree",
+  "idea": "The depth of a tree is 1 plus the deeper of its two sides.",
+  "tags": [
+   "LeetCode 104",
+   "Easy",
+   "Tree",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "min-value-in-bst",
+  "topic": "trees",
+  "title": "Min Value in BST",
+  "idea": "Keep going left; the last node is the smallest.",
+  "tags": [
+   "GeeksforGeeks",
+   "Tree",
+   "Binary Search Tree"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "minimum-distance-between-bst-nodes",
+  "topic": "trees",
+  "title": "Minimum Distance Between BST Nodes",
+  "idea": "Write the values in sorted order; the closest two are neighbours.",
+  "tags": [
+   "LeetCode 783",
+   "Easy",
+   "Tree",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/minimum-distance-between-bst-nodes/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "morris-inorder-traversal",
+  "topic": "trees",
+  "title": "Morris Inorder Traversal",
+  "idea": "Borrow empty right arrows as a way back up, so no stack is needed.",
+  "tags": [
+   "Tree",
+   "Binary Tree",
+   "O(1) space"
+  ],
+  "link": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "same-tree",
+  "topic": "trees",
+  "title": "Same Tree",
+  "idea": "Two trees are equal if the roots match and both pairs of subtrees match.",
+  "tags": [
+   "LeetCode 100",
+   "Easy",
+   "Tree",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/same-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "search-in-a-binary-search-tree",
+  "topic": "trees",
+  "title": "Search in a Binary Search Tree",
+  "idea": "Compare once at each node and go to the only side that can hold the value.",
+  "tags": [
+   "LeetCode 700",
+   "Easy",
+   "Tree",
+   "Binary Search Tree",
+   "Binary Tree"
+  ],
+  "link": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "serialize-and-deserialize-binary-tree",
+  "topic": "trees",
+  "title": "Serialize and Deserialize Binary Tree",
+  "idea": "Write the tree in preorder with a mark for every empty place, and read it back the same way.",
+  "tags": [
+   "LeetCode 297",
+   "Hard",
+   "String",
+   "Tree",
+   "Depth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "subtree-of-another-tree",
+  "topic": "trees",
+  "title": "Subtree of Another Tree",
+  "idea": "At every node with the right value, ask: is this the same tree?",
+  "tags": [
+   "LeetCode 572",
+   "Easy",
+   "Tree",
+   "Depth-First Search",
+   "String Matching"
+  ],
+  "link": "https://leetcode.com/problems/subtree-of-another-tree/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "one-pass-tree-traversals",
   "topic": "trees",
   "title": "Three Traversals in One Pass",
@@ -1207,6 +1597,51 @@
   ],
   "link": "",
   "date": "2026-11-02"
+ },
+ {
+  "slug": "validate-binary-search-tree",
+  "topic": "trees",
+  "title": "Validate Binary Search Tree",
+  "idea": "Every node must lie between two limits that get tighter on the way down.",
+  "tags": [
+   "LeetCode 98",
+   "Medium",
+   "Tree",
+   "Depth-First Search",
+   "Binary Search Tree"
+  ],
+  "link": "https://leetcode.com/problems/validate-binary-search-tree/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "word-search",
+  "topic": "trees",
+  "title": "Word Search",
+  "idea": "Follow the word from cell to cell, and undo a step when it leads nowhere.",
+  "tags": [
+   "LeetCode 79",
+   "Medium",
+   "Array",
+   "String",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/word-search/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "word-search-ii",
+  "topic": "trees",
+  "title": "Word Search II",
+  "idea": "Put all words in a trie, then walk the board and the trie together.",
+  "tags": [
+   "LeetCode 212",
+   "Hard",
+   "Array",
+   "String",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/word-search-ii/",
+  "date": "2026-12-29"
  },
  {
   "slug": "bellman-ford-walkthrough",
