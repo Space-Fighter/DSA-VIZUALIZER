@@ -71,4 +71,8 @@ python3 tools/site.py add page.html --topic graphs --slug my-problem \
   --title "My Problem" --idea "One plain sentence."
 ```
 
+## The skill
+
+[`skills/dsa-code-stepper/SKILL.md`](skills/dsa-code-stepper/SKILL.md) holds the full instructions for making these pages. Give it to any AI coding agent to build a new visualizer in the same style.
+
 `index.html` and this file are generated from `catalog.json`; do not edit them by hand.
