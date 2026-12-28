@@ -59,6 +59,7 @@ td.now{background:var(--cur);font-weight:600}td.new{background:var(--good-bg);fo
 <nav class="tabs" aria-label="Method" id="metnav"><span>Method</span><div class="tabs" style="margin:0" id="met"></div></nav>
 <main>
 <div><section class="panel code"><h2><b id="ctitle"></b><span>Python</span></h2><div class="scroll"><ol id="code" class="mono"></ol></div></section>
+<section class="panel" id="fxp"><h2>State and DP formula</h2><div id="fst"></div><h3>DP formula</h3><div id="ffx"></div></section>
 <section class="panel" id="stkw"><h2>Call stack</h2><ol id="stk" class="mono"></ol><p class="cap">The newest call is at the bottom.</p></section></div>
 <div class="right">
 <section class="panel" id="ctl"><div class="bar"><span id="cnt"></span><button id="rs" type="button">Restart</button><button id="pv" type="button">Previous</button><button id="nx" type="button" class="pri">Next</button><button id="sk" type="button">Finish call</button></div><div class="prog"><div id="fill"></div></div><div id="phase"></div><p id="note" aria-live="polite"></p><div id="vars" class="mono"></div></section>
@@ -71,13 +72,13 @@ td.now{background:var(--cur);font-weight:600}td.new{background:var(--good-bg);fo
 #con svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#con svg .m{fill:var(--muted)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.cols>div{border:1px solid var(--line);border-radius:10px;padding:14px}
 #con pre{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:13px;line-height:1.8;overflow-x:auto}
-#con table{margin:4px 0}#con #d4a th,#con #d4b th{padding:4px 8px;line-height:1.35}#con #d4a td,#con #d4b td{padding:0 8px;white-space:nowrap;font-weight:500}.sk{display:inline-block;width:16px;height:16px;border:1px solid var(--line);border-radius:4px;vertical-align:-3px}.sk.new{background:var(--good-bg)}#con .big{font-size:19px;font-weight:600;color:var(--good)}#con li{margin-bottom:6px;max-width:75ch}
+#con table{margin:4px 0}.st{margin:0 0 12px;padding-left:20px}.st ul{padding-left:20px;margin:4px 0 0;list-style:circle}.st li,#con .st li{margin:0 0 4px}.fx,#con pre.fx{margin:0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:12.5px;line-height:1.65;overflow-x:auto;border:1px solid var(--line)}#fxp h3,#con .sf h3{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 6px}#con .sf h3:not(:first-child){margin-top:14px}.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px 24px;align-items:start}#con .sf table{margin:0}#con .sf th{padding:4px 8px;line-height:1.35}#con .sf td{padding:0 8px;white-space:nowrap;font-weight:500}.sk{display:inline-block;width:16px;height:16px;border:1px solid var(--line);border-radius:4px;vertical-align:-3px}.sk.new{background:var(--good-bg)}#con .big{font-size:19px;font-weight:600;color:var(--good)}#con li{margin-bottom:6px;max-width:75ch}
 </style>
 <div id="con" hidden>
 <section class="panel"><h2>Take every trade that pays, one stock at a time</h2><p>You may buy and sell as often as you like, even on the same day, but you can hold only one stock. For <code>[7, 1, 5, 3, 6, 4]</code> the best plan makes two trades.</p><div id="d1"></div><p class="big mono">(5 − 1) + (6 − 3) = 7</p><p>Problem 121 allows one trade only, so its answer for the same prices is 5.</p></section>
 <section class="panel"><h2>Every day you are in one of two situations</h2><p>Either you own nothing, or you own a stock. Each day you pick an arrow. That is the whole problem.</p><div id="d2"></div></section>
 <section class="panel"><h2>The one difference: when do you count the money?</h2><p>Buy at 2 and sell at 9. Both ways end with 7.</p><div class="cols"><div><h3>Yours: count at selling time</h3><div id="d3a"></div><p>To work out <code>9 − 2</code> later, the state must remember <b>which day</b> you bought. So there are n + 1 states.</p></div><div><h3>Striver's and mine: count as it happens</h3><div id="d3b"></div><p>The 2 is paid at once and can be forgotten. So there are only 2 states.</p></div></div></section>
-<section class="panel"><h2>That decides the table size</h2><p>Example: 6 days, so <code>n = 6</code>. Each box is one state, written the way the code calls it. The column is the day <code>i</code> and the row says what you own.</p><p><span class="sk new"></span> can happen <span class="sk" style="margin-left:14px"></span> can never happen, because you cannot own a stock before the day after you bought it</p><div class="cols"><div><h3>Yours: about n × n / 2 useful boxes</h3><p>State: <code>(i, state)</code>. <code>state = 6</code>, which is <code>n</code>, means you own nothing. <code>state = 0</code> to <code>4</code> is the day you bought.</p><div class="scroll" id="d4a"></div><p class="cap">So (3, 1) means: it is day 3, and you own the stock bought on day 1. State 5 is left out: a stock bought on the last day has no later day to be sold.</p><p>At n = 30,000 that is about 450 million. Too slow on LeetCode.</p></div><div><h3>Two states: n × 2 boxes</h3><p>State: <code>(i, holding)</code>. <code>holding = F</code> (False) means you own nothing. <code>holding = T</code> (True) means you own a stock, whichever day you bought it.</p><div class="scroll" id="d4b"></div><p class="cap">So (3, T) means: it is day 3, and you own a stock. In Striver's code the same rows are <code>buy = 1</code> (own nothing) and <code>buy = 0</code> (own a stock).</p><p>At n = 30,000 that is 60,000. Easily fast enough.</p></div></div></section>
+<section class="panel"><h2>The states and formulas</h2><p>Three ways to describe the same problem. In each table a box is one state, for 6 days, so <code>n = 6</code>.</p><p><span class="sk new"></span> can happen<br><span class="sk"></span> can never happen: you only own a stock from the day after you buy it</p></section><section class="panel"><h2>Yours: (i, state)</h2><div class="sf"><div><h3>State variables</h3><div data-st="u"></div><h3>State table, 6 days</h3><div class="scroll" id="t_u"></div><p class="cap"><b>(3, 1)</b>: day 3, you own the stock bought on day 1. State 5 is left out, because a stock bought on the last day can never be sold.<br><b>Size:</b> about n × n / 2 states. At n = 30,000 that is about 450 million, too slow on LeetCode.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="u_dfs"></div><h3>DP formula: loop</h3><div data-fx="u_it"></div></div></div></section><section class="panel"><h2>Mine: (i, holding)</h2><div class="sf"><div><h3>State variables</h3><div data-st="m"></div><h3>State table, 6 days</h3><div class="scroll" id="t_m"></div><p class="cap"><b>(3, True)</b>: day 3, you own a stock. Which day you bought it does not matter, since it is already paid for.<br><b>Size:</b> n × 2 states. At n = 30,000 that is 60,000, easily fast enough.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="m_dfs"></div><h3>DP formula: loop</h3><div data-fx="m_it"></div></div></div></section><section class="panel"><h2>Striver's: (ind, buy)</h2><div class="sf"><div><h3>State variables</h3><div data-st="s"></div><h3>State table, 6 days</h3><div class="scroll" id="t_s"></div><p class="cap"><b>(3, 0)</b>: day 3, you may not buy, because you own a stock.<br><b>Same as mine, with the flag flipped:</b> <code>buy = 1</code> is <code>holding = False</code>, and <code>buy = 0</code> is <code>holding = True</code>.<br><b>Size:</b> n × 2 states.</p></div><div><h3>DP formula: DFS + memo</h3><div data-fx="s_dfs"></div><h3>DP formula: 2D table</h3><div data-fx="s_tab"></div><h3>DP formula: two arrays</h3><div data-fx="s_opt"></div></div></div></section>
 <section class="panel"><h2>Why "sell and rebuy today" adds nothing</h2><p><code>b</code> is the buy price, <code>p</code> today's price, <code>s</code> the final sale price.</p><div id="d5"></div><p>Keep holding earns <code>s − b</code>. Selling and rebuying earns <code>(p − b) + (s − p) = s − b</code>. So <code>keep</code> already covers it. The same split shows that any long trade is a chain of one-day trades.</p></section>
 <section class="panel"><h2>Recursion asks, memo remembers</h2><p>A call asks each choice for the best future profit, then takes the max. Different paths reach the same <code>(day, state)</code>, and memo answers the second visit at once.</p><div id="d6"></div></section>
 <section class="panel"><h2>Loops run from the last day to the first</h2><p>Today's answer needs tomorrow's. So tomorrow must be filled first, starting from the zero row past the end.</p><div id="d7"></div><p>With two numbers: <code>free</code> is the best from here owning nothing, <code>hold</code> the best while owning.</p><pre class="mono">free = max(free, -p + hold)     # skip, or buy
@@ -91,6 +92,95 @@ hold = max(hold,  p + free)     # keep, or sell
 </div>
 <script>{
 const CODE={"u_dfs": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        '''\n        state = own(the ind of stock own) or not own(-1) any stock\n        if not own stock only option is we can buy\n        if own stock only option is to sell\n        '''\n        n = len(prices)\n        # dp = [[-1] * (n+1) for _ in range(n+1)]\n        dp = {}\n        def dfs(i, state):\n            if (i == n): return 0\n            if (i, state) in dp: return dp[(i, state)]\n            if state == n:\n                dp[(i, state)] = max(dfs(i+1, n), dfs(i+1, i)) # buy stock and go to next stock\n            else:\n                profit = prices[i] - prices[state]\n                dp[(i, state)] = max(profit + dfs(i+1, n), profit + dfs(i+1, i), dfs(i+1, state))\n            return dp[(i, state)]\n        return dfs(0, n)\n", "u_it": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        '''\n        state = own(the ind of stock own) or not own(-1) any stock\n        if not own stock only option is we can buy\n        if own stock only option is to sell\n        '''\n        n = len(prices)\n        dp = [0] * (n+1)\n        for i in range(n-1, -1, -1):\n            for state in range(n, -1, -1):\n                if state == n:\n                    dp[state] = max(dp[n], dp[i])\n                else:\n                    profit = prices[i] - prices[state]\n                    dp[state] = max(profit + dp[n], dp[state])\n        return dp[0]\n", "m_dfs": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        dp = {}\n        def dfs(i, holding):\n            if i == n: return 0\n            if (i, holding) in dp: return dp[(i, holding)]\n            skip = dfs(i+1, holding)\n            if holding:\n                sell = prices[i] + dfs(i+1, False)\n                dp[(i, holding)] = max(skip, sell)\n            else:\n                buy = -prices[i] + dfs(i+1, True)\n                dp[(i, holding)] = max(skip, buy)\n            return dp[(i, holding)]\n        return dfs(0, False)\n", "m_it": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        free, hold = 0, 0          # past the last day, nothing left to earn\n\n        for i in range(n-1, -1, -1):\n            p = prices[i]\n            free, hold = (\n                max(free, -p + hold),   # skip, or buy\n                max(hold,  p + free),   # keep, or sell\n            )\n\n        return free                # day 0, owning nothing\n", "s_dfs": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        dp = [[-1] * 2 for _ in range(n)]\n        def f(ind, buy):\n            if ind == n: return 0\n            if dp[ind][buy] != -1: return dp[ind][buy]\n            if buy:\n                profit = max(-prices[ind] + f(ind+1, 0), f(ind+1, 1))\n            else:\n                profit = max(prices[ind] + f(ind+1, 1), f(ind+1, 0))\n            dp[ind][buy] = profit\n            return profit\n        return f(0, 1)\n", "s_tab": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        dp = [[0] * 2 for _ in range(n+1)]\n\n        for ind in range(n-1, -1, -1):\n            for buy in range(2):\n                if buy:\n                    dp[ind][buy] = max(-prices[ind] + dp[ind+1][0], dp[ind+1][1])\n                else:\n                    dp[ind][buy] = max(prices[ind] + dp[ind+1][1], dp[ind+1][0])\n\n        return dp[0][1]\n", "s_opt": "class Solution:\n    def maxProfit(self, prices: list[int]) -> int:\n        n = len(prices)\n        ahead = [0, 0]\n\n        for ind in range(n-1, -1, -1):\n            cur = [0, 0]\n            cur[0] = max(prices[ind] + ahead[1], ahead[0])\n            cur[1] = max(-prices[ind] + ahead[0], ahead[1])\n            ahead = cur\n\n        return ahead[1]\n"},CASES={"ex": [[7, 1, 5, 3, 6, 4], [1, 2, 3, 4, 5], [7, 6, 4, 3, 1]]};
+const ST={
+u:`<ul class="st"><li><code>i</code> = today's day, 0 to n − 1</li><li><code>state</code> = what you own<ul><li><code>state = n</code>: nothing</li><li><code>state = 0 … n − 1</code>: the stock bought on that day</li></ul></li><li><b>Value</b> = profit still to come. Money is counted when you <b>sell</b>.</li></ul>`,
+m:`<ul class="st"><li><code>i</code> = today's day, 0 to n − 1</li><li><code>holding</code> = do you own a stock?<ul><li><code>False</code>: no, you may buy</li><li><code>True</code>: yes, you may sell</li></ul></li><li><b>Value</b> = profit still to come. Pay when you <b>buy</b>, collect when you <b>sell</b>.</li></ul>`,
+s:`<ul class="st"><li><code>ind</code> = today's day, 0 to n − 1</li><li><code>buy</code> = are you allowed to buy?<ul><li><code>1</code>: yes, you own nothing</li><li><code>0</code>: no, you own a stock, so you may sell</li></ul></li><li><b>Value</b> = profit still to come. Pay when you <b>buy</b>, collect when you <b>sell</b>.</li></ul>`};
+const FX={
+u_dfs:`# own nothing
+dfs(i, n) = max(
+    dfs(i+1, n),               # skip
+    dfs(i+1, i))               # buy today
+
+# own the stock bought on day "state"
+profit = prices[i] - prices[state]
+dfs(i, state) = max(
+    profit + dfs(i+1, n),      # sell
+    profit + dfs(i+1, i),      # sell, buy again
+    dfs(i+1, state))           # keep
+
+dfs(n, state) = 0              # no days left
+answer = dfs(0, n)`,
+u_it:`# dp[state] holds day i+1 until it is overwritten
+# i: n-1 → 0,  state: n first, then n-1 → 0
+dp[n] = max(
+    dp[n],                     # skip
+    dp[i])                     # buy today
+
+profit = prices[i] - prices[state]
+dp[state] = max(
+    profit + dp[n],            # sell
+    dp[state])                 # keep
+
+dp = all 0 at the start        # no days left
+answer = dp[0]                 # same as dp[n]`,
+m_dfs:`# own nothing
+dfs(i, False) = max(
+    dfs(i+1, False),               # skip
+    -prices[i] + dfs(i+1, True))   # buy
+
+# own a stock
+dfs(i, True) = max(
+    dfs(i+1, True),                # keep
+    prices[i] + dfs(i+1, False))   # sell
+
+dfs(n, holding) = 0                # no days left
+answer = dfs(0, False)`,
+m_it:`# free = dfs(i, False),  hold = dfs(i, True)
+# i: n-1 → 0,  p = prices[i]
+# right sides use the old values (day i+1)
+free = max(free, -p + hold)    # skip, or buy
+hold = max(hold,  p + free)    # keep, or sell
+
+free = hold = 0 at the start   # no days left
+answer = free`,
+s_dfs:`# buy = 1: own nothing
+f(ind, 1) = max(
+    -prices[ind] + f(ind+1, 0),    # buy
+    f(ind+1, 1))                   # skip
+
+# buy = 0: own a stock
+f(ind, 0) = max(
+    prices[ind] + f(ind+1, 1),     # sell
+    f(ind+1, 0))                   # keep
+
+f(n, buy) = 0                      # no days left
+answer = f(0, 1)`,
+s_tab:`# ind: n-1 → 0
+dp[ind][1] = max(
+    -prices[ind] + dp[ind+1][0],   # buy
+    dp[ind+1][1])                  # skip
+
+dp[ind][0] = max(
+    prices[ind] + dp[ind+1][1],    # sell
+    dp[ind+1][0])                  # keep
+
+dp[n][0] = dp[n][1] = 0            # no days left
+answer = dp[0][1]`,
+s_opt:`# ahead = row ind+1,  cur = row ind
+# ind: n-1 → 0
+cur[1] = max(
+    -prices[ind] + ahead[0],       # buy
+    ahead[1])                      # skip
+
+cur[0] = max(
+    prices[ind] + ahead[1],        # sell
+    ahead[0])                      # keep
+ahead = cur
+
+ahead = [0, 0] at the start        # no days left
+answer = ahead[1]`};
+const fx=k=>`<pre class="fx mono">${FX[k].split('\n').map(l=>{const c=l.indexOf('#');return c<0?l:l.slice(0,c)+'<span class="cm">'+l.slice(c)+'</span>'}).join('\n')}</pre>`;
 function concept(){
  const svg=(w,h,body,label)=>`<svg viewBox="0 0 ${w} ${h}" style="width:${w}px" role="img" aria-label="${label}">${body}</svg>`;
  const box=(x,y,w,t,c='var(--surface)',s='var(--accent)')=>`<rect x="${x}" y="${y}" width="${w}" height="38" rx="8" fill="${c}" stroke="${s}" stroke-width="2"/><text x="${x+w/2}" y="${y+24}">${t}</text>`;
@@ -102,10 +192,12 @@ function concept(){
  const tl=(a,b,note)=>svg(300,100,ln('M40 40H260','line')+box(10,20,70,a)+box(220,20,70,b)+note,'Buy and sell timeline');
  $('d3a').innerHTML=tl('buy 2','sell 9',txt(45,80,'+0','m')+txt(255,80,'+(9−2)'));
  $('d3b').innerHTML=tl('buy 2','sell 9',txt(45,80,'−2')+txt(255,80,'+9'));
- const grid=(head,rows,f,t)=>`<table class="mono"><tr><th>own \\ day i</th>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map((r,y)=>`<tr><th>${r}</th>${head.map((h,x)=>`<td class="${f(x,y)}">${t(x,y)}</td>`).join('')}</tr>`).join('')}</table>`;
+ const grid=(cor,head,rows,f,t)=>`<table class="mono"><tr><th>${cor}</th>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map((r,y)=>`<tr><th>${r}</th>${head.map((h,x)=>`<td class="${f(x,y)}">${t(x,y)}</td>`).join('')}</tr>`).join('')}</table>`;
  const days=['0','1','2','3','4','5'];
- $('d4a').innerHTML=grid(days,['state = 6<br>own nothing',...[0,1,2,3,4].map(d=>`state = ${d}<br>bought day ${d}`)],(x,y)=>y===0||x>y-1?'new':'na',(x,y)=>`(${x}, ${y?y-1:6})`);
- $('d4b').innerHTML=grid(days,['holding = F<br>own nothing','holding = T<br>own a stock'],(x,y)=>y===0||x>0?'new':'na',(x,y)=>`(${x}, ${y?'T':'F'})`);
+ ['u','m','s'].forEach(k=>document.querySelector(`[data-st=${k}]`).innerHTML=ST[k]);document.querySelectorAll('[data-fx]').forEach(e=>e.innerHTML=fx(e.dataset.fx));
+ $('t_u').innerHTML=grid('state \\ i',days,['n = 6<br>own nothing',...[0,1,2,3,4].map(d=>`${d}<br>bought day ${d}`)],(x,y)=>y===0||x>y-1?'new':'na',(x,y)=>`(${x}, ${y?y-1:6})`);
+ $('t_m').innerHTML=grid('holding \\ i',days,['False<br>own nothing','True<br>own a stock'],(x,y)=>y===0||x>0?'new':'na',(x,y)=>`(${x}, ${y?'T':'F'})`);
+ $('t_s').innerHTML=grid('buy \\ ind',days,['1<br>own nothing','0<br>own a stock'],(x,y)=>y===0||x>0?'new':'na',(x,y)=>`(${x}, ${y?0:1})`);
  $('d5').innerHTML=svg(440,170,ln('M60 130L220 80L380 30','c1')+ln('M60 142L220 92','c2',1)+ln('M220 92L380 42','c3',1)+[[60,130,'buy b=2'],[220,80,'today p=5'],[380,30,'sell s=9']].map(([x,y,t])=>`<circle cx="${x}" cy="${y}" r="6" fill="var(--ink)"/>`+txt(x,y-14,t)).join('')+txt(165,135,'p − b = 3')+txt(335,85,'s − p = 4')+txt(100,40,'s − b = 7'),'One long trade split into two shorter trades with the same total');
  $('d6').innerHTML=svg(520,230,box(200,8,120,'(0, free)','var(--cur)')+ln('M260 46L150 92','c1')+ln('M260 46L370 92','c2')+txt(180,66,'skip')+txt(340,66,'buy')+box(90,92,120,'(1, free)')+box(310,92,120,'(1, hold)')+ln('M150 130L70 176','c1')+ln('M150 130L220 176','c2')+ln('M370 130L300 176','c3')+ln('M370 130L455 176','c1')+box(10,176,110,'(2, free)')+box(165,176,110,'(2, hold)')+box(285,176,100,'(2, free)','var(--surface)','var(--root)')+box(400,176,110,'(2, hold)','var(--surface)','var(--root)')+txt(335,226,'seen: memo','m')+txt(455,226,'seen: memo','m'),'Decision tree where the same day and state is reached twice');
  const P2=[1,5,3],F=[4,0,0,0],H=[5,5,3,0];
@@ -231,7 +323,7 @@ function load(k=0){
  const c=who==='c';$('con').hidden=!c;document.querySelector('main').hidden=c;$('metnav').hidden=c;$('tools').hidden=c;
  if(c){$('how').textContent='The problem: buy and sell as often as you like, hold at most one stock, and make the most profit.';return}
  $('met').innerHTML=WHO[who][1].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===met}">${MNAME[m]}</button>`).join('');
- $('how').textContent=HOW[key()];$('ctitle').textContent=who==='u'?'Your code':who==='m'?'My code':"Striver's approach";
+ $('how').textContent=HOW[key()];$('fst').innerHTML=ST[who];$('ffx').innerHTML=fx(key());$('ctitle').textContent=who==='u'?'Your code':who==='m'?'My code':"Striver's approach";
  doc=false;$('code').innerHTML=SRC[key()].map((l,i)=>`<li><i class="n">${i+1}</i>${hi(l)}</li>`).join('');
  S=simulate(key(),P);go(k)}
 $('who').innerHTML=Object.entries(WHO).map(([k,[n]])=>`<button type="button" data-w="${k}">${n}</button>`).join('');
