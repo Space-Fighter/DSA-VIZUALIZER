@@ -1964,6 +1964,197 @@
   "date": "2026-12-28"
  },
  {
+  "slug": "assign-cookies",
+  "topic": "greedy",
+  "title": "Assign Cookies",
+  "idea": "Give the smallest cookie that works to the least greedy child.",
+  "tags": [
+   "LeetCode 455",
+   "Easy",
+   "Array",
+   "Two Pointers",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/assign-cookies/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "gas-station",
+  "topic": "greedy",
+  "title": "Gas Station",
+  "idea": "When the tank goes below zero, none of the stations so far can be the start.",
+  "tags": [
+   "LeetCode 134",
+   "Medium",
+   "Array",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/gas-station/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "hand-of-straights",
+  "topic": "greedy",
+  "title": "Hand of Straights",
+  "idea": "The smallest card left must start a group, so always begin there.",
+  "tags": [
+   "LeetCode 846",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/hand-of-straights/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "insert-interval",
+  "topic": "greedy",
+  "title": "Insert Interval",
+  "idea": "Each interval is before the new one, after it, or gets swallowed by it.",
+  "tags": [
+   "LeetCode 57",
+   "Medium",
+   "Array"
+  ],
+  "link": "https://leetcode.com/problems/insert-interval/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "jump-game",
+  "topic": "greedy",
+  "title": "Jump Game",
+  "idea": "Keep the farthest index you can reach; if you stand beyond it, you are stuck.",
+  "tags": [
+   "LeetCode 55",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/jump-game/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "jump-game-ii",
+  "topic": "greedy",
+  "title": "Jump Game II",
+  "idea": "Treat the indices as levels: everything reachable in one more jump is the next level.",
+  "tags": [
+   "LeetCode 45",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/jump-game-ii/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "meeting-rooms",
+  "topic": "greedy",
+  "title": "Meeting Rooms",
+  "idea": "Sort the meetings by start; only neighbours can overlap first.",
+  "tags": [
+   "LeetCode 252",
+   "Easy",
+   "Array",
+   "Sorting",
+   "Quicksort"
+  ],
+  "link": "https://leetcode.com/problems/meeting-rooms/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "meeting-rooms-ii",
+  "topic": "greedy",
+  "title": "Meeting Rooms II",
+  "idea": "Walk through all starts and ends in time order and count the meetings running at once.",
+  "tags": [
+   "LeetCode 253",
+   "Medium",
+   "Array",
+   "Two Pointers",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/meeting-rooms-ii/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "merge-intervals",
+  "topic": "greedy",
+  "title": "Merge Intervals",
+  "idea": "Sort by start; each interval either extends the last one or starts a new one.",
+  "tags": [
+   "LeetCode 56",
+   "Medium",
+   "Array",
+   "Sorting",
+   "Quicksort"
+  ],
+  "link": "https://leetcode.com/problems/merge-intervals/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "merge-triplets-to-form-target-triplet",
+  "topic": "greedy",
+  "title": "Merge Triplets to Form Target Triplet",
+  "idea": "Skip every triplet that is too big somewhere, and see if the rest cover all three numbers.",
+  "tags": [
+   "LeetCode 1899",
+   "Medium",
+   "Array",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "non-overlapping-intervals",
+  "topic": "greedy",
+  "title": "Non-overlapping Intervals",
+  "idea": "When two intervals overlap, remove the one that ends later.",
+  "tags": [
+   "LeetCode 435",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/non-overlapping-intervals/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "partition-labels",
+  "topic": "greedy",
+  "title": "Partition Labels",
+  "idea": "A part must reach the last place of every letter in it.",
+  "tags": [
+   "LeetCode 763",
+   "Medium",
+   "Hash Table",
+   "Two Pointers",
+   "String"
+  ],
+  "link": "https://leetcode.com/problems/partition-labels/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "valid-parenthesis-string",
+  "topic": "greedy",
+  "title": "Valid Parenthesis String",
+  "idea": "Track the smallest and the largest number of brackets that could still be open.",
+  "tags": [
+   "LeetCode 678",
+   "Medium",
+   "String",
+   "Dynamic Programming",
+   "Stack"
+  ],
+  "link": "https://leetcode.com/problems/valid-parenthesis-string/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "number-of-subarrays-with-bitwise-and-equal-to-gcd-i",
   "topic": "bit-manipulation",
   "title": "Number of Subarrays With Bitwise AND Equal to GCD I",

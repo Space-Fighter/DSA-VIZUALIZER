@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-141 visualizers, grouped like my notes and searchable by problem, topic or technique.
+154 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -303,7 +303,25 @@ Step through data structure and algorithm solutions one line at a time.
 
 ## Greedy
 
+- [Assign Cookies](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/assign-cookies/): Give the smallest cookie that works to the least greedy child.
 - [Maximum Subarray](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/maximum-subarray/): At each number, either extend the running sum or start again here.
+- [Jump Game](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/jump-game/): Keep the farthest index you can reach; if you stand beyond it, you are stuck.
+- [Jump Game II](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/jump-game-ii/): Treat the indices as levels: everything reachable in one more jump is the next level.
+- [Gas Station](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/gas-station/): When the tank goes below zero, none of the stations so far can be the start.
+- [Hand of Straights](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/hand-of-straights/): The smallest card left must start a group, so always begin there.
+- [Merge Triplets to Form Target Triplet](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/merge-triplets-to-form-target-triplet/): Skip every triplet that is too big somewhere, and see if the rest cover all three numbers.
+- [Partition Labels](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/partition-labels/): A part must reach the last place of every letter in it.
+- [Valid Parenthesis String](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/valid-parenthesis-string/): Track the smallest and the largest number of brackets that could still be open.
+
+<br>
+
+### Intervals
+
+- [Meeting Rooms](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/meeting-rooms/): Sort the meetings by start; only neighbours can overlap first.
+- [Meeting Rooms II](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/meeting-rooms-ii/): Walk through all starts and ends in time order and count the meetings running at once.
+- [Insert Interval](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/insert-interval/): Each interval is before the new one, after it, or gets swallowed by it.
+- [Merge Intervals](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/merge-intervals/): Sort by start; each interval either extends the last one or starts a new one.
+- [Non-overlapping Intervals](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/non-overlapping-intervals/): When two intervals overlap, remove the one that ends later.
 
 ## Graphs
 
