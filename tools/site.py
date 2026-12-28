@@ -29,7 +29,7 @@ BAR = ('<!--site-bar--><style>html{padding-top:40px!important}label,select{max-w
        'background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->')
 # Browser tab icon: the "man technologist" emoji, on every page of the site
 ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
-        "<text y='.9em' font-size='90'>%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB</text></svg>\">")
+        "<text x='50' y='78' font-size='80' text-anchor='middle'>%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB</text></svg>\">")
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 
 
