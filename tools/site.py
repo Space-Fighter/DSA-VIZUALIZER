@@ -27,6 +27,9 @@ BAR = ('<!--site-bar--><style>html{padding-top:40px!important}label,select{max-w
        '<a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;'
        'padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;'
        'background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar-->')
+# Browser tab icon: the "man technologist" emoji, on every page of the site
+ICON = ("<link rel=\"icon\" href=\"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>"
+        "<text y='.9em' font-size='90'>%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB</text></svg>\">")
 VOID = set("area base br col embed hr img input link meta source track wbr".split())
 
 
@@ -56,6 +59,11 @@ class Finder(HTMLParser):
             self.depth -= 1
             if not self.depth:
                 self.end = self.at()
+
+
+def with_icon(page):
+    page = re.sub(r'<link rel="icon" href="data:[^"]*">\n?', "", page)
+    return re.sub(r"(</title>)", lambda m: m[1] + "\n" + ICON, page, count=1)
 
 
 def load():
@@ -118,7 +126,12 @@ def build():
     page = (ROOT / "tools" / "home.html").read_text("utf8")
     for key, val in {"NAV": nav, "BODY": "\n".join(body), "COUNT": str(len(items))}.items():
         page = page.replace("{{" + key + "}}", val)
-    (ROOT / "index.html").write_text(page, "utf8")
+    (ROOT / "index.html").write_text(with_icon(page), "utf8")
+    for x in items:
+        f = ROOT / x["topic"] / x["slug"] / "index.html"
+        old = f.read_text("utf8")
+        if with_icon(old) != old:
+            f.write_text(with_icon(old), "utf8")
     md = ["# DSA Viz", "",
           "Step through data structure and algorithm solutions one line at a time.", "",
           f"**Open the site: {SITE}**", "",
