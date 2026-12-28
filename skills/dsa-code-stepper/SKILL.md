@@ -27,7 +27,7 @@ Makes a single-page visualizer that runs the user's own solution one step at a t
 
 A tab bar under the header holds four tabs, always in this order: **Question, Code, Concept, Step through the code**. The page opens on Question. Never leave a tab out, and when editing an older page that lacks one or has another order, bring it to this layout.
 
-**Always classify solutions by method type, never by whose they are.** No `Yours`, `Mine` or `Striver's` labels on tabs, toggles, headings or tables. The types, in this order, using only the ones the page has: `Brute force`, `DFS + memo`, `Loop` (bottom-up table), `Space-optimized loop`, `Greedy`, then any other technique by its own name. Several solutions of one type become versions inside it, named by what differs (`State: day bought`, `2D table, state: buy flag`). Use the same grouping in the Code tab, the step-through buttons (type first, then a Version row when a type has more than one) and the complexity comparison in the Concept tab. A source may be credited once in a small caption.
+**Always group solutions by state, then by method inside each state.** Never group by whose they are (no `Yours`, `Mine` or `Striver's` labels), and never put the method type (DFS, loop, space-optimized) at the top level. Name each group by what the state means, with its variables as a grey note: `State: day bought` with `(i, state)`, `State: buy flag` with `(ind, buy)`. Inside it, list the methods from top-down to most optimized: `DFS + memo`, `Loop, 2D table`, `Loop, two arrays`. Solutions with no DP state come last, named by technique (`No state: greedy`). When all solutions share one state, or the problem is not DP, skip the group level and list the methods directly. Use the same grouping in the Code tab, the step-through buttons (state first, then a Method row), the Concept sections and the complexity comparison. A source may be credited once in a small caption.
 
 What each tab holds:
 
@@ -40,7 +40,7 @@ What each tab holds:
    - time and memory cost;
    - a button that opens the step-through tab.
 - **Code** (`#code`): every solution on the page, in full, as nested toggle lists like Notion's.
-   - Levels: language (`Python`, `C++`), open at first, then method type with a short grey note such as `top-down recursion`, closed at first, then the version when a type has several. Never list more than about four solutions flat.
+   - Levels: language (`Python`, `C++`), open at first, then state with its variables as a grey note, closed at first, then method with a short note such as `top-down, O(n) space`. Never list more than about four solutions flat.
    - Build them with `<details>`/`<summary>`, a small triangle that turns when open, indented children and a thin guide line on the left.
    - Inside each one: the user's exact code in the night-code colours, with no line numbers, and a Copy button (`navigator.clipboard.writeText` with a fallback, and an honest message if blocked).
    - **Complexity table directly below every code block**, here and under the code panel in the step-through tab: one row for Time and one for Space, each with the big-O and a short reason in the code's own terms (e.g. `Space | O(n²) | the memo holds every state, plus a call stack up to n deep`). Count the recursion stack in the space of recursive solutions.
@@ -75,7 +75,7 @@ Tab rules: use `role="tablist"`, `role="tab"` with `aria-selected`, and `role="t
 ### Header and code panel
 
 - **Header:** title (the exact LeetCode problem name, never shortened or paraphrased, e.g. "Best Time to Buy and Sell Stock II"), one-line description of the approach, an Example `<select>` at the top of the step-through tab (the question's own examples when small enough to draw, plus 1-2 that show the idea well, + "Your own …"), a Language `<select>` **only in multi-language mode**, and a theme toggle button.
-- **Left column:** code panel headed with the method type, with a small language tag in its header (`Python`, `C++` or `C`). List of lines, monospace, with no line numbers (the user does not want them, here or in the Code tab), syntax highlighting from the night-code theme below. Current line = `.on` (strong highlight + left border); other lines involved in this step = `.soft`.
+- **Left column:** code panel headed with the method name, with a small language tag in its header (`Python`, `C++` or `C`). List of lines, monospace, with no line numbers (the user does not want them, here or in the Code tab), syntax highlighting from the night-code theme below. Current line = `.on` (strong highlight + left border); other lines involved in this step = `.soft`.
 
 ### Multi-language mode (only when the user asked for more than one language)
 
