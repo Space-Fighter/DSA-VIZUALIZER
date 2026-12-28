@@ -74,7 +74,6 @@ median-of-two-sorted-arrays
 # Linked lists
 ## Implementation of linked list
 design-linked-list
-design-doubly-linked-list
 lru-cache
 ### Doubly linked list
 design-browser-history

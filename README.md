@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-81 visualizers, grouped like my notes and searchable by problem, topic or technique.
+100 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -112,6 +112,53 @@ Step through data structure and algorithm solutions one line at a time.
 - [Search in Rotated Sorted Array](https://space-fighter.github.io/DSA-VIZUALIZER/searching/search-in-rotated-sorted-array/): One half around the middle is always sorted, and a sorted half is easy to check.
 - [Time Based Key-Value Store](https://space-fighter.github.io/DSA-VIZUALIZER/searching/time-based-key-value-store/): Each key has a list sorted by time, so a lookup is a binary search.
 - [Median of Two Sorted Arrays](https://space-fighter.github.io/DSA-VIZUALIZER/searching/median-of-two-sorted-arrays/): Cut both arrays so the left parts hold half of all numbers, and move the cut by binary search.
+
+## Linked lists
+
+### Implementation of linked list
+
+- [Design Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/design-linked-list/): A dummy node in front means every insert and delete works the same way.
+- [LRU Cache](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/lru-cache/): A dict finds the node, and a doubly linked list keeps the order of use.
+
+#### Doubly linked list
+
+- [Design Browser History](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/design-browser-history/): Pages form a doubly linked list, and one pointer is the page you are on.
+
+### Merging concept
+
+- [Merge Two Sorted Lists](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/merge-two-sorted-lists/): Take the smaller front node each time, then attach what is left.
+- [Merge k Sorted Lists](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/merge-k-sorted-lists/): Merge in pairs, or let a heap always hand out the smallest front node.
+
+### Reversing linked list concept
+
+- [Reverse Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/reverse-linked-list/): Turn each arrow around, keeping hold of the rest of the list.
+- [Reverse Nodes in k-Group](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/reverse-nodes-in-k-group/): Find the k-th node, reverse that piece, and hook it back in.
+
+### Pointers with a gap
+
+- [Remove Nth Node From End of List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/remove-nth-node-from-end-of-list/): Keep two pointers n nodes apart; when the front one ends, the back one is in place.
+
+### Fast and slow pointers
+
+- [Middle of the Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/middle-of-the-linked-list/): One pointer goes twice as fast; when it ends, the other is in the middle.
+- [Maximum Twin Sum of a Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/maximum-twin-sum-of-a-linked-list/): Reverse the second half, then walk both halves together.
+- [Linked List Cycle](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/linked-list-cycle/): On a loop, a faster runner always catches a slower one.
+- [Linked List Cycle II](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/linked-list-cycle-ii/): After the two pointers meet, a new walk from the head meets the other at the start of the cycle.
+- [Find the Duplicate Number](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/find-the-duplicate-number/): Read each number as an arrow to an index; the repeated number is where the loop begins.
+- [Reorder List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/reorder-list/): Cut in the middle, reverse the second half, and weave the two together.
+
+<br>
+
+- [Palindrome Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/palindrome-linked-list/): Reverse the second half and compare it with the first.
+
+<br>
+
+### More linked lists
+
+- [Copy List with Random Pointer](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/copy-list-with-random-pointer/): Copy the nodes first, remember which copy belongs to which node, then set the random arrows.
+- [Add Two Numbers](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/add-two-numbers/): Add digit by digit from the front and carry the 1, as on paper.
+- [Remove Duplicates from Sorted List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/remove-duplicates-from-sorted-list/): While the next node has the same value, jump over it.
+- [Delete Node in a Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/delete-node-in-a-linked-list/): Copy the next value into this node, then delete the next node instead.
 
 ## Trees
 

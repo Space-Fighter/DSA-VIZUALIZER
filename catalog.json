@@ -690,6 +690,280 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "add-two-numbers",
+  "topic": "linked-lists",
+  "title": "Add Two Numbers",
+  "idea": "Add digit by digit from the front and carry the 1, as on paper.",
+  "tags": [
+   "LeetCode 2",
+   "Medium",
+   "Linked List",
+   "Math",
+   "Recursion"
+  ],
+  "link": "https://leetcode.com/problems/add-two-numbers/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "copy-list-with-random-pointer",
+  "topic": "linked-lists",
+  "title": "Copy List with Random Pointer",
+  "idea": "Copy the nodes first, remember which copy belongs to which node, then set the random arrows.",
+  "tags": [
+   "LeetCode 138",
+   "Medium",
+   "Hash Table",
+   "Linked List"
+  ],
+  "link": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "delete-node-in-a-linked-list",
+  "topic": "linked-lists",
+  "title": "Delete Node in a Linked List",
+  "idea": "Copy the next value into this node, then delete the next node instead.",
+  "tags": [
+   "LeetCode 237",
+   "Medium",
+   "Linked List"
+  ],
+  "link": "https://leetcode.com/problems/delete-node-in-a-linked-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "design-browser-history",
+  "topic": "linked-lists",
+  "title": "Design Browser History",
+  "idea": "Pages form a doubly linked list, and one pointer is the page you are on.",
+  "tags": [
+   "LeetCode 1472",
+   "Medium",
+   "Array",
+   "Linked List",
+   "Stack"
+  ],
+  "link": "https://leetcode.com/problems/design-browser-history/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "design-linked-list",
+  "topic": "linked-lists",
+  "title": "Design Linked List",
+  "idea": "A dummy node in front means every insert and delete works the same way.",
+  "tags": [
+   "LeetCode 707",
+   "Medium",
+   "Linked List",
+   "Design"
+  ],
+  "link": "https://leetcode.com/problems/design-linked-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "find-the-duplicate-number",
+  "topic": "linked-lists",
+  "title": "Find the Duplicate Number",
+  "idea": "Read each number as an arrow to an index; the repeated number is where the loop begins.",
+  "tags": [
+   "LeetCode 287",
+   "Medium",
+   "Array",
+   "Two Pointers",
+   "Binary Search"
+  ],
+  "link": "https://leetcode.com/problems/find-the-duplicate-number/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "linked-list-cycle",
+  "topic": "linked-lists",
+  "title": "Linked List Cycle",
+  "idea": "On a loop, a faster runner always catches a slower one.",
+  "tags": [
+   "LeetCode 141",
+   "Easy",
+   "Hash Table",
+   "Linked List",
+   "Two Pointers"
+  ],
+  "link": "https://leetcode.com/problems/linked-list-cycle/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "linked-list-cycle-ii",
+  "topic": "linked-lists",
+  "title": "Linked List Cycle II",
+  "idea": "After the two pointers meet, a new walk from the head meets the other at the start of the cycle.",
+  "tags": [
+   "LeetCode 142",
+   "Medium",
+   "Hash Table",
+   "Linked List",
+   "Two Pointers"
+  ],
+  "link": "https://leetcode.com/problems/linked-list-cycle-ii/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "lru-cache",
+  "topic": "linked-lists",
+  "title": "LRU Cache",
+  "idea": "A dict finds the node, and a doubly linked list keeps the order of use.",
+  "tags": [
+   "LeetCode 146",
+   "Medium",
+   "Hash Table",
+   "Linked List",
+   "Design"
+  ],
+  "link": "https://leetcode.com/problems/lru-cache/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "maximum-twin-sum-of-a-linked-list",
+  "topic": "linked-lists",
+  "title": "Maximum Twin Sum of a Linked List",
+  "idea": "Reverse the second half, then walk both halves together.",
+  "tags": [
+   "LeetCode 2130",
+   "Medium",
+   "Linked List",
+   "Two Pointers",
+   "Stack"
+  ],
+  "link": "https://leetcode.com/problems/maximum-twin-sum-of-a-linked-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "merge-k-sorted-lists",
+  "topic": "linked-lists",
+  "title": "Merge k Sorted Lists",
+  "idea": "Merge in pairs, or let a heap always hand out the smallest front node.",
+  "tags": [
+   "LeetCode 23",
+   "Hard",
+   "Linked List",
+   "Divide and Conquer",
+   "Heap (Priority Queue)"
+  ],
+  "link": "https://leetcode.com/problems/merge-k-sorted-lists/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "merge-two-sorted-lists",
+  "topic": "linked-lists",
+  "title": "Merge Two Sorted Lists",
+  "idea": "Take the smaller front node each time, then attach what is left.",
+  "tags": [
+   "LeetCode 21",
+   "Easy",
+   "Linked List",
+   "Recursion"
+  ],
+  "link": "https://leetcode.com/problems/merge-two-sorted-lists/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "middle-of-the-linked-list",
+  "topic": "linked-lists",
+  "title": "Middle of the Linked List",
+  "idea": "One pointer goes twice as fast; when it ends, the other is in the middle.",
+  "tags": [
+   "LeetCode 876",
+   "Easy",
+   "Linked List",
+   "Two Pointers"
+  ],
+  "link": "https://leetcode.com/problems/middle-of-the-linked-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "palindrome-linked-list",
+  "topic": "linked-lists",
+  "title": "Palindrome Linked List",
+  "idea": "Reverse the second half and compare it with the first.",
+  "tags": [
+   "LeetCode 234",
+   "Easy",
+   "Linked List",
+   "Two Pointers",
+   "Stack"
+  ],
+  "link": "https://leetcode.com/problems/palindrome-linked-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "remove-duplicates-from-sorted-list",
+  "topic": "linked-lists",
+  "title": "Remove Duplicates from Sorted List",
+  "idea": "While the next node has the same value, jump over it.",
+  "tags": [
+   "LeetCode 83",
+   "Easy",
+   "Linked List"
+  ],
+  "link": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "remove-nth-node-from-end-of-list",
+  "topic": "linked-lists",
+  "title": "Remove Nth Node From End of List",
+  "idea": "Keep two pointers n nodes apart; when the front one ends, the back one is in place.",
+  "tags": [
+   "LeetCode 19",
+   "Medium",
+   "Linked List",
+   "Two Pointers"
+  ],
+  "link": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "reorder-list",
+  "topic": "linked-lists",
+  "title": "Reorder List",
+  "idea": "Cut in the middle, reverse the second half, and weave the two together.",
+  "tags": [
+   "LeetCode 143",
+   "Medium",
+   "Linked List",
+   "Two Pointers",
+   "Stack"
+  ],
+  "link": "https://leetcode.com/problems/reorder-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "reverse-linked-list",
+  "topic": "linked-lists",
+  "title": "Reverse Linked List",
+  "idea": "Turn each arrow around, keeping hold of the rest of the list.",
+  "tags": [
+   "LeetCode 206",
+   "Easy",
+   "Linked List",
+   "Recursion"
+  ],
+  "link": "https://leetcode.com/problems/reverse-linked-list/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "reverse-nodes-in-k-group",
+  "topic": "linked-lists",
+  "title": "Reverse Nodes in k-Group",
+  "idea": "Find the k-th node, reverse that piece, and hook it back in.",
+  "tags": [
+   "LeetCode 25",
+   "Hard",
+   "Linked List",
+   "Recursion"
+  ],
+  "link": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "round-robin-time-slots",
   "topic": "linked-lists",
   "title": "Round Robin Scheduling",
