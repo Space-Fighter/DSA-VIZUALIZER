@@ -76,7 +76,7 @@ Simple words, short sentences, one idea per panel. Each panel heading states its
 
 1. **The key idea,** drawn with an example from the question and its real numbers.
 2. **The choices** at each step, as a small picture.
-3. **What makes the approaches differ,** side by side.
+3. **What makes the approaches differ,** side by side. Say why the simple or brute-force way is too slow, using the question's own limits. If the user pasted a slow or wrong attempt, explain what was wrong with it.
 4. **One panel per state,** laid out as below.
 5. **Any choice that looks needed but is not,** with a short proof.
 6. **Greedy or other non-DP solution:** picture, variables, formula, `Why it works`, and how one gets there from the DP.
@@ -120,7 +120,7 @@ Every drawing has a one-line caption that explains its colours. Typical panels f
 
 **Inputs:** the question's own examples, one or two that show the idea well, and `Your own …` with a text field, a Run button, a size limit that keeps drawings readable, and errors shown in the page, never `alert()`.
 
-**Simulation:** `simulate(method, input)` mirrors the code exactly and returns snapshots; every view is drawn from a snapshot, so Previous works. One step per meaningful action. Snapshots name code lines by meaning (`base`, `memo`, `own`), each mapped to a unique piece of the source, never by line number. If one does not match exactly one line, show a visible error.
+**Simulation:** `simulate(method, input)` mirrors the code exactly and returns snapshots; every view is drawn from a snapshot, so Previous works. One step per meaningful action. Snapshots name code lines by meaning (`base`, `memo`, `own`), each mapped to a unique piece of the source, never by line number. If one does not match exactly one line, show a visible error. For DSU, record the path that find walked, the parents that compression changed, and which root joined which with the new size, matching the user's tie-break exactly; colour each item by its current root.
 
 ## 8. Headings are the links
 
