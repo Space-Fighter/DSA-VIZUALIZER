@@ -31,7 +31,7 @@ header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:start;justify-conte
 label{font-size:14px;color:var(--muted);display:grid;gap:3px}select,textarea{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}textarea{font:14px "JetBrains Mono",monospace;width:min(330px,82vw);height:70px}#err{color:var(--danger);flex-basis:100%}#err:empty{display:none}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
 .code{background:var(--code-panel);padding:14px 0}.code h2{padding:0 16px;display:flex;justify-content:space-between}.code h2 span{color:var(--muted);font-weight:500;font-size:14px}.scroll{overflow-x:auto}
-.src{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}.src li{white-space:pre;padding-right:14px;border-left:3px solid transparent}.src li.on{background:var(--code-on);border-color:var(--code-edge)}.src li.soft{background:var(--code-soft)}.src i{display:inline-block;width:32px;margin-right:12px;text-align:right;color:var(--code-ln);font-style:normal;user-select:none}
+.src{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}.src li{white-space:pre;padding:0 14px 0 13px;border-left:3px solid transparent}.src li.on{background:var(--code-on);border-color:var(--code-edge)}.src li.soft{background:var(--code-soft)}
 .kw{color:var(--code-kw)}.num{color:var(--code-num)}.cm{color:var(--code-cm);font-style:italic}
 @media(min-height:640px){#ctl{position:sticky;top:0;z-index:5;box-shadow:0 6px 14px -10px #0008}}#ctl .bar{align-items:center}#cnt{margin-right:auto;font-weight:600;font-variant-numeric:tabular-nums}
 .prog{height:6px;border-radius:3px;background:var(--line);margin:12px 0;overflow:hidden}#fill{height:100%;background:var(--accent)}#phase{font-size:13px;font-weight:600;text-transform:uppercase;color:var(--accent)}#note{margin:2px 0 10px;min-height:3em}#vars{display:flex;flex-wrap:wrap;gap:6px}#vars span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
@@ -46,9 +46,9 @@ td.wall{background:repeating-linear-gradient(45deg,var(--line) 0 5px,transparent
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.right{order:-1}}
 </style>
 <header><div><h1><a class="lc" href="https://leetcode.com/problems/unique-paths-ii/" target="_blank" rel="noopener" title="Open on LeetCode">63. Unique Paths II</a></h1><div class="chips"><span>Medium</span><span>Array</span><span>Dynamic Programming</span><span>Matrix</span></div><p>Paths from a cell = paths after going down + paths after going right. An obstacle gives 0.</p></div><button id="theme" type="button">Dark theme</button></header>
-<div role="tablist" aria-label="Sections"><button role="tab" type="button" id="t-steps" aria-controls="steps">Step through the code</button><button role="tab" type="button" id="t-concept" aria-controls="concept">Concept</button><button role="tab" type="button" id="t-code" aria-controls="code">Code</button><button role="tab" type="button" id="t-question" aria-controls="question">Question</button></div>
+<div role="tablist" aria-label="Sections"><button role="tab" type="button" id="t-question" aria-controls="question">Question</button><button role="tab" type="button" id="t-code" aria-controls="code">Code</button><button role="tab" type="button" id="t-concept" aria-controls="concept">Concept</button><button role="tab" type="button" id="t-steps" aria-controls="steps">Step through the code</button></div>
 
-<div role="tabpanel" id="steps" aria-labelledby="t-steps">
+<div role="tabpanel" id="steps" aria-labelledby="t-steps" hidden>
 <div class="bar pick"><div><h3>Method</h3><div class="seg" id="met"><button type="button" data-m="dfs">DFS + memo</button><button type="button" data-m="loop">Loop, one row</button></div></div><label for="lang">Language<select id="lang"><option value="py">Python</option><option value="cpp">C++</option></select></label><label for="ex">Example<select id="ex"></select></label><label for="own" id="ownl" hidden>Grid, up to 20 cells<textarea id="own" spellcheck="false">[[0,0,0,0],[0,0,1,0],[1,0,0,0]]</textarea></label><button id="run" class="pri" type="button" hidden>Run</button><span id="err" role="alert"></span></div>
 <main><div>
 <section class="panel code"><h2>Your code <span id="ltag"></span></h2><div class="scroll"><ol class="src mono" id="src"></ol></div></section>
@@ -77,12 +77,12 @@ td.ok{cursor:pointer;min-width:58px}td.ok:hover{text-decoration:underline}#conce
 
 <style>
 details{border-radius:8px}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px;border-radius:8px;font-weight:600}summary::-webkit-details-marker{display:none}summary:hover{background:var(--btn)}summary::before{content:"";flex:none;border-left:8px solid var(--ink);border-block:5px solid transparent;margin:0 4px;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}
-.lang>summary{font-size:20px}.kids{padding-left:26px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:10px}}
+.lang>summary{font-size:20px}.kids{padding-left:12px;border-left:1px solid var(--line);margin-left:15px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:2px;margin-left:8px}}
 </style>
 <div role="tabpanel" id="code" aria-labelledby="t-code" hidden><section class="panel"><div class="head"><h2>All solutions</h2><div class="bar"><button type="button" id="oa">Open all</button><button type="button" id="ca">Close all</button></div></div><div id="tog"></div></section></div>
 
 <style>#question .exm{border-left:2px solid var(--line);padding-left:16px;margin-bottom:18px}#question h3{font-size:16px;color:var(--ink);font-weight:600;margin:18px 0 8px}#question .exm .pic{margin-bottom:10px}</style>
-<div role="tabpanel" id="question" class="panel" aria-labelledby="t-question" hidden>
+<div role="tabpanel" id="question" class="panel" aria-labelledby="t-question">
 <h2><a class="lc" href="https://leetcode.com/problems/unique-paths-ii/" target="_blank" rel="noopener" title="Open on LeetCode">63. Unique Paths II</a></h2>
 <div class="chips"><span>Medium</span><span>Array</span><span>Dynamic Programming</span><span>Matrix</span></div>
 <p class="cap">Explained in our own words. Click the title for the original on LeetCode.</p>
@@ -171,7 +171,7 @@ const pre=s=>`<pre class="fx mono">${s.split('\n').map(l=>{const c=l.indexOf('#'
 // ---------- drawing ----------
 const KW={py:new Set('class def return if elif else for in or and not range len self None True False int List'.split(' ')),cpp:new Set('class public int long double vector return if else for void const'.split(' '))};
 const hi=(l,g)=>l.replace(/([A-Za-z_]\w*)|(\d+)|([^\w]+)/g,(a,w,d)=>d?`<span class="num">${a}</span>`:w&&KW[g].has(w)?`<span class="kw">${a}</span>`:esc(a));
-const listing=k=>CODE[k].replace(/\n$/,'').split('\n').map((l,i)=>`<li><i>${i+1}</i>${hi(l,k.split('_')[0])}</li>`).join('');
+const listing=k=>CODE[k].replace(/\n$/,'').split('\n').map(l=>`<li>${hi(l,k.split('_')[0])||" "}</li>`).join('');
 const same=(a,i,j)=>a&&a[0]===i&&a[1]===j;
 function grid(R,C,f){return `<table><tr><th></th>${[...Array(C).keys()].map(j=>`<th>${j}</th>`).join('')}</tr>${[...Array(R).keys()].map(i=>`<tr><th>${i}</th>${[...Array(C).keys()].map(j=>{const[v,c]=f(i,j);return `<td class="${c}">${v}</td>`}).join('')}</tr>`).join('')}</table>`}
 function pic(G,way){const s=46,m=G.length,n=G[0].length;let p='';
@@ -212,8 +212,8 @@ $('sk').onclick=()=>{const s=S[at];let k=at+1;if(met==='dfs'){const d=s.stack.le
 $('fit').onclick=()=>{fit=!fit;$('fit').setAttribute('aria-pressed',fit);$('fit').textContent=fit?'Zoom in on current call':'Fit tree to box';drawTree(S[at])};
 $('tree').onclick=e=>{const g=e.target.closest('.n');if(g)go(+g.dataset.s)};
 // ---------- tabs ----------
-const TABS=['steps','concept','code','question'];let tab='steps';
-function open(t){tab=TABS.includes(t)?t:'steps';for(const x of TABS){$(x).hidden=x!==tab;const b=$('t-'+x);b.setAttribute('aria-selected',x===tab);b.tabIndex=x===tab?0:-1}if(tab==='steps'&&S)draw()}
+const TABS=['question','code','concept','steps'];let tab='question';
+function open(t){tab=TABS.includes(t)?t:'question';for(const x of TABS){$(x).hidden=x!==tab;const b=$('t-'+x);b.setAttribute('aria-selected',x===tab);b.tabIndex=x===tab?0:-1}if(tab==='steps'&&S)draw()}
 const nav=t=>{open(t);try{history.replaceState(null,'','#'+t)}catch{}};
 TABS.forEach((t,i)=>{$('t-'+t).onclick=()=>nav(t);$('t-'+t).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();const q=TABS[(i+d+4)%4];nav(q);$('t-'+q).focus()}}});
 addEventListener('hashchange',()=>open(location.hash.slice(1)));$('goto').onclick=()=>{nav('steps');scrollTo(0,0)};
