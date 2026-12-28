@@ -51,7 +51,7 @@ td.wall{background:repeating-linear-gradient(45deg,var(--line) 0 5px,transparent
 <div role="tabpanel" id="steps" aria-labelledby="t-steps" hidden>
 <div class="bar pick"><div><h3>Method</h3><div class="seg" id="met"><button type="button" data-m="dfs">DFS + memo</button><button type="button" data-m="loop">Loop, one row</button></div></div><label for="lang">Language<select id="lang"><option value="py">Python</option><option value="cpp">C++</option></select></label><label for="ex">Example<select id="ex"></select></label><label for="own" id="ownl" hidden>Grid, up to 20 cells<textarea id="own" spellcheck="false">[[0,0,0,0],[0,0,1,0],[1,0,0,0]]</textarea></label><button id="run" class="pri" type="button" hidden>Run</button><span id="err" role="alert"></span></div>
 <main><div>
-<section class="panel code"><h2>Your code <span id="ltag"></span></h2><div class="scroll"><ol class="src mono" id="src"></ol></div></section>
+<section class="panel code"><h2>Your code <span id="ltag"></span></h2><div class="scroll"><ol class="src mono" id="src"></ol></div><div id="cxs"></div></section>
 <section class="panel"><h2>State and DP formula</h2><div id="fst"></div><div id="ffx"></div></section>
 <section class="panel" id="stkw"><h2>Call stack</h2><ol id="stk" class="mono"></ol><p class="cap">The newest call is at the bottom.</p></section></div>
 <div class="right">
@@ -77,7 +77,7 @@ td.ok{cursor:pointer;min-width:58px}td.ok:hover{text-decoration:underline}#conce
 
 <style>
 details{border-radius:8px}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px;border-radius:8px;font-weight:600}summary::-webkit-details-marker{display:none}summary:hover{background:var(--btn)}summary::before{content:"";flex:none;border-left:8px solid var(--ink);border-block:5px solid transparent;margin:0 4px;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}
-.lang>summary{font-size:20px}.kids{padding-left:12px;border-left:1px solid var(--line);margin-left:15px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:2px;margin-left:8px}}
+.cx{width:100%;border-collapse:collapse;font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif;text-align:left;margin-top:12px;color:var(--ink)}.cx th,.cx td{border:0;border-top:1px solid var(--line);padding:7px 16px;height:auto;min-width:0;text-align:left;vertical-align:top}.cx th{color:var(--muted);font-weight:500;width:1%;white-space:nowrap;font-size:14px}.cx td:nth-child(2){font-weight:600;width:1%;white-space:nowrap}.lang>summary{font-size:20px}.kids{padding-left:12px;border-left:1px solid var(--line);margin-left:15px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:2px;margin-left:8px}}
 </style>
 <div role="tabpanel" id="code" aria-labelledby="t-code" hidden><section class="panel"><div class="head"><h2>All solutions</h2><div class="bar"><button type="button" id="oa">Open all</button><button type="button" id="ca">Close all</button></div></div><div id="tog"></div></section></div>
 
@@ -168,6 +168,10 @@ answer = dp[0]`,`dp[j] ← old dp[j]              # down, row i+1
 # right must be new, so j goes right to left
 # down must be old, so one row is enough`]};
 const pre=s=>`<pre class="fx mono">${s.split('\n').map(l=>{const c=l.indexOf('#');return c<0?esc(l):esc(l.slice(0,c))+'<span class="cm">'+esc(l.slice(c))+'</span>'}).join('\n')}</pre>`,fx=k=>`<h3>DP formula</h3>${pre(FX[k][0])}<h3>What each state needs</h3>${pre(FX[k][1])}`;
+// time, why, space, why
+const CX={dfs:['O(m × n)','every cell is solved once, in O(1)','O(m × n)','the memo table, plus a call stack up to m + n deep'],
+loop:['O(m × n)','every cell is visited once, in O(1)','O(n)','one row of n numbers, no recursion']};
+const cx=k=>`<table class="cx"><tr><th>Time</th><td>${CX[k][0]}</td><td>${CX[k][1]}</td></tr><tr><th>Space</th><td>${CX[k][2]}</td><td>${CX[k][3]}</td></tr></table>`;
 // ---------- drawing ----------
 const KW={py:new Set('class def return if elif else for in or and not range len self None True False int List'.split(' ')),cpp:new Set('class public int long double vector return if else for void const'.split(' '))};
 const hi=(l,g)=>l.replace(/([A-Za-z_]\w*)|(\d+)|([^\w]+)/g,(a,w,d)=>d?`<span class="num">${a}</span>`:w&&KW[g].has(w)?`<span class="kw">${a}</span>`:esc(a));
@@ -199,7 +203,7 @@ function draw(){const s=S[at],D=met==='dfs',m=G.length,n=G[0].length,key=lang+'_
  else $('row').innerHTML=s.dp?`<table><tr><th></th>${s.dp.map((_,j)=>`<th>${j}</th>`).join('')}</tr><tr><th>dp</th>${s.dp.map((v,j)=>`<td class="${j===s.slot?'new':s.right&&j===s.slot+1?'read2':''}">${v}<small>${s.vars.i==null?'':s.fresh.includes(j)?'new':'old'}</small></td>`).join('')}</tr></table>`:'<p class="cap">Not created yet.</p>';
  $('res').textContent=s.ans!=null?`return ${s.ans}`:'Still counting …'}
 const go=k=>{at=Math.max(0,Math.min(S.length-1,k));draw()};
-function show(){const k=lang+'_'+met;all('#met button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===met));$('lang').value=lang;$('ltag').textContent=lang==='py'?'Python':'C++';$('src').innerHTML=listing(k);$('fst').innerHTML=ST[met];$('ffx').innerHTML=fx(met)}
+function show(){const k=lang+'_'+met;all('#met button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===met));$('lang').value=lang;$('ltag').textContent=lang==='py'?'Python':'C++';$('src').innerHTML=listing(k);$('cxs').innerHTML=cx(met);$('fst').innerHTML=ST[met];$('ffx').innerHTML=fx(met)}
 function load(k=0){show();S=simulate(met,G);go(k)}
 function parse(t){let g;try{g=JSON.parse(t)}catch{throw'Write the grid like [[0,0],[0,1]].'}if(!Array.isArray(g)||!g.length||!g.every(r=>Array.isArray(r)&&r.length&&r.length===g[0].length))throw'Every row needs the same number of cells.';if(!g.flat().every(v=>v===0||v===1))throw'Use only 0 (free) and 1 (obstacle).';if(g.flat().length>20)throw'Use 20 cells or fewer so the tree stays readable.';return g}
 const runOwn=k=>{try{G=parse($('own').value);$('err').textContent='';load(k)}catch(e){$('err').textContent=String(e)}};
@@ -229,7 +233,7 @@ all('[data-pic]').forEach(e=>e.innerHTML=pic(EX[e.dataset.pic][1],e.dataset.path
  sel(0,0)}
 // ---------- code toggles ----------
 const KIND=[['dfs','DFS + memo','top-down, O(m × n) space'],['loop','Loop, one row','bottom-up, O(n) space']];
-$('tog').innerHTML=[['py','Python'],['cpp','C++']].map(([g,t])=>`<details class="lang" open><summary>${t}</summary><div class="kids">${KIND.map(([k,a,b])=>`<details data-k="${g}_${k}"><summary>${a} <span>${b}</span></summary><div class="code"><div class="cp"><button type="button" data-c="${g}_${k}">Copy</button></div><div class="scroll"><ol class="src mono">${listing(g+'_'+k)}</ol></div></div></details>`).join('')}</div></details>`).join('');
+$('tog').innerHTML=[['py','Python'],['cpp','C++']].map(([g,t])=>`<details class="lang" open><summary>${t}</summary><div class="kids">${KIND.map(([k,a,b])=>`<details data-k="${g}_${k}"><summary>${a} <span>${b}</span></summary><div class="code"><div class="cp"><button type="button" data-c="${g}_${k}">Copy</button></div><div class="scroll"><ol class="src mono">${listing(g+'_'+k)}</ol></div>${cx(k)}</div></details>`).join('')}</div></details>`).join('');
 $('oa').onclick=()=>all('#tog details').forEach(d=>d.open=true);$('ca').onclick=()=>all('#tog details').forEach(d=>d.open=false);
 $('tog').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;let ok=true;try{await navigator.clipboard.writeText(CODE[b.dataset.c])}catch{const t=document.createElement('textarea');t.value=CODE[b.dataset.c];document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}b.textContent=ok?'Copied':'Copy blocked';setTimeout(()=>b.textContent='Copy',1500)};
 // ---------- start ----------
