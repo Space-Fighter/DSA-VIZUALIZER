@@ -575,6 +575,121 @@
   "date": "2026-11-14"
  },
  {
+  "slug": "binary-search",
+  "topic": "searching",
+  "title": "Binary Search",
+  "idea": "Look at the middle and throw away the half that cannot hold the target.",
+  "tags": [
+   "LeetCode 704",
+   "Easy",
+   "Array",
+   "Binary Search"
+  ],
+  "link": "https://leetcode.com/problems/binary-search/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "find-minimum-in-rotated-sorted-array",
+  "topic": "searching",
+  "title": "Find Minimum in Rotated Sorted Array",
+  "idea": "Compare the middle with the smallest known number on the right to see which side holds the minimum.",
+  "tags": [
+   "LeetCode 153",
+   "Medium",
+   "Array",
+   "Binary Search"
+  ],
+  "link": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "guess-number-higher-or-lower",
+  "topic": "searching",
+  "title": "Guess Number Higher or Lower",
+  "idea": "Always guess the middle of what is still possible.",
+  "tags": [
+   "LeetCode 374",
+   "Easy",
+   "Binary Search",
+   "Interactive"
+  ],
+  "link": "https://leetcode.com/problems/guess-number-higher-or-lower/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "koko-eating-bananas",
+  "topic": "searching",
+  "title": "Koko Eating Bananas",
+  "idea": "Binary search the eating speed: if a speed works, every faster one works too.",
+  "tags": [
+   "LeetCode 875",
+   "Medium",
+   "Array",
+   "Binary Search"
+  ],
+  "link": "https://leetcode.com/problems/koko-eating-bananas/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "median-of-two-sorted-arrays",
+  "topic": "searching",
+  "title": "Median of Two Sorted Arrays",
+  "idea": "Cut both arrays so the left parts hold half of all numbers, and move the cut by binary search.",
+  "tags": [
+   "LeetCode 4",
+   "Hard",
+   "Array",
+   "Binary Search",
+   "Divide and Conquer"
+  ],
+  "link": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "search-a-2d-matrix",
+  "topic": "searching",
+  "title": "Search a 2D Matrix",
+  "idea": "Read the matrix as one long sorted list and binary search that.",
+  "tags": [
+   "LeetCode 74",
+   "Medium",
+   "Array",
+   "Binary Search",
+   "Matrix"
+  ],
+  "link": "https://leetcode.com/problems/search-a-2d-matrix/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "search-in-rotated-sorted-array",
+  "topic": "searching",
+  "title": "Search in Rotated Sorted Array",
+  "idea": "One half around the middle is always sorted, and a sorted half is easy to check.",
+  "tags": [
+   "LeetCode 33",
+   "Medium",
+   "Array",
+   "Binary Search"
+  ],
+  "link": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "time-based-key-value-store",
+  "topic": "searching",
+  "title": "Time Based Key-Value Store",
+  "idea": "Each key has a list sorted by time, so a lookup is a binary search.",
+  "tags": [
+   "LeetCode 981",
+   "Medium",
+   "Hash Table",
+   "String",
+   "Binary Search"
+  ],
+  "link": "https://leetcode.com/problems/time-based-key-value-store/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "round-robin-time-slots",
   "topic": "linked-lists",
   "title": "Round Robin Scheduling",
@@ -585,6 +700,51 @@
   ],
   "link": "",
   "date": "2026-11-08"
+ },
+ {
+  "slug": "baseball-game",
+  "topic": "stacks-queues",
+  "title": "Baseball Game",
+  "idea": "Keep the scores on a stack; every operation only touches the top.",
+  "tags": [
+   "LeetCode 682",
+   "Easy",
+   "Array",
+   "Stack",
+   "Simulation"
+  ],
+  "link": "https://leetcode.com/problems/baseball-game/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "car-fleet",
+  "topic": "stacks-queues",
+  "title": "Car Fleet",
+  "idea": "From the front car backward, a car that would arrive sooner joins the fleet ahead.",
+  "tags": [
+   "LeetCode 853",
+   "Medium",
+   "Array",
+   "Stack",
+   "Sorting"
+  ],
+  "link": "https://leetcode.com/problems/car-fleet/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "daily-temperatures",
+  "topic": "stacks-queues",
+  "title": "Daily Temperatures",
+  "idea": "Days wait on a stack until a warmer day comes and answers them.",
+  "tags": [
+   "LeetCode 739",
+   "Medium",
+   "Array",
+   "Stack",
+   "Monotonic Stack"
+  ],
+  "link": "https://leetcode.com/problems/daily-temperatures/",
+  "date": "2026-12-29"
  },
  {
   "slug": "design-circular-queue",
@@ -599,6 +759,21 @@
   "date": "2026-09-18"
  },
  {
+  "slug": "evaluate-reverse-polish-notation",
+  "topic": "stacks-queues",
+  "title": "Evaluate Reverse Polish Notation",
+  "idea": "Numbers wait on a stack; an operator takes the top two and puts back the result.",
+  "tags": [
+   "LeetCode 150",
+   "Medium",
+   "Array",
+   "Math",
+   "Stack"
+  ],
+  "link": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "implement-queue-using-stacks",
   "topic": "stacks-queues",
   "title": "Implement Queue using Stacks",
@@ -609,6 +784,50 @@
   ],
   "link": "https://leetcode.com/problems/implement-queue-using-stacks/",
   "date": "2026-09-17"
+ },
+ {
+  "slug": "largest-rectangle-in-histogram",
+  "topic": "stacks-queues",
+  "title": "Largest Rectangle in Histogram",
+  "idea": "A bar can stretch right until a lower bar comes; the stack finds that moment.",
+  "tags": [
+   "LeetCode 84",
+   "Hard",
+   "Array",
+   "Stack",
+   "Monotonic Stack"
+  ],
+  "link": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "min-stack",
+  "topic": "stacks-queues",
+  "title": "Min Stack",
+  "idea": "A second stack remembers the minimum at every height of the first one.",
+  "tags": [
+   "LeetCode 155",
+   "Medium",
+   "Stack",
+   "Design"
+  ],
+  "link": "https://leetcode.com/problems/min-stack/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "valid-parentheses",
+  "topic": "stacks-queues",
+  "title": "Valid Parentheses",
+  "idea": "Every closing bracket must match the newest one still open.",
+  "tags": [
+   "LeetCode 20",
+   "Easy",
+   "String",
+   "Stack",
+   "Bracket Sequences"
+  ],
+  "link": "https://leetcode.com/problems/valid-parentheses/",
+  "date": "2026-12-29"
  },
  {
   "slug": "tower-of-hanoi",

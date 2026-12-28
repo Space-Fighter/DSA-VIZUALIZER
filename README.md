@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-66 visualizers, grouped like my notes and searchable by problem, topic or technique.
+81 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -89,6 +89,29 @@ Step through data structure and algorithm solutions one line at a time.
 ## Hashing
 
 - [Longest Consecutive Sequence](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-consecutive-sequence/): Only start counting at a number that has no left neighbour.
+
+## Stacks and queues
+
+### Stacks
+
+- [Baseball Game](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/baseball-game/): Keep the scores on a stack; every operation only touches the top.
+- [Valid Parentheses](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/valid-parentheses/): Every closing bracket must match the newest one still open.
+- [Min Stack](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/min-stack/): A second stack remembers the minimum at every height of the first one.
+- [Evaluate Reverse Polish Notation](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/evaluate-reverse-polish-notation/): Numbers wait on a stack; an operator takes the top two and puts back the result.
+- [Daily Temperatures](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/daily-temperatures/): Days wait on a stack until a warmer day comes and answers them.
+- [Car Fleet](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/car-fleet/): From the front car backward, a car that would arrive sooner joins the fleet ahead.
+- [Largest Rectangle in Histogram](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/largest-rectangle-in-histogram/): A bar can stretch right until a lower bar comes; the stack finds that moment.
+
+## Binary search
+
+- [Binary Search](https://space-fighter.github.io/DSA-VIZUALIZER/searching/binary-search/): Look at the middle and throw away the half that cannot hold the target.
+- [Search a 2D Matrix](https://space-fighter.github.io/DSA-VIZUALIZER/searching/search-a-2d-matrix/): Read the matrix as one long sorted list and binary search that.
+- [Guess Number Higher or Lower](https://space-fighter.github.io/DSA-VIZUALIZER/searching/guess-number-higher-or-lower/): Always guess the middle of what is still possible.
+- [Koko Eating Bananas](https://space-fighter.github.io/DSA-VIZUALIZER/searching/koko-eating-bananas/): Binary search the eating speed: if a speed works, every faster one works too.
+- [Find Minimum in Rotated Sorted Array](https://space-fighter.github.io/DSA-VIZUALIZER/searching/find-minimum-in-rotated-sorted-array/): Compare the middle with the smallest known number on the right to see which side holds the minimum.
+- [Search in Rotated Sorted Array](https://space-fighter.github.io/DSA-VIZUALIZER/searching/search-in-rotated-sorted-array/): One half around the middle is always sorted, and a sorted half is easy to check.
+- [Time Based Key-Value Store](https://space-fighter.github.io/DSA-VIZUALIZER/searching/time-based-key-value-store/): Each key has a list sorted by time, so a lookup is a binary search.
+- [Median of Two Sorted Arrays](https://space-fighter.github.io/DSA-VIZUALIZER/searching/median-of-two-sorted-arrays/): Cut both arrays so the left parts hold half of all numbers, and move the cut by binary search.
 
 ## Trees
 
