@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-154 visualizers, grouped like my notes and searchable by problem, topic or technique.
+165 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -322,6 +322,28 @@ Step through data structure and algorithm solutions one line at a time.
 - [Insert Interval](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/insert-interval/): Each interval is before the new one, after it, or gets swallowed by it.
 - [Merge Intervals](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/merge-intervals/): Sort by start; each interval either extends the last one or starts a new one.
 - [Non-overlapping Intervals](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/non-overlapping-intervals/): When two intervals overlap, remove the one that ends later.
+
+## Backtracking
+
+### Subsets
+
+- [Subsets](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/subsets/): For each number there are two choices: take it or leave it.
+- [Subsets II](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/subsets-ii/): Sort, and on one level never start twice with the same value.
+
+### Combinations
+
+- [Combinations](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/combinations/): Always pick a larger number than the last one, so each group is built once.
+- [Combination Sum](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/combination-sum/): After choosing a number you may choose it again, but never go back to an earlier one.
+- [Combination Sum II](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/combination-sum-ii/): Each number once, and on one level never start twice with the same value.
+- [Letter Combinations of a Phone Number](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/letter-combinations-of-a-phone-number/): One level per digit, one branch per letter on that key.
+
+### Permutations
+
+- [Permutations](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/permutations/): At each place try every number that is not used yet.
+- [Permutations II](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/permutations-ii/): At one place, never put the same value twice.
+- [Generate Parentheses](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/generate-parentheses/): Only add a bracket that keeps the string valid, so every finished string counts.
+- [Palindrome Partitioning](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/palindrome-partitioning/): Cut off a palindrome at the front, then solve the rest.
+- [N-Queens](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/n-queens/): One queen per row; try each column that no earlier queen attacks.
 
 ## Graphs
 

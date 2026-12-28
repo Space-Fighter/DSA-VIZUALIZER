@@ -1104,6 +1104,166 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "combination-sum",
+  "topic": "recursion",
+  "title": "Combination Sum",
+  "idea": "After choosing a number you may choose it again, but never go back to an earlier one.",
+  "tags": [
+   "LeetCode 39",
+   "Medium",
+   "Array",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/combination-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "combination-sum-ii",
+  "topic": "recursion",
+  "title": "Combination Sum II",
+  "idea": "Each number once, and on one level never start twice with the same value.",
+  "tags": [
+   "LeetCode 40",
+   "Medium",
+   "Array",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/combination-sum-ii/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "combinations",
+  "topic": "recursion",
+  "title": "Combinations",
+  "idea": "Always pick a larger number than the last one, so each group is built once.",
+  "tags": [
+   "LeetCode 77",
+   "Medium",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/combinations/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "generate-parentheses",
+  "topic": "recursion",
+  "title": "Generate Parentheses",
+  "idea": "Only add a bracket that keeps the string valid, so every finished string counts.",
+  "tags": [
+   "LeetCode 22",
+   "Medium",
+   "String",
+   "Dynamic Programming",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/generate-parentheses/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "letter-combinations-of-a-phone-number",
+  "topic": "recursion",
+  "title": "Letter Combinations of a Phone Number",
+  "idea": "One level per digit, one branch per letter on that key.",
+  "tags": [
+   "LeetCode 17",
+   "Medium",
+   "Hash Table",
+   "String",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "n-queens",
+  "topic": "recursion",
+  "title": "N-Queens",
+  "idea": "One queen per row; try each column that no earlier queen attacks.",
+  "tags": [
+   "LeetCode 51",
+   "Hard",
+   "Array",
+   "Backtracking",
+   "Algorithm X"
+  ],
+  "link": "https://leetcode.com/problems/n-queens/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "palindrome-partitioning",
+  "topic": "recursion",
+  "title": "Palindrome Partitioning",
+  "idea": "Cut off a palindrome at the front, then solve the rest.",
+  "tags": [
+   "LeetCode 131",
+   "Medium",
+   "String",
+   "Dynamic Programming",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/palindrome-partitioning/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "permutations",
+  "topic": "recursion",
+  "title": "Permutations",
+  "idea": "At each place try every number that is not used yet.",
+  "tags": [
+   "LeetCode 46",
+   "Medium",
+   "Array",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/permutations/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "permutations-ii",
+  "topic": "recursion",
+  "title": "Permutations II",
+  "idea": "At one place, never put the same value twice.",
+  "tags": [
+   "LeetCode 47",
+   "Medium",
+   "Array",
+   "Backtracking",
+   "Sorting"
+  ],
+  "link": "https://leetcode.com/problems/permutations-ii/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "subsets",
+  "topic": "recursion",
+  "title": "Subsets",
+  "idea": "For each number there are two choices: take it or leave it.",
+  "tags": [
+   "LeetCode 78",
+   "Medium",
+   "Array",
+   "Backtracking",
+   "Bit Manipulation"
+  ],
+  "link": "https://leetcode.com/problems/subsets/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "subsets-ii",
+  "topic": "recursion",
+  "title": "Subsets II",
+  "idea": "Sort, and on one level never start twice with the same value.",
+  "tags": [
+   "LeetCode 90",
+   "Medium",
+   "Array",
+   "Backtracking",
+   "Bit Manipulation"
+  ],
+  "link": "https://leetcode.com/problems/subsets-ii/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "tower-of-hanoi",
   "topic": "recursion",
   "title": "Tower of Hanoi",
