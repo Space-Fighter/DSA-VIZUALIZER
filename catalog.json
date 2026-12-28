@@ -1,5 +1,19 @@
 [
  {
+  "slug": "best-time-to-buy-and-sell-stock",
+  "topic": "arrays",
+  "title": "Best Time to Buy and Sell Stock",
+  "idea": "Hold the cheapest day so far, and try to sell on every later day.",
+  "tags": [
+   "LeetCode 121",
+   "Easy",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "concatenation-of-array",
   "topic": "arrays",
   "title": "Concatenation of Array",
@@ -26,6 +40,21 @@
    "Sorting"
   ],
   "link": "https://leetcode.com/problems/contains-duplicate/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "contains-duplicate-ii",
+  "topic": "arrays",
+  "title": "Contains Duplicate II",
+  "idea": "Keep only the last k numbers in a set, and check each new number against it.",
+  "tags": [
+   "LeetCode 219",
+   "Easy",
+   "Array",
+   "Hash Table",
+   "Sliding Window"
+  ],
+  "link": "https://leetcode.com/problems/contains-duplicate-ii/",
   "date": "2026-12-29"
  },
  {
@@ -74,6 +103,51 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "longest-repeating-character-replacement",
+  "topic": "arrays",
+  "title": "Longest Repeating Character Replacement",
+  "idea": "A window works if the letters that are not the most common one number at most k.",
+  "tags": [
+   "LeetCode 424",
+   "Medium",
+   "Hash Table",
+   "String",
+   "Sliding Window"
+  ],
+  "link": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "longest-substring-without-repeating-characters",
+  "topic": "arrays",
+  "title": "Longest Substring Without Repeating Characters",
+  "idea": "When a letter repeats, drop letters from the left until the old copy is gone.",
+  "tags": [
+   "LeetCode 3",
+   "Medium",
+   "Hash Table",
+   "String",
+   "Sliding Window"
+  ],
+  "link": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "longest-turbulent-subarray",
+  "topic": "arrays",
+  "title": "Longest Turbulent Subarray",
+  "idea": "Compare neighbours; restart the window when the sign repeats or the numbers are equal.",
+  "tags": [
+   "LeetCode 978",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Sliding Window"
+  ],
+  "link": "https://leetcode.com/problems/longest-turbulent-subarray/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "maximum-subarray",
   "topic": "arrays",
   "title": "Maximum Subarray",
@@ -104,6 +178,65 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "minimum-size-subarray-sum",
+  "topic": "arrays",
+  "title": "Minimum Size Subarray Sum",
+  "idea": "Grow the window until the sum is big enough, then shrink it while it still is.",
+  "tags": [
+   "LeetCode 209",
+   "Medium",
+   "Array",
+   "Binary Search",
+   "Sliding Window"
+  ],
+  "link": "https://leetcode.com/problems/minimum-size-subarray-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "minimum-window-substring",
+  "topic": "arrays",
+  "title": "Minimum Window Substring",
+  "idea": "Grow until every needed letter is inside, then shrink as far as possible.",
+  "tags": [
+   "LeetCode 76",
+   "Hard",
+   "Hash Table",
+   "String",
+   "Sliding Window"
+  ],
+  "link": "https://leetcode.com/problems/minimum-window-substring/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold",
+  "topic": "arrays",
+  "title": "Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold",
+  "idea": "Slide a window of size k and compare its sum with k times the threshold.",
+  "tags": [
+   "LeetCode 1343",
+   "Medium",
+   "Array",
+   "Sliding Window"
+  ],
+  "link": "https://leetcode.com/problems/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "permutation-in-string",
+  "topic": "arrays",
+  "title": "Permutation in String",
+  "idea": "Slide a window as long as s1 over s2 and compare the letter counts.",
+  "tags": [
+   "LeetCode 567",
+   "Medium",
+   "Hash Table",
+   "Two Pointers",
+   "String"
+  ],
+  "link": "https://leetcode.com/problems/permutation-in-string/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "product-of-array-except-self",
   "topic": "arrays",
   "title": "Product of Array Except Self",
@@ -115,6 +248,21 @@
    "Prefix Sum"
   ],
   "link": "https://leetcode.com/problems/product-of-array-except-self/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "sliding-window-maximum",
+  "topic": "arrays",
+  "title": "Sliding Window Maximum",
+  "idea": "Keep a queue of indices whose values only fall, so the front is always the maximum.",
+  "tags": [
+   "LeetCode 239",
+   "Hard",
+   "Array",
+   "Queue",
+   "Sliding Window"
+  ],
+  "link": "https://leetcode.com/problems/sliding-window-maximum/",
   "date": "2026-12-29"
  },
  {

@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-44 visualizers, grouped like my notes and searchable by problem, topic or technique.
+54 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -27,7 +27,26 @@ Step through data structure and algorithm solutions one line at a time.
 - [Maximum Subarray](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/maximum-subarray/): At each number, either extend the running sum or start again here.
 - [Maximum Sum Circular Subarray](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/maximum-sum-circular-subarray/): A subarray that wraps around is the total minus a middle piece, so remove the smallest middle.
 
+### Sliding window
+
+#### Fixed window
+
+- [Contains Duplicate II](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/contains-duplicate-ii/): Keep only the last k numbers in a set, and check each new number against it.
+- [Number of Sub-arrays of Size K and Average Greater than or Equal to Threshold](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold/): Slide a window of size k and compare its sum with k times the threshold.
+
+#### Variable window
+
+- [Minimum Size Subarray Sum](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/minimum-size-subarray-sum/): Grow the window until the sum is big enough, then shrink it while it still is.
+- [Longest Substring Without Repeating Characters](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-substring-without-repeating-characters/): When a letter repeats, drop letters from the left until the old copy is gone.
+- [Longest Repeating Character Replacement](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-repeating-character-replacement/): A window works if the letters that are not the most common one number at most k.
+- [Longest Turbulent Subarray](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-turbulent-subarray/): Compare neighbours; restart the window when the sign repeats or the numbers are equal.
+
 <br>
+
+- [Best Time to Buy and Sell Stock](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/best-time-to-buy-and-sell-stock/): Hold the cheapest day so far, and try to sell on every later day.
+- [Permutation in String](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/permutation-in-string/): Slide a window as long as s1 over s2 and compare the letter counts.
+- [Minimum Window Substring](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/minimum-window-substring/): Grow until every needed letter is inside, then shrink as far as possible.
+- [Sliding Window Maximum](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/sliding-window-maximum/): Keep a queue of indices whose values only fall, so the front is always the maximum.
 
 ### Prefix sum
 
@@ -123,6 +142,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 ### Stocks questions
 
+- [Best Time to Buy and Sell Stock](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/best-time-to-buy-and-sell-stock/): Hold the cheapest day so far, and try to sell on every later day.
 - [Best Time to Buy and Sell Stock II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-ii/): Eight solutions compared, from recursion with memo down to a one-pass greedy.
 
 ## More visualizers
