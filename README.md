@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-130 visualizers, grouped like my notes and searchable by problem, topic or technique.
+141 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -278,6 +278,28 @@ Step through data structure and algorithm solutions one line at a time.
 <br>
 
 - [Lowest Common Ancestor of a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/lowest-common-ancestor-of-a-binary-search-tree/): Walk down until the two targets fall on different sides.
+
+## Heap and priority queues
+
+- [Heap Implementation](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/heap-implementation/): A tree stored in an array, where a wrong value is fixed by swapping along one path.
+- [Check if an Array Is a Min Heap](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/check-if-an-array-is-a-min-heap/): Compare every parent with its children; the leaves need no check.
+- [Convert Min Heap to Max Heap](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/convert-min-heap-to-max-heap/): Forget the old order and repair every parent, from the last one up to the root.
+
+<br>
+
+- [Kth Largest Element in a Stream](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/kth-largest-element-in-a-stream/): Keep only the k largest values in a min heap; its top is the answer.
+- [Last Stone Weight](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/last-stone-weight/): A max heap always hands out the two heaviest stones.
+- [K Closest Points to Origin](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/k-closest-points-to-origin/): Keep k points in a max heap and throw out the farthest one each time.
+- [Kth Largest Element in an Array](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/kth-largest-element-in-an-array/): Throw out the smallest value until only k are left.
+- [Task Scheduler](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/task-scheduler/): Always run the task with the most copies left, and let it cool down in a queue.
+- [Design Twitter](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/design-twitter/): Each user has a list in time order, so the feed is a merge of sorted lists.
+- [Find Median from Data Stream](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/find-median-from-data-stream/): One heap for the smaller half and one for the larger half; the median is at their tops.
+
+<br>
+
+### LeetCode contests
+
+- [Maximize Sum After At Most K Digit Rearrangements](https://space-fighter.github.io/DSA-VIZUALIZER/heaps/maximize-sum-after-at-most-k-digit-rearrangements/): Work out how much each number can gain, then take the k largest gains.
 
 ## Greedy
 

@@ -1644,6 +1644,160 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "check-if-an-array-is-a-min-heap",
+  "topic": "heaps",
+  "title": "Check if an Array Is a Min Heap",
+  "idea": "Compare every parent with its children; the leaves need no check.",
+  "tags": [
+   "Heap (Priority Queue)",
+   "Array"
+  ],
+  "link": "",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "convert-min-heap-to-max-heap",
+  "topic": "heaps",
+  "title": "Convert Min Heap to Max Heap",
+  "idea": "Forget the old order and repair every parent, from the last one up to the root.",
+  "tags": [
+   "Heap (Priority Queue)",
+   "Array"
+  ],
+  "link": "",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "design-twitter",
+  "topic": "heaps",
+  "title": "Design Twitter",
+  "idea": "Each user has a list in time order, so the feed is a merge of sorted lists.",
+  "tags": [
+   "LeetCode 355",
+   "Medium",
+   "Hash Table",
+   "Linked List",
+   "Design"
+  ],
+  "link": "https://leetcode.com/problems/design-twitter/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "find-median-from-data-stream",
+  "topic": "heaps",
+  "title": "Find Median from Data Stream",
+  "idea": "One heap for the smaller half and one for the larger half; the median is at their tops.",
+  "tags": [
+   "LeetCode 295",
+   "Hard",
+   "Two Pointers",
+   "Design",
+   "Sorting"
+  ],
+  "link": "https://leetcode.com/problems/find-median-from-data-stream/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "heap-implementation",
+  "topic": "heaps",
+  "title": "Heap Implementation",
+  "idea": "A tree stored in an array, where a wrong value is fixed by swapping along one path.",
+  "tags": [
+   "Heap (Priority Queue)",
+   "Array",
+   "Design"
+  ],
+  "link": "",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "k-closest-points-to-origin",
+  "topic": "heaps",
+  "title": "K Closest Points to Origin",
+  "idea": "Keep k points in a max heap and throw out the farthest one each time.",
+  "tags": [
+   "LeetCode 973",
+   "Medium",
+   "Array",
+   "Math",
+   "Divide and Conquer"
+  ],
+  "link": "https://leetcode.com/problems/k-closest-points-to-origin/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "kth-largest-element-in-a-stream",
+  "topic": "heaps",
+  "title": "Kth Largest Element in a Stream",
+  "idea": "Keep only the k largest values in a min heap; its top is the answer.",
+  "tags": [
+   "LeetCode 703",
+   "Easy",
+   "Tree",
+   "Design",
+   "Binary Search Tree"
+  ],
+  "link": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "kth-largest-element-in-an-array",
+  "topic": "heaps",
+  "title": "Kth Largest Element in an Array",
+  "idea": "Throw out the smallest value until only k are left.",
+  "tags": [
+   "LeetCode 215",
+   "Medium",
+   "Array",
+   "Divide and Conquer",
+   "Sorting"
+  ],
+  "link": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "last-stone-weight",
+  "topic": "heaps",
+  "title": "Last Stone Weight",
+  "idea": "A max heap always hands out the two heaviest stones.",
+  "tags": [
+   "LeetCode 1046",
+   "Easy",
+   "Array",
+   "Heap (Priority Queue)"
+  ],
+  "link": "https://leetcode.com/problems/last-stone-weight/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "maximize-sum-after-at-most-k-digit-rearrangements",
+  "topic": "heaps",
+  "title": "Maximize Sum After At Most K Digit Rearrangements",
+  "idea": "Work out how much each number can gain, then take the k largest gains.",
+  "tags": [
+   "Weekly Contest 525",
+   "Array",
+   "Heap (Priority Queue)"
+  ],
+  "link": "https://leetcode.com/contest/weekly-contest-525/problems/maximize-sum-after-at-most-k-digit-rearrangements/description/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "task-scheduler",
+  "topic": "heaps",
+  "title": "Task Scheduler",
+  "idea": "Always run the task with the most copies left, and let it cool down in a queue.",
+  "tags": [
+   "LeetCode 621",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "Greedy"
+  ],
+  "link": "https://leetcode.com/problems/task-scheduler/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "bellman-ford-walkthrough",
   "topic": "graphs",
   "title": "Bellman-Ford",
