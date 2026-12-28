@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unique Paths II</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='78' font-size='80' text-anchor='middle'>%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB</text></svg>">
+<meta name="claude:search" content="Step-by-step visualizer for LeetCode 63, Unique Paths II, in Python and C++. Steps through a DFS with memo and a one-row dynamic programming loop on a grid with obstacles, with a recursion tree, call stack and dp tables. Tabs hold the concept, state variables and formulas, the code in toggle lists, and the question.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f6f5;--surface:#fff;--ink:#17242c;--muted:#5a6973;--line:#d5dde0;--accent:#1f6f9a;--root:#8a5a00;--danger:#b3372f;--good:#1b7f4d;--good-bg:#d3f0df;--cur:#fbe59a;--one:#dbe7ec;--c1:#1c6fc4;--c2:#c4540f;--c3:#8a3fb5;--btn:#e3f0f7;--btn-t:#1f6f9a;--p1:#2a85b5;--p2:#1f6f9a;--p-t:#fff;--code-panel:#f6f8fa;--code-txt:#1f2933;--code-kw:#1f63b8;--code-num:#c45a12;--code-cm:#697583;--code-ln:#8a96a3;--code-on:#fbefc4;--code-soft:#fdf7e1;--code-edge:#1f63b8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f161b;--surface:#18222a;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#5fb2dd;--root:#f0c060;--danger:#ff938a;--good:#6bd69d;--good-bg:#1c4a34;--cur:#665417;--one:#2a3a45;--c1:#6fb3ff;--c2:#ff9d5c;--c3:#d59bf5;--btn:#1f3a4a;--btn-t:#a8dbf3;--p1:#74c0e6;--p2:#5fb2dd;--p-t:#0c1418;--code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f161b;--surface:#18222a;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#5fb2dd;--root:#f0c060;--danger:#ff938a;--good:#6bd69d;--good-bg:#1c4a34;--cur:#665417;--one:#2a3a45;--c1:#6fb3ff;--c2:#ff9d5c;--c3:#d59bf5;--btn:#1f3a4a;--btn-t:#a8dbf3;--p1:#74c0e6;--p2:#5fb2dd;--p-t:#0c1418;--code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:22px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.mono,code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:contextual;font-feature-settings:"calt" 1}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px;font-weight:600}
+button,select,textarea{font:inherit;font-size:16px}
+button{background:var(--btn);color:var(--btn-t);border:1px solid transparent;border-radius:8px;padding:7px 14px;min-height:44px;font-weight:500;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+button.pri{background:linear-gradient(var(--p1),var(--p2));color:var(--p-t);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar--><div class="wrap">
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:start;justify-content:space-between;margin-bottom:12px}h1{font-size:clamp(28px,4vw,38px);line-height:1.1;margin:0 0 10px}header p{margin:10px 0 0;color:var(--muted);max-width:64ch}
+.lc{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.chips span{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px}
+[role=tablist]{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--line);margin-bottom:16px}[role=tab]{background:none;color:var(--muted);border:0;border-bottom:3px solid transparent;border-radius:0;padding:7px 12px}[role=tab][aria-selected=true]{color:var(--accent);border-color:var(--accent);font-weight:600}
+[hidden]{display:none!important}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.pick{margin-bottom:16px;gap:12px 20px}.seg{display:flex;flex-wrap:wrap;gap:8px}.seg button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--p-t);font-weight:600}
+label{font-size:14px;color:var(--muted);display:grid;gap:3px}select,textarea{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}textarea{font:14px "JetBrains Mono",monospace;width:min(330px,82vw);height:70px}#err{color:var(--danger);flex-basis:100%}#err:empty{display:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start}
+.code{background:var(--code-panel);padding:14px 0}.code h2{padding:0 16px;display:flex;justify-content:space-between}.code h2 span{color:var(--muted);font-weight:500;font-size:14px}.scroll{overflow-x:auto}
+.src{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}.src li{white-space:pre;padding-right:14px;border-left:3px solid transparent}.src li.on{background:var(--code-on);border-color:var(--code-edge)}.src li.soft{background:var(--code-soft)}.src i{display:inline-block;width:32px;margin-right:12px;text-align:right;color:var(--code-ln);font-style:normal;user-select:none}
+.kw{color:var(--code-kw)}.num{color:var(--code-num)}.cm{color:var(--code-cm);font-style:italic}
+@media(min-height:640px){#ctl{position:sticky;top:0;z-index:5;box-shadow:0 6px 14px -10px #0008}}#ctl .bar{align-items:center}#cnt{margin-right:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.prog{height:6px;border-radius:3px;background:var(--line);margin:12px 0;overflow:hidden}#fill{height:100%;background:var(--accent)}#phase{font-size:13px;font-weight:600;text-transform:uppercase;color:var(--accent)}#note{margin:2px 0 10px;min-height:3em}#vars{display:flex;flex-wrap:wrap;gap:6px}#vars span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 24px}h3{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 6px}.cap{font-size:14px;color:var(--muted);margin:8px 0 0}
+table{border-collapse:collapse;font-size:14px;text-align:center}th,td{border:1px solid var(--line);min-width:44px;height:38px;padding:0 6px}th{color:var(--muted);font-weight:500;border:0;height:26px;font-size:13px}
+td.wall{background:repeating-linear-gradient(45deg,var(--line) 0 5px,transparent 5px 11px);color:var(--danger);font-weight:600}td.new{background:var(--good-bg);font-weight:600}td.now{background:var(--cur);font-weight:600}td.read{box-shadow:inset 0 0 0 3px var(--c1);font-weight:600}td.read2{box-shadow:inset 0 0 0 3px var(--c2);font-weight:600}td.na{color:var(--muted);opacity:.6}td small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted);margin-top:10px}.sk{display:inline-block;width:15px;height:15px;border:1px solid var(--line);border-radius:4px;vertical-align:-2px;margin-right:5px}
+#tbox{height:380px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}#tree{display:block;margin:auto}#tree text{font:500 12px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#tree .n{cursor:pointer}#tree rect{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}#tree .done rect,#tree .end rect{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5}#tree .out rect{stroke:var(--line)}#tree .blk rect{stroke:var(--danger);stroke-width:1.5}#tree .memo rect{stroke:var(--root);stroke-dasharray:5 3}#tree .now rect{fill:var(--cur);stroke:var(--ink)}#tree path{fill:none;stroke-width:2.5}#tree .el{font-size:11px;fill:var(--muted)}
+#stk{list-style:none;margin:0;padding:0;font-size:13px}#stk li{border:1px solid var(--line);border-radius:8px;padding:5px 10px;margin-top:6px}#stk li:last-child{background:var(--cur);border-color:transparent;font-weight:600}
+.st{margin:0 0 12px;padding-left:20px}.st ul{padding-left:20px;margin:4px 0 0;list-style:circle}.st li{margin:0 0 4px}pre.fx{margin:0 0 12px;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:12.5px;line-height:1.65;overflow-x:auto;border:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.head h2{margin:0}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.right{order:-1}}
+</style>
+<header><div><h1><a class="lc" href="https://leetcode.com/problems/unique-paths-ii/" target="_blank" rel="noopener" title="Open on LeetCode">63. Unique Paths II</a></h1><div class="chips"><span>Medium</span><span>Array</span><span>Dynamic Programming</span><span>Matrix</span></div><p>Paths from a cell = paths after going down + paths after going right. An obstacle gives 0.</p></div><button id="theme" type="button">Dark theme</button></header>
+<div role="tablist" aria-label="Sections"><button role="tab" type="button" id="t-steps" aria-controls="steps">Step through the code</button><button role="tab" type="button" id="t-concept" aria-controls="concept">Concept</button><button role="tab" type="button" id="t-code" aria-controls="code">Code</button><button role="tab" type="button" id="t-question" aria-controls="question">Question</button></div>
+
+<div role="tabpanel" id="steps" aria-labelledby="t-steps">
+<div class="bar pick"><div><h3>Method</h3><div class="seg" id="met"><button type="button" data-m="dfs">DFS + memo</button><button type="button" data-m="loop">Loop, one row</button></div></div><label for="lang">Language<select id="lang"><option value="py">Python</option><option value="cpp">C++</option></select></label><label for="ex">Example<select id="ex"></select></label><label for="own" id="ownl" hidden>Grid, up to 20 cells<textarea id="own" spellcheck="false">[[0,0,0,0],[0,0,1,0],[1,0,0,0]]</textarea></label><button id="run" class="pri" type="button" hidden>Run</button><span id="err" role="alert"></span></div>
+<main><div>
+<section class="panel code"><h2>Your code <span id="ltag"></span></h2><div class="scroll"><ol class="src mono" id="src"></ol></div></section>
+<section class="panel"><h2>State and DP formula</h2><div id="fst"></div><div id="ffx"></div></section>
+<section class="panel" id="stkw"><h2>Call stack</h2><ol id="stk" class="mono"></ol><p class="cap">The newest call is at the bottom.</p></section></div>
+<div class="right">
+<section class="panel" id="ctl"><div class="bar"><span id="cnt"></span><button id="rs" type="button">Restart</button><button id="pv" type="button">Previous</button><button id="nx" type="button" class="pri">Next</button><button id="sk" type="button"></button></div><div class="prog"><div id="fill"></div></div><div id="phase"></div><p id="note" aria-live="polite"></p><div id="vars" class="mono"></div></section>
+<section class="panel"><div class="two"><div><h2>Grid</h2><div class="scroll mono" id="g"></div></div><div><h2 id="dn"></h2><div class="scroll mono" id="d"></div><p class="cap" id="dcap"></p></div></div><div class="leg"><span><i class="sk" style="background:var(--cur)"></i>current cell</span><span><i class="sk" style="box-shadow:inset 0 0 0 3px var(--c1)"></i>down</span><span><i class="sk" style="box-shadow:inset 0 0 0 3px var(--c2)"></i>right</span><span><i class="sk" style="background:var(--good-bg)"></i>just written</span><span><i class="sk" style="background:repeating-linear-gradient(45deg,var(--muted) 0 3px,transparent 3px 7px)"></i>obstacle</span></div></section>
+<section class="panel" id="rowp"><h2>dp, the only row in memory</h2><div class="scroll mono" id="row"></div><p class="cap">Slots go from right to left. "new" is already today's row <code>i</code>. "old" still holds row <code>i+1</code>, the row below.</p></section>
+<section class="panel" id="treew"><div class="head"><h2>Recursion tree</h2><button id="fit" type="button" aria-pressed="false">Fit tree to box</button></div><div id="tbox"><svg id="tree" role="img" aria-label="Recursion tree. The call stack lists the waiting calls as text."></svg></div><p class="cap">Blue is waiting, green has returned, dashed is a memo hit, red is an obstacle, grey is off the grid. Click a box to jump to it.</p></section>
+<section class="panel"><h2>Result</h2><p class="mono" id="res" style="margin:0"></p></section>
+</div></main></div>
+
+<style>
+#concept h2,#question h2{font-size:22px;line-height:1.2;margin-bottom:8px}#concept p,#question p{max-width:70ch;margin:0 0 12px}#concept .cap,#question .cap{margin:8px 0 12px}.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px 28px;align-items:start}.pics{display:flex;flex-wrap:wrap;gap:20px 36px}.pic{display:block;max-width:100%;height:auto}.pic text{font:600 14px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}
+td.ok{cursor:pointer;min-width:58px}td.ok:hover{text-decoration:underline}#concept .need{margin:10px 0 12px;padding:8px 12px;border-left:3px solid var(--c1);background:var(--bg);border-radius:0 8px 8px 0}#concept .cost th,#concept .cost td{border:1px solid var(--line);padding:4px 10px;height:34px}#concept li,#question li{margin-bottom:5px;max-width:75ch}
+</style>
+<div role="tabpanel" id="concept" aria-labelledby="t-concept" hidden>
+<section class="panel"><h2>Every path starts with one choice: down or right</h2><p>So count the paths after each choice and add them. The grid <code>[[0,0,0],[0,1,0],[0,0,0]]</code> has 2 paths, one starting each way.</p><div class="pics"><div><div data-pic="0" data-path="right"></div><p class="cap">right first: 1 path</p></div><div><div data-pic="0" data-path="down"></div><p class="cap">down first: 1 path</p></div></div><p class="mono">paths(0,0) = paths(1,0) + paths(0,1) = 1 + 1 = 2</p></section>
+<section class="panel"><h2>Why not just try every path?</h2><ul><li>An empty 100 × 100 grid has about 2 × 10<sup>58</sup> paths. Walking them one by one never ends.</li><li>Many paths pass through the same cell, and the count from that cell is always the same.</li><li>So solve each cell once: at most 100 × 100 = 10,000 cells.</li></ul></section>
+<section class="panel"><h2>DFS + memo: (i, j)</h2><div class="sf"><div><h3>State variables</h3><div data-st="dfs"></div><h3>State table for the 3 × 3 example. Click a box to see what it needs.</h3><div class="scroll mono" id="stt"></div><p class="need" id="need" aria-live="polite"></p><p class="cap">Small numbers are the path counts. The striped cell is an obstacle: always 0, it needs nothing.</p></div><div data-fx="dfs"></div></div></section>
+<section class="panel"><h2>Loop, one row: dp[j]</h2><div class="sf"><div><h3>State variables</h3><div data-st="loop"></div><h3>How one row replaces the table</h3><ul class="st"><li>A cell needs only the row below and the cell on its right.</li><li>Before the update, <code>dp[j]</code> still holds the row below: that is <b>down</b>.</li><li><code>dp[j+1]</code> was updated a moment ago: that is <b>right</b>.</li><li>So <code>dp[j] += dp[j+1]</code> means down + right.</li></ul></div><div data-fx="loop"></div></div></section>
+<section class="panel"><h2>The method in 4 steps</h2><ol class="st"><li>If the end cell is blocked, return 0.</li><li>Set the end to 1: standing on it is one finished path.</li><li>Go from the bottom-right to the top-left. Obstacle: write 0. Free cell: down + right.</li><li>The answer is the value at the start, <code>(0, 0)</code>.</li></ol><div class="scroll"><table class="cost"><tr><th>Solution</th><th>State</th><th>Time</th><th>Extra space</th></tr><tr><td>DFS + memo</td><td>(i, j)</td><td>O(m × n)</td><td>O(m × n)</td></tr><tr><td>Loop, one row</td><td>dp[j]</td><td>O(m × n)</td><td>O(n)</td></tr></table></div></section>
+<section class="panel"><h2>Easy ways to slip</h2><ul><li><b>Obstacle in the loop:</b> write <code>dp[j] = 0</code>. If you only skip it, the old value from the row below stays and counts paths through the wall.</li><li><b>Last column:</b> there is no <code>dp[j+1]</code>, so <code>dp[n-1]</code> just keeps the value from below.</li><li><b>Why your C++ loop uses <code>double</code>:</b> the loop also fills cells the start can never reach, and their counts can be far too big for <code>int</code> or <code>long long</code>. <code>double</code> does not overflow here. The answer stays exact, because cells the start can reach never count more than the answer.</li><li><b>Why your C++ DFS is safe with <code>int</code>:</b> it only visits cells the start can reach.</li></ul><button class="pri" type="button" id="goto">Step through the code</button></section>
+</div>
+
+<style>
+details{border-radius:8px}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 8px;border-radius:8px;font-weight:600}summary::-webkit-details-marker{display:none}summary:hover{background:var(--btn)}summary::before{content:"";flex:none;border-left:8px solid var(--ink);border-block:5px solid transparent;margin:0 4px;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}
+.lang>summary{font-size:20px}.kids{padding-left:26px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:10px}}
+</style>
+<div role="tabpanel" id="code" aria-labelledby="t-code" hidden><section class="panel"><div class="head"><h2>All solutions</h2><div class="bar"><button type="button" id="oa">Open all</button><button type="button" id="ca">Close all</button></div></div><div id="tog"></div></section></div>
+
+<style>#question .exm{border-left:2px solid var(--line);padding-left:16px;margin-bottom:18px}#question h3{font-size:16px;color:var(--ink);font-weight:600;margin:18px 0 8px}#question .exm .pic{margin-bottom:10px}</style>
+<div role="tabpanel" id="question" class="panel" aria-labelledby="t-question" hidden>
+<h2><a class="lc" href="https://leetcode.com/problems/unique-paths-ii/" target="_blank" rel="noopener" title="Open on LeetCode">63. Unique Paths II</a></h2>
+<div class="chips"><span>Medium</span><span>Array</span><span>Dynamic Programming</span><span>Matrix</span></div>
+<p class="cap">Explained in our own words. Click the title for the original on LeetCode.</p>
+<p>A robot stands on the top-left cell of an <code>m x n</code> grid, <code>grid[0][0]</code>. It wants to reach the bottom-right cell, <code>grid[m-1][n-1]</code>.</p>
+<ul><li>Each move goes one cell <b>down</b> or one cell <b>right</b>. No other moves are allowed.</li><li><code>obstacleGrid[i][j] = 1</code> is an obstacle, <code>0</code> is a free cell.</li><li>A path may not include any obstacle, so a blocked start or a blocked end means 0 paths.</li></ul>
+<p>Return how many different paths reach the bottom-right cell. The tests are chosen so the answer is at most <code>2 * 10<sup>9</sup></code>.</p>
+<h3>Example 1</h3><div class="exm"><div data-pic="0"></div><p><b>Input:</b> <span class="mono">obstacleGrid = [[0,0,0],[0,1,0],[0,0,0]]</span></p><p><b>Output:</b> <span class="mono">2</span></p><p><b>Explanation:</b> the obstacle fills the middle, so the robot can only go around it:</p><ul><li>right, right, down, down</li><li>down, down, right, right</li></ul></div>
+<h3>Example 2</h3><div class="exm"><div data-pic="1"></div><p><b>Input:</b> <span class="mono">obstacleGrid = [[0,1],[0,0]]</span></p><p><b>Output:</b> <span class="mono">1</span></p><p><b>Explanation:</b> right is blocked, so the only path is down, then right.</p></div>
+<h3>Constraints</h3><ul><li><code>m == obstacleGrid.length</code></li><li><code>n == obstacleGrid[i].length</code></li><li><code>1 &lt;= m, n &lt;= 100</code></li><li><code>obstacleGrid[i][j]</code> is <code>0</code> or <code>1</code></li></ul>
+
+</div>
+</div>
+<script>{
+const CODE={"py_loop": "class Solution:\n    def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:\n        grid = obstacleGrid\n        m = len(grid)\n        n = len(grid[0])\n        if grid[m-1][n-1] == 1: return 0\n        dp = [0] * n\n        dp[n-1] = 1\n        for i in range(m-1, -1, -1):\n            for j in range(n-1, -1, -1):\n                if grid[i][j] == 1: dp[j] = 0\n                elif j != n-1: dp[j] += dp[j+1]\n        return dp[0]\n", "py_dfs": "class Solution:\n    def uniquePathsWithObstacles(self, obstacleGrid: List[List[int]]) -> int:\n        m = len(obstacleGrid)\n        n = len(obstacleGrid[0])\n        dp = [[-1]*n for _ in range(m)]\n        def dfs(i, j):\n            if i >= m or j >= n: return 0\n            if obstacleGrid[i][j] == 1: return 0\n            if i == m-1 and j == n-1: return 1\n            if dp[i][j] != -1: return dp[i][j]\n            dp[i][j] = dfs(i+1, j) + dfs(i, j+1)\n            return dp[i][j]\n        return dfs(0, 0)\n", "cpp_loop": "class Solution {\npublic:\n    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {\n        vector<vector<int>>& grid = obstacleGrid;\n        int m = grid.size();\n        int n = grid[0].size();\n        if (grid[m-1][n-1] == 1) return 0;\n        vector<double> dp(n, 0);\n        dp[n-1] = 1;\n        for (int i=m-1; i>-1; i--){\n            for (int j=n-1; j>-1; j--){\n                if (grid[i][j] == 1) dp[j] = 0;\n                else if (j != n-1) dp[j] += dp[j+1];\n            }\n        }\n        return dp[0];\n    }\n};\n", "cpp_dfs": "class Solution {\npublic:\n    int m, n;\n    vector<vector<long long>> dp;\n    int dfs(int i, int j, vector<vector<int>>& grid) {\n        if (i >= m || j >= n) return 0;\n        if (grid[i][j] == 1) return 0;\n        if (i == m-1 && j == n-1) return 1;\n        if (dp[i][j] != -1) return dp[i][j];\n        dp[i][j] = dfs(i+1, j, grid) + dfs(i, j+1, grid);\n        return dp[i][j];\n    }\n    int uniquePathsWithObstacles(vector<vector<int>>& obstacleGrid) {\n        m = obstacleGrid.size();\n        n = obstacleGrid[0].size();\n        dp.assign(m, vector<long long>(n, -1));\n        return dfs(0, 0, obstacleGrid);\n    }\n};\n"};
+const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll(s)],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EX=[['LeetCode 1: 3 × 3, wall in the middle',[[0,0,0],[0,1,0],[0,0,0]]],['LeetCode 2: 2 × 2',[[0,1],[0,0]]],['3 × 4, more shared cells',[[0,0,0,0],[0,0,0,0],[0,1,0,0]]],['Start is cut off',[[0,1,0],[1,0,0],[0,0,0]]],['End is blocked',[[0,0],[0,1]]]];
+// ---------- which code line belongs to which step (end = whole trimmed line) ----------
+const LINES={
+py_loop:{m:'m = len(grid)',n:'n = len(grid[0])',endblk:'if grid[m-1][n-1] == 1',init:'dp = [0] * n',base:'dp[n-1] = 1',li:'for i in range(',lj:'for j in range(',blk:'if grid[i][j] == 1',add:'elif j != n-1',ret:'return dp[0]'},
+cpp_loop:{m:'int m = grid.size()',n:'int n = grid[0].size()',endblk:'if (grid[m-1][n-1] == 1)',init:'vector<double> dp(n, 0)',base:'dp[n-1] = 1;',li:'for (int i=m-1',lj:'for (int j=n-1',blk:'if (grid[i][j] == 1)',add:'else if (j != n-1)',ret:'return dp[0]'},
+py_dfs:{m:'m = len(obstacleGrid)',n:'n = len(obstacleGrid[0])',init:'dp = [[-1]*n',def:'def dfs(i, j)',out:'if i >= m or j >= n',blk:'if obstacleGrid[i][j] == 1',end:'if i == m-1 and j == n-1',memo:'if dp[i][j] != -1',add:'dp[i][j] = dfs(i+1, j)',ret:'=return dp[i][j]',start:'return dfs(0, 0)'},
+cpp_dfs:{m:'m = obstacleGrid.size()',n:'n = obstacleGrid[0].size()',init:'dp.assign(',def:'int dfs(int i',out:'if (i >= m || j >= n)',blk:'if (grid[i][j] == 1)',end:'if (i == m-1 && j == n-1)',memo:'if (dp[i][j] != -1)',add:'dp[i][j] = dfs(i+1, j, grid)',ret:'=return dp[i][j];',start:'return dfs(0, 0, obstacleGrid)'}};
+const AT={},bad=[];
+for(const k in LINES){const src=CODE[k].replace(/\n$/,'').split('\n');AT[k]={};for(const id in LINES[k]){const s=LINES[k][id],h=src.flatMap((l,i)=>(s[0]==='='?l.trim()===s.slice(1):l.includes(s))?[i]:[]);if(h.length!==1)bad.push(k+' '+id);AT[k][id]=h[0]}}
+// ---------- simulations ----------
+function simLoop(G){
+ const m=G.length,n=G[0].length,S=[],T=G.map(r=>r.map(()=>null));let dp=null,fresh=[];
+ const push=(phase,lines,note,o={})=>S.push({phase,lines,note,T:T.map(r=>[...r]),dp:dp&&[...dp],fresh:[...fresh],...o,vars:{m,n,...o.vars}});
+ push('Setup',['m','n'],`The grid has m = ${m} rows and n = ${n} columns.`);
+ if(G[m-1][n-1]){push('End is blocked',['endblk'],`grid[${m-1}][${n-1}] is an obstacle. No path can finish, so return 0.`,{ans:0});return S}
+ dp=Array(n).fill(0);push('Setup',['init','endblk'],`The end cell is free. dp has ${n} zeros: below the last row there is nothing, so every "down" is 0.`);
+ dp[n-1]=1;push('Base case',['base'],`dp[${n-1}] = 1. Standing on the end counts as one finished path.`,{slot:n-1});
+ for(let i=m-1;i>=0;i--){fresh=[];push('New row',['li'],`Row ${i}. ${i===m-1?'dp holds only the base case.':`dp still holds row ${i+1}, the row below.`}`,{vars:{i}});
+  for(let j=n-1;j>=0;j--){const o={cell:[i,j],slot:j,vars:{i,j}};
+   if(G[i][j]){dp[j]=0;T[i][j]=0;fresh.push(j);push('Obstacle',['blk','lj'],`(${i}, ${j}) is an obstacle, so no path goes through it: dp[${j}] = 0.`,o)}
+   else if(j===n-1){T[i][j]=dp[j];fresh.push(j);push(i===m-1?'End cell':'Last column',['add','lj'],i===m-1?`(${i}, ${j}) is the end. dp[${j}] stays 1.`:`j = n-1: there is no cell on the right, so only down is left. dp[${j}] stays ${dp[j]}.`,{...o,down:i<m-1})}
+   else{const a=dp[j],b=dp[j+1];dp[j]=a+b;T[i][j]=dp[j];fresh.push(j);push('Add',['add','lj'],`dp[${j}] = down ${a} + right ${b} = ${dp[j]}.${i===m-1?' There is no row below, so down is 0.':''}`,{...o,down:i<m-1,right:true})}}}
+ push('Return',['ret'],`Return dp[0] = ${dp[0]}: the number of paths from (0, 0).`,{ans:dp[0],slot:0});return S}
+function simDFS(G){
+ const m=G.length,n=G[0].length,S=[],N=S.nodes=[],T=G.map(r=>r.map(()=>-1)),st=[];let ready=false;
+ const push=(phase,lines,note,o={})=>S.push({phase,lines,note,T:ready?T.map(r=>[...r]):null,stack:st.map(f=>({...f,got:[...f.got]})),...o,vars:{m,n,...o.vars}});
+ push('Setup',['m','n'],`The grid has m = ${m} rows and n = ${n} columns.`);ready=true;
+ push('Setup',['init'],'dp starts at −1 everywhere, meaning "not worked out yet". 0 would not do, because 0 is a real answer.');
+ push('Start',['start'],'Ask for the number of paths from the start: dfs(0, 0).');
+ function go(i,j,par,edge){
+  const nd={id:N.length,par:par?par.id:-1,edge,d:st.length,start:S.length,kids:[],kind:'done',label:`${i},${j}`};N.push(nd);if(par)par.kids.push(nd);
+  const f={id:nd.id,text:`dfs(${i}, ${j})`,got:[]};st.push(f);const inb=i<m&&j<n,o={vars:{i,j},cell:inb?[i,j]:null};
+  const quick=(kind,phase,key,note,v)=>{nd.kind=kind;nd.ret=v;nd.end=S.length;push(phase,[key,'add'],note,{...o,quick:1});st.pop();return v};
+  if(!inb)return quick('out','Off the grid','out',`(${i}, ${j}) is outside the grid, so it returns 0.`,0);
+  if(G[i][j])return quick('blk','Obstacle','blk',`(${i}, ${j}) is an obstacle, so it returns 0.`,0);
+  if(i===m-1&&j===n-1)return quick('end','Reached the end','end',`(${i}, ${j}) is the end: one finished path, so it returns 1.`,1);
+  if(T[i][j]!==-1)return quick('memo','Memo hit','memo',`dp[${i}][${j}] is already ${T[i][j]}. Return it without searching again.`,T[i][j]);
+  push('New call',['def','memo'],`dfs(${i}, ${j}): a free cell that is not solved yet. Try down first, then right.`,{...o,enter:1});
+  const a=go(i+1,j,nd,'down');f.got.push('down '+a);const b=go(i,j+1,nd,'right');f.got.push('right '+b);
+  T[i][j]=a+b;nd.ret=a+b;nd.end=S.length;push('Store',['add','ret'],`dp[${i}][${j}] = down ${a} + right ${b} = ${a+b}.`,{...o,down:i+1<m,right:j+1<n,wrote:1});st.pop();return a+b}
+ const ans=go(0,0,null,'');push('Return',['start'],`dfs(0, 0) returned ${ans}: the number of paths.`,{ans});return S}
+const simulate=(k,G)=>k==='dfs'?simDFS(G):simLoop(G);
+// ---------- states and formulas ----------
+const ST={dfs:`<ul class="st"><li><code>i</code> = row, 0 to m − 1</li><li><code>j</code> = column, 0 to n − 1</li><li><b>Value</b> <code>dp[i][j]</code> = number of paths from <code>(i, j)</code> to the end<ul><li><code>-1</code>: not worked out yet</li><li><code>0</code>: no path from here</li></ul></li></ul>`,
+loop:`<ul class="st"><li><code>i</code> = current row, from m − 1 up to 0</li><li><code>j</code> = column, from n − 1 down to 0</li><li><b>Value</b> <code>dp[j]</code> = number of paths to the end<ul><li>before the update: from <code>(i+1, j)</code>, the row below</li><li>after the update: from <code>(i, j)</code></li></ul></li></ul>`};
+const FX={dfs:[`# free cell
+dfs(i, j) = dfs(i+1, j)        # down
+          + dfs(i, j+1)        # right
+
+# stops
+off the grid   → 0
+obstacle       → 0
+(m-1, n-1)     → 1             # the end
+answer = dfs(0, 0)`,`(i, j) ← (i+1, j)              # down
+         (i, j+1)              # right
+# below and right come first,
+# so the bottom-right is solved first`],
+loop:[`# i: m-1 → 0,  j: n-1 → 0
+obstacle:      dp[j] = 0
+j == n-1:      dp[j] stays     # down only
+otherwise:     dp[j] = dp[j]   # down
+                     + dp[j+1] # right
+
+dp = all 0, dp[n-1] = 1        # the end
+if the end is blocked: 0
+answer = dp[0]`,`dp[j] ← old dp[j]              # down, row i+1
+        new dp[j+1]            # right, row i
+# right must be new, so j goes right to left
+# down must be old, so one row is enough`]};
+const pre=s=>`<pre class="fx mono">${s.split('\n').map(l=>{const c=l.indexOf('#');return c<0?esc(l):esc(l.slice(0,c))+'<span class="cm">'+esc(l.slice(c))+'</span>'}).join('\n')}</pre>`,fx=k=>`<h3>DP formula</h3>${pre(FX[k][0])}<h3>What each state needs</h3>${pre(FX[k][1])}`;
+// ---------- drawing ----------
+const KW={py:new Set('class def return if elif else for in or and not range len self None True False int List'.split(' ')),cpp:new Set('class public int long double vector return if else for void const'.split(' '))};
+const hi=(l,g)=>l.replace(/([A-Za-z_]\w*)|(\d+)|([^\w]+)/g,(a,w,d)=>d?`<span class="num">${a}</span>`:w&&KW[g].has(w)?`<span class="kw">${a}</span>`:esc(a));
+const listing=k=>CODE[k].replace(/\n$/,'').split('\n').map((l,i)=>`<li><i>${i+1}</i>${hi(l,k.split('_')[0])}</li>`).join('');
+const same=(a,i,j)=>a&&a[0]===i&&a[1]===j;
+function grid(R,C,f){return `<table><tr><th></th>${[...Array(C).keys()].map(j=>`<th>${j}</th>`).join('')}</tr>${[...Array(R).keys()].map(i=>`<tr><th>${i}</th>${[...Array(C).keys()].map(j=>{const[v,c]=f(i,j);return `<td class="${c}">${v}</td>`}).join('')}</tr>`).join('')}</table>`}
+function pic(G,way){const s=46,m=G.length,n=G[0].length;let p='';
+ if(way){let i=0,j=0;const pts=[[0,0]],order=way==='right'?[[0,1],[1,0]]:[[1,0],[0,1]];while(i<m-1||j<n-1){const q=order.find(([a,b])=>i+a<m&&j+b<n&&!G[i+a][j+b]);i+=q[0];j+=q[1];pts.push([i,j])}p=`<path d="M${pts.map(([i,j])=>`${j*s+s/2+2} ${i*s+s/2+2}`).join('L')}" fill="none" stroke="var(--good)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".75"/>`}
+ return `<svg class="pic" viewBox="0 0 ${n*s+4} ${m*s+4}" style="width:${n*s+4}px" role="img" aria-label="Grid of ${m} rows and ${n} columns${way?', one path going '+way+' first':''}">${G.map((r,i)=>r.map((v,j)=>`<rect x="${j*s+2}" y="${i*s+2}" width="${s}" height="${s}" fill="var(--${v?'muted':'surface'})" stroke="var(--line)" stroke-width="2"/>`).join('')).join('')}${p}<text x="${s/2+2}" y="${s/2+7}">S</text><text x="${n*s-s/2+2}" y="${m*s-s/2+7}">E</text></svg>`}
+let S,G=EX[0][1],ex='0',met='dfs',lang='py',at=0,fit=false;
+function drawTree(s){const svg=$('tree'),bx=$('tbox'),vis=S.nodes.filter(q=>q.start<=at);if(!vis.length){svg.innerHTML='';svg.style.width=svg.style.height='0';return}
+ const X={},NX=62,NY=70,P=38;let leaf=0,deep=0;const put=q=>{const ks=q.kids.filter(c=>c.start<=at);deep=Math.max(deep,q.d);ks.forEach(put);X[q.id]=ks.length?(X[ks[0].id]+X[ks.at(-1).id])/2:P+NX*leaf++};put(S.nodes[0]);
+ const Y=q=>30+q.d*NY,W=(leaf-1)*NX+2*P,H=deep*NY+64,now=s.stack.at(-1)?.id,bw=bx.clientWidth-18,bh=bx.clientHeight-18,a=Math.min(1,bw/W,bh/H),z=fit?a:Math.max(.75,a);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.width=W*z+'px';svg.style.height=H*z+'px';
+ svg.innerHTML=vis.filter(q=>q.par>=0).map(q=>{const p=S.nodes[q.par],x=X[p.id],y=Y(p)+18,x2=X[q.id],y2=Y(q)-18,h=(y+y2)/2;return `<path d="M${x} ${y}C${x} ${h} ${x2} ${h} ${x2} ${y2}" style="stroke:var(--${q.edge==='down'?'c1':'c2'})"/><text class="el" x="${x2}" y="${y2-4}">${q.edge}</text>`}).join('')
+ +vis.map(q=>{const b=q.end<=at;return `<g class="n ${b?q.kind:''} ${q.id===now?'now':''}" data-s="${q.start}"><title>dfs(${q.label})${b?' returns '+q.ret:''}</title><rect x="${X[q.id]-28}" y="${Y(q)-18}" width="56" height="36" rx="8"/><text x="${X[q.id]}" y="${Y(q)-3}">${q.label}</text><text x="${X[q.id]}" y="${Y(q)+12}">${b?'= '+q.ret:'…'}</text></g>`}).join('');
+ const f=S.nodes[now??0];bx.scrollLeft=X[f.id]*z-bw/2;bx.scrollTop=Y(f)*z-bh/2}
+function draw(){const s=S[at],D=met==='dfs',m=G.length,n=G[0].length,key=lang+'_'+met;
+ $('cnt').textContent=`Step ${at+1} of ${S.length}`;$('fill').style.width=at/(S.length-1)*100+'%';$('rs').disabled=$('pv').disabled=!at;$('nx').disabled=$('sk').disabled=at===S.length-1;$('sk').textContent=D?'Finish call':'Next row';
+ $('phase').textContent=s.phase;$('note').textContent=s.note;$('vars').innerHTML=Object.entries(s.vars).map(([k,v])=>`<span>${k} = ${v}</span>`).join('');
+ const li=$('src').children;for(const l of li)l.className='';s.lines.forEach((k,x)=>{const l=li[AT[key][k]];if(l&&!l.className)l.className=x?'soft':'on'});
+ const [ci,cj]=s.cell||[-9,-9],rd=(i,j)=>s.down&&i===ci+1&&j===cj?' read':s.right&&i===ci&&j===cj+1?' read2':'';
+ $('g').innerHTML=grid(m,n,(i,j)=>[(G[i][j]?'1':'0')+(i+j===0?'<small>start</small>':i===m-1&&j===n-1?'<small>end</small>':''),(G[i][j]?'wall':'')+(same(s.cell,i,j)?' now':rd(i,j))]);
+ $('dn').textContent=D?'dp (memo)':'Paths from each cell';
+ $('d').innerHTML=s.T?grid(m,n,(i,j)=>{const v=s.T[i][j],me=same(s.cell,i,j);return D?[v===-1?'-1':v,(v===-1?'na':'')+(me?(s.wrote?' new':' now'):rd(i,j))]:[v===null?'·':v,(v===null?'na':'')+(me?' new':rd(i,j))]}):'<p class="cap">Not created yet.</p>';
+ $('dcap').textContent=D?'−1 means not worked out yet. Obstacles and the end return early, so they stay −1.':'Shown only to follow along. The code keeps one row, below.';
+ $('stkw').hidden=$('treew').hidden=!D;$('rowp').hidden=D;
+ if(D){$('stk').innerHTML=s.stack.length?s.stack.map(f=>`<li>${f.text}${f.got.length?': '+f.got.join(', '):''}</li>`).join(''):'<li>Empty</li>';drawTree(s)}
+ else $('row').innerHTML=s.dp?`<table><tr><th></th>${s.dp.map((_,j)=>`<th>${j}</th>`).join('')}</tr><tr><th>dp</th>${s.dp.map((v,j)=>`<td class="${j===s.slot?'new':s.right&&j===s.slot+1?'read2':''}">${v}<small>${s.vars.i==null?'':s.fresh.includes(j)?'new':'old'}</small></td>`).join('')}</tr></table>`:'<p class="cap">Not created yet.</p>';
+ $('res').textContent=s.ans!=null?`return ${s.ans}`:'Still counting …'}
+const go=k=>{at=Math.max(0,Math.min(S.length-1,k));draw()};
+function show(){const k=lang+'_'+met;all('#met button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===met));$('lang').value=lang;$('ltag').textContent=lang==='py'?'Python':'C++';$('src').innerHTML=listing(k);$('fst').innerHTML=ST[met];$('ffx').innerHTML=fx(met)}
+function load(k=0){show();S=simulate(met,G);go(k)}
+function parse(t){let g;try{g=JSON.parse(t)}catch{throw'Write the grid like [[0,0],[0,1]].'}if(!Array.isArray(g)||!g.length||!g.every(r=>Array.isArray(r)&&r.length&&r.length===g[0].length))throw'Every row needs the same number of cells.';if(!g.flat().every(v=>v===0||v===1))throw'Use only 0 (free) and 1 (obstacle).';if(g.flat().length>20)throw'Use 20 cells or fewer so the tree stays readable.';return g}
+const runOwn=k=>{try{G=parse($('own').value);$('err').textContent='';load(k)}catch(e){$('err').textContent=String(e)}};
+const pick=(v,k=0)=>{ex=v;$('ex').value=v;$('ownl').hidden=$('run').hidden=v!=='own';if(v==='own')runOwn(k);else{G=EX[v][1];$('err').textContent='';load(k)}};
+$('ex').innerHTML=EX.map(([t],i)=>`<option value="${i}">${t}</option>`).join('')+'<option value="own">Your own …</option>';
+$('ex').onchange=e=>pick(e.target.value);$('run').onclick=()=>runOwn(0);$('met').onclick=e=>{const m=e.target.dataset.m;if(m){met=m;load()}};
+$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('up2-lang',lang)}catch{}show();draw()};
+$('rs').onclick=()=>go(0);$('pv').onclick=()=>go(at-1);$('nx').onclick=()=>go(at+1);
+$('sk').onclick=()=>{const s=S[at];let k=at+1;if(met==='dfs'){const d=s.stack.length;if(s.quick||!d)return go(k);while(k<S.length-1&&!(s.enter?S[k].wrote&&S[k].stack.length===d:S[k].stack.length<d))k++}else while(k<S.length-1&&S[k].vars.i===s.vars.i)k++;go(k)};
+$('fit').onclick=()=>{fit=!fit;$('fit').setAttribute('aria-pressed',fit);$('fit').textContent=fit?'Zoom in on current call':'Fit tree to box';drawTree(S[at])};
+$('tree').onclick=e=>{const g=e.target.closest('.n');if(g)go(+g.dataset.s)};
+// ---------- tabs ----------
+const TABS=['steps','concept','code','question'];let tab='steps';
+function open(t){tab=TABS.includes(t)?t:'steps';for(const x of TABS){$(x).hidden=x!==tab;const b=$('t-'+x);b.setAttribute('aria-selected',x===tab);b.tabIndex=x===tab?0:-1}if(tab==='steps'&&S)draw()}
+const nav=t=>{open(t);try{history.replaceState(null,'','#'+t)}catch{}};
+TABS.forEach((t,i)=>{$('t-'+t).onclick=()=>nav(t);$('t-'+t).onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();e.stopPropagation();const q=TABS[(i+d+4)%4];nav(q);$('t-'+q).focus()}}});
+addEventListener('hashchange',()=>open(location.hash.slice(1)));$('goto').onclick=()=>{nav('steps');scrollTo(0,0)};
+addEventListener('keydown',e=>{if(tab!=='steps'||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});
+// ---------- concept ----------
+all('[data-pic]').forEach(e=>e.innerHTML=pic(EX[e.dataset.pic][1],e.dataset.path));all('[data-st]').forEach(e=>e.innerHTML=ST[e.dataset.st]);all('[data-fx]').forEach(e=>e.innerHTML=fx(e.dataset.fx));
+{const g=EX[0][1],V=[[2,1,1],[1,0,1],[1,1,1]],end=(i,j)=>i===2&&j===2;
+ $('stt').innerHTML=grid(3,3,(i,j)=>[`(${i}, ${j})<small>${V[i][j]}</small>`,g[i][j]?'wall':'ok new']);const cell=(i,j)=>$('stt').querySelectorAll('tr')[i+1].children[j+1];
+ const sel=(i,j)=>{all('td.ok',$('stt')).forEach(c=>c.className='ok new');cell(i,j).className='ok now';const w=[];
+  if(!end(i,j))for(const[a,b,n,c]of[[i+1,j,'down','read'],[i,j+1,'right','read2']]){if(a>2||b>2)w.push(`${n} is off the grid (0)`);else{if(!g[a][b])cell(a,b).className='ok new '+c;w.push(`<b>(${a}, ${b})</b> for ${n}${g[a][b]?', an obstacle (0)':` (${V[a][b]})`}`)}}
+  $('need').innerHTML=`<b>(${i}, ${j})</b>: ${V[i][j]} path${V[i][j]===1?'':'s'} from here to the end.<br>`+(end(i,j)?'<b>Needs</b> nothing: it is the end, so its value is 1.':`<b>Needs</b> ${w.join(' and ')}.`)};
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)if(!g[i][j]){const c=cell(i,j);c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',`State ${i}, ${j}. Show what it needs`);c.onclick=()=>sel(i,j);c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(i,j)}}}
+ sel(0,0)}
+// ---------- code toggles ----------
+const KIND=[['dfs','DFS + memo','top-down, O(m × n) space'],['loop','Loop, one row','bottom-up, O(n) space']];
+$('tog').innerHTML=[['py','Python'],['cpp','C++']].map(([g,t])=>`<details class="lang" open><summary>${t}</summary><div class="kids">${KIND.map(([k,a,b])=>`<details data-k="${g}_${k}"><summary>${a} <span>${b}</span></summary><div class="code"><div class="cp"><button type="button" data-c="${g}_${k}">Copy</button></div><div class="scroll"><ol class="src mono">${listing(g+'_'+k)}</ol></div></div></details>`).join('')}</div></details>`).join('');
+$('oa').onclick=()=>all('#tog details').forEach(d=>d.open=true);$('ca').onclick=()=>all('#tog details').forEach(d=>d.open=false);
+$('tog').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;let ok=true;try{await navigator.clipboard.writeText(CODE[b.dataset.c])}catch{const t=document.createElement('textarea');t.value=CODE[b.dataset.c];document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}b.textContent=ok?'Copied':'Copy blocked';setTimeout(()=>b.textContent='Copy',1500)};
+// ---------- start ----------
+const root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,lab=()=>$('theme').textContent=dark()?'Light theme':'Dark theme';
+try{const t=localStorage.getItem('up2-theme');if(t)root.dataset.theme=t;const l=localStorage.getItem('up2-lang');if(l==='py'||l==='cpp')lang=l}catch{}
+$('theme').onclick=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('up2-theme',t)}catch{}lab()};lab();
+const start=d=>{d=d||{};if(d.met==='loop'||d.met==='dfs')met=d.met;if(d.own!=null)$('own').value=d.own;pick(d.ex??'0',d.at||0);open(location.hash.slice(1));if(bad.length)$('err').textContent='Code line not matched: '+bad.join(', ')};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({met,ex,at,own:$('own').value}));hot?.ready?hot.ready(start):start(hot?.data);
+globalThis.__t={simulate,CODE,bad,EX,AT,LINES,len:()=>S.length};
+}</script></body></html>

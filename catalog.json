@@ -354,6 +354,21 @@
   "date": "2026-12-24"
  },
  {
+  "slug": "unique-paths-ii",
+  "topic": "dynamic-programming",
+  "title": "Unique Paths II",
+  "idea": "Paths from a cell are the paths going down plus the paths going right; an obstacle gives 0.",
+  "tags": [
+   "grid",
+   "memo",
+   "1D DP",
+   "Python and C++",
+   "LeetCode 63"
+  ],
+  "link": "https://leetcode.com/problems/unique-paths-ii/",
+  "date": "2026-12-28"
+ },
+ {
   "slug": "number-of-subarrays-with-bitwise-and-equal-to-gcd-i",
   "topic": "bit-manipulation",
   "title": "Number of Subarrays With Bitwise AND Equal to GCD I",

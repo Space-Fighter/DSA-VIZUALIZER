@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-30 visualizers, searchable by problem, topic or technique.
+31 visualizers, searchable by problem, topic or technique.
 
 ## Sorting
 
@@ -58,6 +58,7 @@ Step through data structure and algorithm solutions one line at a time.
 - [Best Time to Buy and Sell Stock II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-ii/): Eight solutions compared, from recursion with memo down to a one-pass greedy.
 - [Count Square Submatrices with All Ones](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/count-square-submatrices-with-all-ones/): Each cell asks how big a square of 1s can start there; the answers add up to the count.
 - [Maximal Square](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/maximal-square/): The biggest all-1s square starting at a cell depends on its three neighbours.
+- [Unique Paths II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/unique-paths-ii/): Paths from a cell are the paths going down plus the paths going right; an obstacle gives 0.
 
 ## Bits and number theory
 
