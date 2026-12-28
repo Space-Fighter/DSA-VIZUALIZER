@@ -55,7 +55,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 ## Dynamic programming
 
-- [Best Time to Buy and Sell Stock II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-ii/): Seven solutions compared, from recursion with memo down to two numbers.
+- [Best Time to Buy and Sell Stock II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-ii/): Eight solutions compared, from recursion with memo down to a one-pass greedy.
 - [Count Square Submatrices with All Ones](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/count-square-submatrices-with-all-ones/): Each cell asks how big a square of 1s can start there; the answers add up to the count.
 - [Maximal Square](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/maximal-square/): The biggest all-1s square starting at a cell depends on its three neighbours.
 

@@ -317,10 +317,11 @@
   "slug": "best-time-to-buy-and-sell-stock-ii",
   "topic": "dynamic-programming",
   "title": "Best Time to Buy and Sell Stock II",
-  "idea": "Seven solutions compared, from recursion with memo down to two numbers.",
+  "idea": "Eight solutions compared, from recursion with memo down to a one-pass greedy.",
   "tags": [
    "memo",
    "state machine",
+   "greedy",
    "LeetCode 122"
   ],
   "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/",
