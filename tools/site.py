@@ -5,6 +5,7 @@
       --title "Redundant Connection" --idea "One plain sentence." \\
       [--tags "union find,cycle"] [--link https://leetcode.com/problems/...] \\
       [--question question.html] [--date 2026-12-27] [--replace]
+  python3 tools/site.py many list.json   add or update many at once
   python3 tools/site.py build     rebuild index.html and README.md
   python3 tools/site.py check     verify catalog and files agree
 """
@@ -109,20 +110,104 @@ def add(a):
     print(f"Added {out.relative_to(ROOT)}")
 
 
+def many(a):
+    global build
+    real, build = build, lambda: None
+    for x in json.loads(Path(a.file).read_text("utf8")):
+        add(argparse.Namespace(**{"tags": "", "link": "", "question": "", "date": "", "question_id": "question", "replace": True, **x}))
+    build = real
+    build()
+
+
+def layout():
+    """The home page groups, in the order of the notes: tools/notes.txt.
+    # page   ## group   ### group inside it   --- a gap   and one slug per line."""
+    items = {x["slug"]: x for x in load()}
+    pages, used = [], set()
+    for ln in (ROOT / "tools" / "notes.txt").read_text("utf8").splitlines():
+        ln = ln.strip()
+        if ln.startswith("# "):
+            pages.append((ln[2:], []))
+        elif ln.startswith("## "):
+            pages[-1][1].append(("h3", ln[3:]))
+        elif ln.startswith("### "):
+            pages[-1][1].append(("h4", ln[4:]))
+        elif ln == "---":
+            pages[-1][1].append(("gap", ""))
+        elif ln in items:
+            pages[-1][1].append(("item", items[ln]))
+            used.add(ln)
+    rest = [x for x in items.values() if x["slug"] not in used]
+    if rest:
+        pages.append(("More visualizers", []))
+        for k, name in TOPICS.items():
+            xs = [x for x in rest if x["topic"] == k]
+            if xs:
+                pages[-1][1].append(("h3", name))
+                pages[-1][1].extend(("item", x) for x in xs)
+    out = []
+    for name, rows in pages:  # drop headings and gaps with nothing under them
+        keep = []
+        for i, (kind, val) in enumerate(rows):
+            if kind in ("h3", "h4"):
+                stop = ("h3",) if kind == "h3" else ("h3", "h4")
+                j = i + 1
+                while j < len(rows) and rows[j][0] not in stop and rows[j][0] != "item":
+                    j += 1
+                if j == len(rows) or rows[j][0] != "item":
+                    continue
+            if kind == "gap" and (not keep or keep[-1][0] != "item"):
+                continue
+            keep.append((kind, val))
+        while keep and keep[-1][0] == "gap":
+            keep.pop()
+        if any(k == "item" for k, _ in keep):
+            out.append((re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"), name, keep))
+    return out
+
+
 def build():
     items, e = load(), html.escape
-    groups = [(k, name, [x for x in items if x["topic"] == k]) for k, name in TOPICS.items()]
-    groups = [g for g in groups if g[2]]
+    pages = layout()
     body = []
-    for k, name, xs in groups:
-        rows = "".join(
-            f'<li data-s="{e((x["title"] + " " + x["idea"] + " " + " ".join(x["tags"]) + " " + name).lower())}">'
-            f'<a class="t" href="{k}/{x["slug"]}/">{e(x["title"])}</a><p>{e(x["idea"])}</p>'
-            f'<div class="m">{"".join(f"<span>{e(t)}</span>" for t in x["tags"])}'
-            + (f'<a href="{e(x["link"])}" rel="noopener">Original problem<i class="vh"> for {e(x["title"])}</i></a>' if x["link"] else "")
-            + "</div></li>" for x in xs)
-        body.append(f'<section id="{k}"><h2>{e(name)} <small>{len(xs)}</small></h2><ul>{rows}</ul></section>')
-    nav = "".join(f'<a href="#{k}">{e(name)}</a>' for k, name, _ in groups)
+    for k, name, rows in pages:
+        h, n, lv, path = [], 0, 0, ["", ""]
+        def close(to):
+            nonlocal lv
+            while lv > to:
+                h.append("</ul></div>" if lv == 3 else "</div>")
+                lv -= 1
+        for kind, x in rows:
+            if kind == "h3":
+                close(0)
+                path = [x, ""]
+                h.append(f'<div class="g"><h3>{e(x)}</h3>')
+                lv = 1
+            elif kind == "h4":
+                if lv == 0:
+                    h.append('<div class="g">'); lv = 1
+                close(1)
+                path[1] = x
+                h.append(f'<div class="g2"><h4>{e(x)}</h4>')
+                lv = 2
+            elif kind == "gap":
+                if lv == 3:
+                    close(2)
+                    h.append('<div class="gap"></div>')
+            else:
+                if lv < 3:
+                    while lv < 2:
+                        h.append('<div>'); lv += 1
+                    h.append('<div><ul>'); lv = 3
+                n += 1
+                s = " ".join([x["title"], x["idea"], *x["tags"], name, *path]).lower()
+                h.append(f'<li data-s="{e(s)}"><a class="t" href="{x["topic"]}/{x["slug"]}/">{e(x["title"])}</a><p>{e(x["idea"])}</p>'
+                         f'<div class="m">{"".join(f"<span>{e(t)}</span>" for t in x["tags"])}'
+                         + (f'<a href="{e(x["link"])}" rel="noopener">Original problem<i class="vh"> for {e(x["title"])}</i></a>' if x["link"] else "")
+                         + "</div></li>")
+        close(0)
+        body.append(f'<section id="{k}"><h2>{e(name)} <small>{n}</small></h2><div>{"".join(h)}</div></section>')
+    nav = "".join(f'<a href="#{k}">{e(name)}</a>' for k, name, _ in pages)
     page = (ROOT / "tools" / "home.html").read_text("utf8")
     for key, val in {"NAV": nav, "BODY": "\n".join(body), "COUNT": str(len(items))}.items():
         page = page.replace("{{" + key + "}}", val)
@@ -135,15 +220,24 @@ def build():
     md = ["# DSA Viz", "",
           "Step through data structure and algorithm solutions one line at a time.", "",
           f"**Open the site: {SITE}**", "",
-          f"{len(items)} visualizers, searchable by problem, topic or technique.", ""]
-    for k, name, xs in groups:
-        md += [f"## {name}", ""] + [f'- [{x["title"]}]({SITE}{k}/{x["slug"]}/): {x["idea"]}' for x in xs] + [""]
+          f"{len(items)} visualizers, grouped like my notes and searchable by problem, topic or technique.", ""]
+    for k, name, rows in pages:
+        md += [f"## {name}", ""]
+        for kind, x in rows:
+            if kind in ("h3", "h4"):
+                md += ["", ("### " if kind == "h3" else "#### ") + x, ""]
+            elif kind == "gap":
+                md += ["", "<br>", ""]
+            else:
+                md.append(f'- [{x["title"]}]({SITE}{x["topic"]}/{x["slug"]}/): {x["idea"]}')
+        md.append("")
     md += ["## Adding one", "", "```", "python3 tools/site.py add page.html --topic graphs --slug my-problem \\",
            '  --title "My Problem" --idea "One plain sentence."', "```", "",
+           "Then put its slug in `tools/notes.txt`, under the group it belongs to, and run `python3 tools/site.py build`.", "",
            "## The skill", "",
            "[`skills/dsa-code-stepper/SKILL.md`](skills/dsa-code-stepper/SKILL.md) holds the full instructions for making these pages. Give it to any AI coding agent to build a new visualizer in the same style.", "",
-           "`index.html` and this file are generated from `catalog.json`; do not edit them by hand.", ""]
-    (ROOT / "README.md").write_text("\n".join(md), "utf8")
+           "`index.html` and this file are generated from `catalog.json` and `tools/notes.txt`; do not edit them by hand.", ""]
+    (ROOT / "README.md").write_text(re.sub(r"\n{3,}", "\n\n", "\n".join(md)), "utf8")
 
 
 def check():
@@ -164,6 +258,6 @@ for f in ("tags", "link", "question", "date"):
     n.add_argument("--" + f, default="")
 n.add_argument("--question-id", default="question")
 n.add_argument("--replace", action="store_true")
-s.add_parser("build"); s.add_parser("check")
+s.add_parser("build"); s.add_parser("check"); s.add_parser("many").add_argument("file")
 a = p.parse_args()
-{"add": lambda: add(a), "build": build, "check": check}[a.cmd]()
+{"add": lambda: add(a), "many": lambda: many(a), "build": build, "check": check}[a.cmd]()

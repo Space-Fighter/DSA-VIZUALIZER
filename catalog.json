@@ -1,5 +1,197 @@
 [
  {
+  "slug": "concatenation-of-array",
+  "topic": "arrays",
+  "title": "Concatenation of Array",
+  "idea": "Build an answer twice as long, where the second half repeats the first.",
+  "tags": [
+   "LeetCode 1929",
+   "Easy",
+   "Array",
+   "Simulation"
+  ],
+  "link": "https://leetcode.com/problems/concatenation-of-array/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "contains-duplicate",
+  "topic": "arrays",
+  "title": "Contains Duplicate",
+  "idea": "Keep a set of what has been seen; the first repeat gives the answer.",
+  "tags": [
+   "LeetCode 217",
+   "Easy",
+   "Array",
+   "Hash Table",
+   "Sorting"
+  ],
+  "link": "https://leetcode.com/problems/contains-duplicate/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "encode-and-decode-strings",
+  "topic": "arrays",
+  "title": "Encode and Decode Strings",
+  "idea": "Write each word's length and a # before it, so decoding always knows how far to read.",
+  "tags": [
+   "LeetCode 271",
+   "Medium",
+   "Array",
+   "String",
+   "Design"
+  ],
+  "link": "https://neetcode.io/problems/string-encode-and-decode/question",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "group-anagrams",
+  "topic": "arrays",
+  "title": "Group Anagrams",
+  "idea": "Words with the same letter counts share one key, so a dict groups them.",
+  "tags": [
+   "LeetCode 49",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "String"
+  ],
+  "link": "https://leetcode.com/problems/group-anagrams/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "longest-consecutive-sequence",
+  "topic": "arrays",
+  "title": "Longest Consecutive Sequence",
+  "idea": "Only start counting at a number that has no left neighbour.",
+  "tags": [
+   "LeetCode 128",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "Union-Find"
+  ],
+  "link": "https://leetcode.com/problems/longest-consecutive-sequence/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "maximum-subarray",
+  "topic": "arrays",
+  "title": "Maximum Subarray",
+  "idea": "At each number, either extend the running sum or start again here.",
+  "tags": [
+   "LeetCode 53",
+   "Medium",
+   "Array",
+   "Divide and Conquer",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/maximum-subarray/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "maximum-sum-circular-subarray",
+  "topic": "arrays",
+  "title": "Maximum Sum Circular Subarray",
+  "idea": "A subarray that wraps around is the total minus a middle piece, so remove the smallest middle.",
+  "tags": [
+   "LeetCode 918",
+   "Medium",
+   "Array",
+   "Divide and Conquer",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/maximum-sum-circular-subarray/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "product-of-array-except-self",
+  "topic": "arrays",
+  "title": "Product of Array Except Self",
+  "idea": "The answer at i is everything on its left times everything on its right.",
+  "tags": [
+   "LeetCode 238",
+   "Medium",
+   "Array",
+   "Prefix Sum"
+  ],
+  "link": "https://leetcode.com/problems/product-of-array-except-self/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "subarray-sum-equals-k",
+  "topic": "arrays",
+  "title": "Subarray Sum Equals K",
+  "idea": "A subarray sums to k when two running totals differ by k, so count earlier totals in a dict.",
+  "tags": [
+   "LeetCode 560",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "Prefix Sum"
+  ],
+  "link": "https://leetcode.com/problems/subarray-sum-equals-k/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "top-k-frequent-elements",
+  "topic": "arrays",
+  "title": "Top K Frequent Elements",
+  "idea": "Put each number in a bucket named after its count, then read the buckets from the top.",
+  "tags": [
+   "LeetCode 347",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "Divide and Conquer"
+  ],
+  "link": "https://leetcode.com/problems/top-k-frequent-elements/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "two-sum",
+  "topic": "arrays",
+  "title": "Two Sum",
+  "idea": "Remember every number seen so far, and look up the one that completes the target.",
+  "tags": [
+   "LeetCode 1",
+   "Easy",
+   "Array",
+   "Hash Table"
+  ],
+  "link": "https://leetcode.com/problems/two-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "valid-anagram",
+  "topic": "arrays",
+  "title": "Valid Anagram",
+  "idea": "Count letters up for one word and down for the other; every count must end at zero.",
+  "tags": [
+   "LeetCode 242",
+   "Easy",
+   "Hash Table",
+   "String",
+   "Sorting"
+  ],
+  "link": "https://leetcode.com/problems/valid-anagram/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "valid-sudoku",
+  "topic": "arrays",
+  "title": "Valid Sudoku",
+  "idea": "Keep one set per row, column and 3 by 3 square, and look for a digit that is already there.",
+  "tags": [
+   "LeetCode 36",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "Matrix"
+  ],
+  "link": "https://leetcode.com/problems/valid-sudoku/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "sort-an-array-bubble-sort",
   "topic": "sorting",
   "title": "Sort an Array (Bubble Sort)",

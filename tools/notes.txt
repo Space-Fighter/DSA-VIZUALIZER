@@ -1,0 +1,323 @@
+# Arrays
+## Arrays
+two-sum
+concatenation-of-array
+contains-duplicate
+valid-anagram
+group-anagrams
+top-k-frequent-elements
+encode-and-decode-strings
+product-of-array-except-self
+subarray-sum-equals-k
+valid-sudoku
+longest-consecutive-sequence
+## Kadane's algorithm
+maximum-subarray
+maximum-sum-circular-subarray
+## Sliding window
+### Fixed window
+contains-duplicate-ii
+number-of-sub-arrays-of-size-k-and-average-greater-than-or-equal-to-threshold
+### Variable window
+minimum-size-subarray-sum
+longest-substring-without-repeating-characters
+longest-repeating-character-replacement
+longest-turbulent-subarray
+---
+best-time-to-buy-and-sell-stock
+permutation-in-string
+minimum-window-substring
+sliding-window-maximum
+## Two pointers
+valid-palindrome
+two-sum-ii-input-array-is-sorted
+3sum
+remove-duplicates-from-sorted-array
+remove-duplicates-from-sorted-array-ii
+container-with-most-water
+trapping-rain-water
+## Prefix sum
+### Basic 1D prefix sum
+range-sum-query-immutable
+### Prefix sum + hashmap
+subarray-sum-equals-k
+longest-subarray-with-sum-k
+### Pivot
+find-pivot-index
+### Range sum 2D
+range-sum-query-2d-immutable
+---
+## LeetCode contests
+### Two pointers
+count-frequency-staircase-subarray
+number-of-subarrays-with-bitwise-and-equal-to-gcd-i
+# Hashing
+longest-consecutive-sequence
+# Stacks and queues
+## Stacks
+baseball-game
+valid-parentheses
+min-stack
+evaluate-reverse-polish-notation
+daily-temperatures
+car-fleet
+largest-rectangle-in-histogram
+# Binary search
+binary-search
+search-a-2d-matrix
+guess-number-higher-or-lower
+koko-eating-bananas
+find-minimum-in-rotated-sorted-array
+search-in-rotated-sorted-array
+time-based-key-value-store
+median-of-two-sorted-arrays
+# Linked lists
+## Implementation of linked list
+design-linked-list
+design-doubly-linked-list
+lru-cache
+### Doubly linked list
+design-browser-history
+## Merging concept
+merge-two-sorted-lists
+merge-k-sorted-lists
+## Reversing linked list concept
+reverse-linked-list
+reverse-nodes-in-k-group
+## Pointers with a gap
+remove-nth-node-from-end-of-list
+## Fast and slow pointers
+middle-of-the-linked-list
+maximum-twin-sum-of-a-linked-list
+linked-list-cycle
+linked-list-cycle-ii
+find-the-duplicate-number
+reorder-list
+---
+palindrome-linked-list
+---
+## More linked lists
+copy-list-with-random-pointer
+add-two-numbers
+remove-duplicates-from-sorted-list
+delete-node-in-a-linked-list
+# Trees
+## Traversals
+binary-tree-preorder-traversal
+binary-tree-inorder-traversal
+binary-tree-postorder-traversal
+---
+one-pass-tree-traversals
+---
+binary-tree-level-order-traversal
+## BFS
+### Basic BFS
+binary-tree-right-side-view
+## Morris traversal
+morris-inorder-traversal
+---
+## Tries
+implement-trie-prefix-tree
+design-add-and-search-words-data-structure
+word-search
+word-search-ii
+## DFS
+### Comparing two trees
+same-tree
+subtree-of-another-tree
+### Depth of binary tree
+maximum-depth-of-binary-tree
+diameter-of-binary-tree
+balanced-binary-tree
+### Lowest common ancestor
+lowest-common-ancestor-of-a-binary-tree
+lowest-common-ancestor-of-a-binary-search-tree
+### Count good nodes
+count-good-nodes-in-binary-tree
+### Building trees
+construct-binary-tree-from-preorder-and-inorder-traversal
+### Maximum path sum
+binary-tree-maximum-path-sum
+### BST
+validate-binary-search-tree
+search-in-a-binary-search-tree
+### Inorder traversal of a BST is sorted
+kth-smallest-element-in-a-bst
+minimum-distance-between-bst-nodes
+### Serialize and deserialize
+serialize-and-deserialize-binary-tree
+# Binary trees and binary search trees
+binary-tree-preorder-traversal
+binary-tree-inorder-traversal
+binary-tree-postorder-traversal
+binary-tree-level-order-traversal
+one-pass-tree-traversals
+same-tree
+---
+height-and-depth-of-a-binary-tree
+balanced-binary-tree
+diameter-of-binary-tree
+binary-tree-maximum-path-sum
+---
+validate-binary-search-tree
+search-in-a-binary-search-tree
+---
+min-and-max-value-in-a-bst
+floor-and-ceil-in-a-bst
+closest-nodes-queries-in-a-binary-search-tree
+kth-smallest-element-in-a-bst
+---
+insert-into-a-binary-search-tree
+delete-node-in-a-bst
+---
+lowest-common-ancestor-of-a-binary-search-tree
+# Heap and priority queues
+heap-implementation
+check-if-an-array-is-a-min-heap
+convert-min-heap-to-max-heap
+---
+kth-largest-element-in-a-stream
+last-stone-weight
+k-closest-points-to-origin
+kth-largest-element-in-an-array
+task-scheduler
+design-twitter
+find-median-from-data-stream
+---
+## LeetCode contests
+maximize-sum-after-at-most-k-digit-rearrangements
+# Greedy
+assign-cookies
+maximum-subarray
+jump-game
+jump-game-ii
+gas-station
+hand-of-straights
+merge-triplets-to-form-target-triplet
+partition-labels
+valid-parenthesis-string
+---
+## Intervals
+meeting-rooms
+meeting-rooms-ii
+insert-interval
+merge-intervals
+non-overlapping-intervals
+# Backtracking
+## Subsets
+subsets
+subsets-ii
+## Combinations
+combinations
+combination-sum
+combination-sum-ii
+letter-combinations-of-a-phone-number
+## Permutations
+permutations
+permutations-ii
+generate-parentheses
+palindrome-partitioning
+n-queens
+# Graphs
+## Adjacency list
+clone-graph
+## Cycles
+### Undirected graph
+detect-cycle-in-an-undirected-graph
+### Directed graph
+course-schedule
+course-schedule-ii
+## Topo sort
+course-schedule
+course-schedule-ii
+find-eventual-safe-states
+alien-dictionary
+## BFS and DFS
+### DFS
+number-of-provinces
+number-of-islands
+number-of-enclaves
+max-area-of-island
+connected-components-in-an-undirected-graph
+flood-fill
+number-of-distinct-islands
+### From the edges to the inner part of the matrix
+pacific-atlantic-water-flow
+surrounded-regions
+### BFS
+shortest-path-in-binary-matrix
+rotting-oranges
+01-matrix
+word-ladder
+## Shortest path algorithms
+shortest-path-in-an-undirected-graph
+shortest-path-in-a-dag
+---
+ecograph-dijkstra
+bellman-ford-walkthrough
+bellman-ford-cycle-detector
+floyd-warshall
+---
+print-shortest-path
+shortest-path-in-binary-matrix
+path-with-minimum-effort
+cheapest-flights-within-k-stops
+swim-in-rising-water
+---
+find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance
+---
+number-of-ways-to-arrive-at-destination-ways-array
+number-of-ways-to-arrive-at-destination-lost-paths
+network-delay-time
+---
+minimum-multiplications-to-reach-end
+## Minimum spanning tree
+### Prim's algorithm
+minimum-spanning-tree-prims
+min-cost-to-connect-all-points
+### Disjoint set and union
+number-of-provinces
+redundant-connection
+accounts-merge-by-email
+accounts-merge-by-index
+connected-components-in-an-undirected-graph
+longest-consecutive-sequence
+number-of-operations-to-make-network-connected
+making-a-large-island
+number-of-islands-ii
+most-stones-removed-with-same-row-or-column
+# Dynamic programming
+## Fibonacci pattern
+climbing-stairs
+min-cost-climbing-stairs
+house-robber
+## 0/1 knapsack
+partition-equal-subset-sum
+target-sum
+## Unbounded knapsack
+coin-change
+## 1D DP
+climbing-stairs
+min-cost-climbing-stairs
+frog-jump-height-cost
+frog-jump-k-steps
+frog-jump
+house-robber
+house-robber-ii
+## 2D DP
+geeks-training
+## Grids
+unique-paths
+unique-paths-ii
+minimum-falling-path-sum
+triangle
+cherry-pickup-ii
+---
+maximal-square
+count-square-submatrices-with-all-ones
+## Stocks questions
+best-time-to-buy-and-sell-stock
+best-time-to-buy-and-sell-stock-ii
+## LeetCode contests
+### 1D DP
+sum-of-subarray-extremum-ratios-iii

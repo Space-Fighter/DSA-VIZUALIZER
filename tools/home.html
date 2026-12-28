@@ -24,6 +24,7 @@ ul{list-style:none;margin:0;padding:0}li{padding:0 0 16px;margin-bottom:16px;bor
 li p{margin:4px 0 6px;color:var(--muted);max-width:64ch}
 .m{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--muted)}.m span{font-family:"JetBrains Mono",monospace;font-size:13px}.m a{color:var(--accent)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+.g+.g,.g+div,div+.g{margin-top:28px}h3{font-size:18px;margin:0 0 14px;padding-bottom:6px;border-bottom:2px solid var(--line)}h4{font-size:15px;font-weight:600;margin:18px 0 12px;color:var(--accent)}h3+.g2 h4{margin-top:0}.gap{height:36px}
 @media(max-width:720px){.w{padding-top:28px}section{display:block}h2{margin-bottom:14px}}
 </style></head><body><div class="w">
 <header><p class="brand">DSA Viz</p><h1>Algorithms, <mark>one line</mark> at a time</h1>
@@ -38,6 +39,7 @@ li p{margin:4px 0 6px;color:var(--muted);max-width:64ch}
 const q=document.getElementById('q'),nav=document.querySelector('nav');
 q.oninput=()=>{const w=q.value.toLowerCase().split(/\s+/).filter(Boolean);let any=false;
  for(const s of document.querySelectorAll('section')){let n=0;for(const l of s.querySelectorAll('li')){const ok=w.every(x=>l.dataset.s.includes(x));l.hidden=!ok;n+=ok}
+  for(const g of s.querySelectorAll('.g,.g2,.gap'))g.hidden=g.className==='gap'?w.length>0:![...g.querySelectorAll('li')].some(l=>!l.hidden);
   s.hidden=!n;s.querySelector('small').textContent=n;any=any||n>0}
  nav.hidden=w.length>0;document.getElementById('none').hidden=any};
 </script></body></html>
