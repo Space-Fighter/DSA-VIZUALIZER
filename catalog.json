@@ -1958,6 +1958,21 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "01-matrix",
+  "topic": "graphs",
+  "title": "01 Matrix",
+  "idea": "Start from all zeros at once and let the distance grow outward.",
+  "tags": [
+   "LeetCode 542",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/01-matrix/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "alien-dictionary",
   "topic": "graphs",
   "title": "Alien Dictionary",
@@ -1993,6 +2008,21 @@
   ],
   "link": "",
   "date": "2026-10-14"
+ },
+ {
+  "slug": "cheapest-flights-within-k-stops",
+  "topic": "graphs",
+  "title": "Cheapest Flights Within K Stops",
+  "idea": "k stops means at most k + 1 flights, so improve all prices exactly k + 1 times.",
+  "tags": [
+   "LeetCode 787",
+   "Medium",
+   "Dynamic Programming",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+  "date": "2026-12-29"
  },
  {
   "slug": "clone-graph",
@@ -2094,6 +2124,21 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance",
+  "topic": "graphs",
+  "title": "Find the City With the Smallest Number of Neighbors at a Threshold Distance",
+  "idea": "Compute all distances with Floyd Warshall, then count for each city.",
+  "tags": [
+   "LeetCode 1334",
+   "Medium",
+   "Dynamic Programming",
+   "Graph Theory",
+   "Shortest Path"
+  ],
+  "link": "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "flood-fill",
   "topic": "graphs",
   "title": "Flood Fill",
@@ -2109,6 +2154,34 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "floyd-warshall",
+  "topic": "graphs",
+  "title": "Floyd Warshall",
+  "idea": "Allow one more stop at a time and see if any pair gets closer.",
+  "tags": [
+   "Dynamic Programming",
+   "Shortest Path",
+   "Graph Theory"
+  ],
+  "link": "",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "making-a-large-island",
+  "topic": "graphs",
+  "title": "Making A Large Island",
+  "idea": "Know the size of every island first; then a 0 joins the different islands around it.",
+  "tags": [
+   "LeetCode 827",
+   "Hard",
+   "Array",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/making-a-large-island/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "max-area-of-island",
   "topic": "graphs",
   "title": "Max Area of Island",
@@ -2121,6 +2194,78 @@
    "Breadth-First Search"
   ],
   "link": "https://leetcode.com/problems/max-area-of-island/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "min-cost-to-connect-all-points",
+  "topic": "graphs",
+  "title": "Min Cost to Connect All Points",
+  "idea": "Every pair of points is an edge; find the cheapest tree that connects them all.",
+  "tags": [
+   "LeetCode 1584",
+   "Medium",
+   "Array",
+   "Union-Find",
+   "Graph Theory"
+  ],
+  "link": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "minimum-multiplications-to-reach-end",
+  "topic": "graphs",
+  "title": "Minimum Multiplications to Reach End",
+  "idea": "The numbers 0 to 999 are nodes, and each multiplication is a step.",
+  "tags": [
+   "GeeksforGeeks",
+   "Breadth-First Search",
+   "Shortest Path"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/minimum-multiplications-to-reach-end/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "minimum-spanning-tree-prims",
+  "topic": "graphs",
+  "title": "Minimum Spanning Tree (Prim's Algorithm)",
+  "idea": "Grow one tree, always adding the cheapest edge to a node that is not in it yet.",
+  "tags": [
+   "Medium",
+   "GeeksforGeeks",
+   "Minimum Spanning Tree",
+   "Heap (Priority Queue)"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "most-stones-removed-with-same-row-or-column",
+  "topic": "graphs",
+  "title": "Most Stones Removed with Same Row or Column",
+  "idea": "Stones that share a row or column form a group; all but one of each group can go.",
+  "tags": [
+   "LeetCode 947",
+   "Medium",
+   "Hash Table",
+   "Depth-First Search",
+   "Union-Find"
+  ],
+  "link": "https://leetcode.com/problems/most-stones-removed-with-same-row-or-column/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "network-delay-time",
+  "topic": "graphs",
+  "title": "Network Delay Time",
+  "idea": "Find the shortest time to every node; the slowest one decides.",
+  "tags": [
+   "LeetCode 743",
+   "Medium",
+   "Depth-First Search",
+   "Breadth-First Search",
+   "Graph Theory"
+  ],
+  "link": "https://leetcode.com/problems/network-delay-time/",
   "date": "2026-12-29"
  },
  {
@@ -2164,6 +2309,36 @@
    "Breadth-First Search"
   ],
   "link": "https://leetcode.com/problems/number-of-islands/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "number-of-islands-ii",
+  "topic": "graphs",
+  "title": "Number of Islands II",
+  "idea": "New land adds one island, and each union with a different neighbour island takes one away.",
+  "tags": [
+   "LeetCode 305",
+   "Hard",
+   "Array",
+   "Hash Table",
+   "Union-Find"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/number-of-islands/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "number-of-operations-to-make-network-connected",
+  "topic": "graphs",
+  "title": "Number of Operations to Make Network Connected",
+  "idea": "Count the groups and the cables that are not needed; joining g groups takes g - 1 cables.",
+  "tags": [
+   "LeetCode 1319",
+   "Medium",
+   "Depth-First Search",
+   "Breadth-First Search",
+   "Union-Find"
+  ],
+  "link": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
   "date": "2026-12-29"
  },
  {
@@ -2225,6 +2400,91 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "path-with-minimum-effort",
+  "topic": "graphs",
+  "title": "Path With Minimum Effort",
+  "idea": "Dijkstra, where a path costs its biggest single step instead of the sum.",
+  "tags": [
+   "LeetCode 1631",
+   "Medium",
+   "Array",
+   "Binary Search",
+   "Depth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/path-with-minimum-effort/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "print-shortest-path",
+  "topic": "graphs",
+  "title": "Print Shortest Path",
+  "idea": "Remember from where each node was reached best, then walk back from the goal.",
+  "tags": [
+   "takeUforward",
+   "Shortest Path",
+   "Heap (Priority Queue)"
+  ],
+  "link": "https://takeuforward.org/practice/dsa/print-shortest-path-",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "rotting-oranges",
+  "topic": "graphs",
+  "title": "Rotting Oranges",
+  "idea": "Start from all rotten oranges at once; each BFS level is one minute.",
+  "tags": [
+   "LeetCode 994",
+   "Medium",
+   "Array",
+   "Breadth-First Search",
+   "Matrix"
+  ],
+  "link": "https://leetcode.com/problems/rotting-oranges/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "shortest-path-in-an-undirected-graph",
+  "topic": "graphs",
+  "title": "Shortest Path in an Undirected Graph",
+  "idea": "All edges count 1, so the BFS level is the distance.",
+  "tags": [
+   "GeeksforGeeks",
+   "Breadth-First Search",
+   "Shortest Path"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/shortest-path-in-undirected-graph-having-unit-distance/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "shortest-path-in-binary-matrix",
+  "topic": "graphs",
+  "title": "Shortest Path in Binary Matrix",
+  "idea": "Every step costs the same, so breadth-first search reaches the goal by the shortest way.",
+  "tags": [
+   "LeetCode 1091",
+   "Medium",
+   "Array",
+   "Breadth-First Search",
+   "Matrix"
+  ],
+  "link": "https://leetcode.com/problems/shortest-path-in-binary-matrix/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "shortest-path-in-a-dag",
+  "topic": "graphs",
+  "title": "Shortest Path in Directed Acyclic Graph",
+  "idea": "In topological order, every way into a node is known before the node is used.",
+  "tags": [
+   "Medium",
+   "GeeksforGeeks",
+   "Topological Sort",
+   "Shortest Path"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/shortest-path-in-directed-acyclic-graph/1",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "surrounded-regions",
   "topic": "graphs",
   "title": "Surrounded Regions",
@@ -2250,6 +2510,21 @@
   ],
   "link": "https://leetcode.com/problems/swim-in-rising-water/",
   "date": "2026-10-16"
+ },
+ {
+  "slug": "word-ladder",
+  "topic": "graphs",
+  "title": "Word Ladder",
+  "idea": "Words are nodes, one changed letter is an edge, and BFS finds the shortest way.",
+  "tags": [
+   "LeetCode 127",
+   "Hard",
+   "Hash Table",
+   "String",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/word-ladder/",
+  "date": "2026-12-29"
  },
  {
   "slug": "accounts-merge-by-index",

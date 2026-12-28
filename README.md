@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-180 visualizers, grouped like my notes and searchable by problem, topic or technique.
+199 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -386,24 +386,53 @@ Step through data structure and algorithm solutions one line at a time.
 - [Pacific Atlantic Water Flow](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/pacific-atlantic-water-flow/): Walk uphill from each ocean; cells reached from both are the answer.
 - [Surrounded Regions](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/surrounded-regions/): Save the O cells that are connected to the edge, then turn all others into X.
 
+#### BFS
+
+- [Shortest Path in Binary Matrix](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/shortest-path-in-binary-matrix/): Every step costs the same, so breadth-first search reaches the goal by the shortest way.
+- [Rotting Oranges](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/rotting-oranges/): Start from all rotten oranges at once; each BFS level is one minute.
+- [01 Matrix](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/01-matrix/): Start from all zeros at once and let the distance grow outward.
+- [Word Ladder](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/word-ladder/): Words are nodes, one changed letter is an edge, and BFS finds the shortest way.
+
 ### Shortest path algorithms
+
+- [Shortest Path in an Undirected Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/shortest-path-in-an-undirected-graph/): All edges count 1, so the BFS level is the distance.
+- [Shortest Path in Directed Acyclic Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/shortest-path-in-a-dag/): In topological order, every way into a node is known before the node is used.
+
+<br>
 
 - [Dijkstra on a Small City](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/ecograph-dijkstra/): Follow the distances, parents and heap as Dijkstra crosses a street map in C++.
 - [Bellman-Ford](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/bellman-ford-walkthrough/): Relax every edge again and again until the distances settle.
 - [Bellman-Ford: Negative Cycles](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/bellman-ford-cycle-detector/): If one extra pass still improves a distance, there is a negative cycle.
+- [Floyd Warshall](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/floyd-warshall/): Allow one more stop at a time and see if any pair gets closer.
 
 <br>
 
+- [Print Shortest Path](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/print-shortest-path/): Remember from where each node was reached best, then walk back from the goal.
+- [Shortest Path in Binary Matrix](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/shortest-path-in-binary-matrix/): Every step costs the same, so breadth-first search reaches the goal by the shortest way.
+- [Path With Minimum Effort](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/path-with-minimum-effort/): Dijkstra, where a path costs its biggest single step instead of the sum.
+- [Cheapest Flights Within K Stops](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/cheapest-flights-within-k-stops/): k stops means at most k + 1 flights, so improve all prices exactly k + 1 times.
 - [Swim in Rising Water](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/swim-in-rising-water/): Cells open as the water climbs; find the earliest time a path exists.
+
+<br>
+
+- [Find the City With the Smallest Number of Neighbors at a Threshold Distance](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/): Compute all distances with Floyd Warshall, then count for each city.
 
 <br>
 
 - [Number of Ways to Arrive at Destination (the ways[] fix)](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-ways-to-arrive-at-destination-ways-array/): Tight edges form an ordered graph, so counts can be added as Dijkstra runs.
 - [Number of Ways to Arrive at Destination (why paths get lost)](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-ways-to-arrive-at-destination-lost-paths/): See the moment a tie makes the simple version drop a shortest path.
+- [Network Delay Time](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/network-delay-time/): Find the shortest time to every node; the slowest one decides.
 
 <br>
 
+- [Minimum Multiplications to Reach End](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/minimum-multiplications-to-reach-end/): The numbers 0 to 999 are nodes, and each multiplication is a step.
+
 ### Minimum spanning tree
+
+#### Prim's algorithm
+
+- [Minimum Spanning Tree (Prim's Algorithm)](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/minimum-spanning-tree-prims/): Grow one tree, always adding the cheapest edge to a node that is not in it yet.
+- [Min Cost to Connect All Points](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/min-cost-to-connect-all-points/): Every pair of points is an edge; find the cheapest tree that connects them all.
 
 #### Disjoint set and union
 
@@ -413,6 +442,10 @@ Step through data structure and algorithm solutions one line at a time.
 - [Accounts Merge (account indexes as nodes)](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/accounts-merge-by-index/): Account numbers are the nodes, and a repeated email joins two of them.
 - [Connected Components in an Undirected Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/connected-components-in-an-undirected-graph/): Count how many separate walks are needed, or how many groups are left after all unions.
 - [Longest Consecutive Sequence](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-consecutive-sequence/): Only start counting at a number that has no left neighbour.
+- [Number of Operations to Make Network Connected](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-operations-to-make-network-connected/): Count the groups and the cables that are not needed; joining g groups takes g - 1 cables.
+- [Making A Large Island](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/making-a-large-island/): Know the size of every island first; then a 0 joins the different islands around it.
+- [Number of Islands II](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-islands-ii/): New land adds one island, and each union with a different neighbour island takes one away.
+- [Most Stones Removed with Same Row or Column](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/most-stones-removed-with-same-row-or-column/): Stones that share a row or column form a group; all but one of each group can go.
 
 ## Dynamic programming
 
