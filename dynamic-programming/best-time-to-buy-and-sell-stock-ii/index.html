@@ -33,8 +33,7 @@ select,input{font:inherit;font-size:16px;background:var(--surface);color:var(--i
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;margin-top:6px}
 .code{background:var(--code-panel);padding:14px 0}.code h2{padding:0 16px;display:flex;justify-content:space-between;gap:10px}.code h2 span{color:var(--muted);font-weight:500;font-size:14px}
 .scroll{overflow-x:auto}#code{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}
-#code li{white-space:pre;padding-right:14px;border-left:3px solid transparent}#code li.on{background:var(--code-on);border-color:var(--code-edge)}#code li.soft{background:var(--code-soft)}
-#code i.n{display:inline-block;width:32px;margin-right:12px;text-align:right;color:var(--code-ln);font-style:normal;user-select:none}
+#code li{white-space:pre;padding:0 14px 0 13px;border-left:3px solid transparent}#code li.on{background:var(--code-on);border-color:var(--code-edge)}#code li.soft{background:var(--code-soft)}
 .kw{color:var(--code-kw)}.num{color:var(--code-num)}.cm{color:var(--code-cm);font-style:italic}
 #ctl{position:relative}@media(min-height:640px){#ctl{position:sticky;top:0;z-index:5;box-shadow:0 6px 14px -10px #0008}}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#cnt{margin-right:auto;font-weight:600;font-variant-numeric:tabular-nums}
@@ -55,7 +54,7 @@ td.now{background:var(--cur);font-weight:600}td.new{background:var(--good-bg);fo
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.right{order:-1}}
 </style>
 <header><div><h1><a href="https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/" target="_blank" rel="noopener" title="Open on LeetCode" style="color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px">122. Best Time to Buy and Sell Stock II</a></h1><div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0"><span style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px">Medium</span><span style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px">Array</span><span style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px">Dynamic Programming</span><span style="display:inline-block;border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px">Greedy</span></div><p id="how"></p></div><div class="tools" id="tools"><label for="ex">Prices<select id="ex"></select></label><label for="own" id="ownl" hidden>Up to 8 days, commas<input id="own" value="2,4,1,7" inputmode="numeric"></label><button id="run" class="pri" type="button" hidden>Run</button><span id="err" role="alert"></span></div><button id="theme" type="button">Dark theme</button></header>
-<nav class="tabs" aria-label="Whose solution"><span>Whose</span><div class="tabs" style="margin:0" id="who"></div></nav>
+<nav class="tabs" aria-label="Sections"><div class="tabs" style="margin:0" id="who"></div></nav>
 <nav class="tabs" aria-label="Method" id="metnav"><span>Method</span><div class="tabs" style="margin:0" id="met"></div></nav>
 <main>
 <div><section class="panel code"><h2><b id="ctitle"></b><span>Python</span></h2><div class="scroll"><ol id="code" class="mono"></ol></div></section>
@@ -95,8 +94,8 @@ hold = max(hold,  p + free)     # keep, or sell
 #question h2{font-size:22px;line-height:1.2;margin-bottom:8px}#question p{max-width:70ch;margin:0 0 12px}#question li{margin-bottom:5px;max-width:75ch}#question h3{font-size:16px;font-weight:600;margin:18px 0 8px}#question .exm{border-left:2px solid var(--line);padding-left:16px;margin-bottom:18px}#question svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#question svg .m{fill:var(--muted)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.head h2{margin:0}
 summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px;padding:4px 8px;border-radius:8px;font-weight:600}summary::-webkit-details-marker{display:none}summary:hover{background:var(--btn)}summary::before{content:"";flex:none;border-left:8px solid var(--ink);border-block:5px solid transparent;margin:0 4px;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}
-.lang>summary{font-size:20px}.kids{padding-left:26px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:10px}}
-.src{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}.src li{white-space:pre;padding-right:14px}.src i{display:inline-block;width:32px;margin-right:12px;text-align:right;color:var(--code-ln);font-style:normal;user-select:none}
+.tabs>.by{width:auto;white-space:nowrap;margin-left:12px}@media(max-width:480px){.tabs>.by{margin:0;width:100%}}.lang>summary{font-size:20px}.grp>summary{font-size:17px}.kids{border-left:1px solid var(--line);margin-left:15px}.kids{padding-left:12px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:2px;margin-left:8px}}
+.src{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}.src li{white-space:pre;padding:0 14px 0 16px}
 </style>
 <section class="panel" id="codes" hidden><div class="head"><h2>All solutions</h2><div class="tools"><button type="button" id="oa">Open all</button><button type="button" id="ca">Close all</button></div></div><div id="tog"></div></section>
 <div class="panel" id="question" hidden>
@@ -286,7 +285,7 @@ function concept(){
  $('d8').innerHTML=svg(440,150,cells.map((c,i)=>`<rect x="${40+i*92}" y="55" width="92" height="42" fill="var(--${i===3?'good-bg':i===1?'cur':'surface'})" stroke="var(--line)" stroke-width="2"/>`+txt(86+i*92,81,i===3?'own none':'bought '+i)+txt(86+i*92,117,c,'m')).join('')+ln('M178 55C190 15 330 15 350 55','c2')+txt(264,20,'day 1: buy reads dp[i] = dp[1]')+txt(220,142,'slots 0 to n − 1, then n','m'),'Array of states where slot n reads slot i');
 }
 const $=i=>document.getElementById(i);
-const WHO={u:['Yours',['dfs','it','gr']],m:['Mine',['dfs','it']],s:["Striver's",['dfs','tab','opt']],c:['Concept',[]],k:['Code',[]],q:['Question',[]]};
+const WHO={q:['Question',[]],k:['Code',[]],c:['Concept',[]],u:['Yours',['dfs','it','gr']],m:['Mine',['dfs','it']],s:["Striver's",['dfs','tab','opt']]};
 const MNAME={dfs:'DFS + memo',it:'Loop',tab:'2D table',opt:'Two arrays',gr:'Greedy'};
 const HOW={u_gr:'No table at all: walk along the price line once and add every upward step.',u_dfs:'Your state is the day you bought, or n when you own nothing.',u_it:'Your loop keeps one array of n + 1 slots, one per state, and runs from the last day back.',m_dfs:'The state is only a yes or no: do you hold a stock? Pay when you buy, collect when you sell.',m_it:'The same recurrence from the last day back, with two numbers.',s_dfs:'f(ind, buy): buy is 1 when you are allowed to buy, 0 when you must hold or sell.',s_tab:"The same recurrence as a table with two columns.",s_opt:'Each day only needs the day after it, so two small arrays are enough.'};
 const LINES={
@@ -386,7 +385,7 @@ function simLoop(v,P){
  push('Return',['ret'],`Return ahead[1] = ${ahead[1]}.`,{},T(),{ans:ahead[1]});return S}
 const simulate=(v,P)=>v==='u_gr'?simGreedy(P):v.endsWith('dfs')?simDFS(v,P):simLoop(v,P);
 // ---------- drawing ----------
-let who='u',met='dfs',S,at=0,P=CASES.ex[0],ex='0',fit=false;const key=()=>who+'_'+met;
+let who='q',met='dfs',S,at=0,P=CASES.ex[0],ex='0',fit=false;const key=()=>who+'_'+met;
 const KW=new Set('def class return if elif else for while in not and or is None True False self len range int max min float list print'.split(' '));
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let doc=false;
@@ -420,13 +419,13 @@ function draw(){
 const go=k=>{at=Math.max(0,Math.min(S.length-1,k));draw()};
 function load(k=0){
  for(const b of document.querySelectorAll('#who button'))b.setAttribute('aria-pressed',b.dataset.w===who);
- const c='ckq'.includes(who);$('con').hidden=who!=='c';$('codes').hidden=who!=='k';$('question').hidden=who!=='q';try{history.replaceState(null,'',c?'#'+HASH[who]:location.pathname+location.search)}catch{}document.querySelector('main').hidden=c;$('metnav').hidden=c;$('tools').hidden=c;
+ const c='ckq'.includes(who);$('con').hidden=who!=='c';$('codes').hidden=who!=='k';$('question').hidden=who!=='q';try{history.replaceState(null,'','#'+(HASH[who]||'steps'))}catch{}document.querySelector('main').hidden=c;$('metnav').hidden=c;$('tools').hidden=c;
  if(c){$('how').textContent='The problem: buy and sell as often as you like, hold at most one stock, and make the most profit.';return}
  $('met').innerHTML=WHO[who][1].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m===met}">${MNAME[m]}</button>`).join('');
  $('how').textContent=HOW[key()];const g=met==='gr';$('fh').textContent=g?'Idea and formula':'State and DP formula';$('fh3').textContent=g?'Formula':'DP formula';$('fst').innerHTML=g?GST:ST[who];$('ffx').innerHTML=fx(key());$('ctitle').textContent=who==='u'?'Your code':who==='m'?'My code':"Striver's approach";
- doc=false;$('code').innerHTML=SRC[key()].map((l,i)=>`<li><i class="n">${i+1}</i>${hi(l)}</li>`).join('');
+ doc=false;$('code').innerHTML=SRC[key()].map(l=>`<li>${hi(l)||" "}</li>`).join('');
  S=simulate(key(),P);go(k)}
-$('who').innerHTML=Object.entries(WHO).map(([k,[n]])=>`<button type="button" data-w="${k}">${n}</button>`).join('');
+$('who').innerHTML=Object.entries(WHO).map(([k,[n]])=>`${k==='u'?'<span class="by">Step through:</span>':''}<button type="button" data-w="${k}">${n}</button>`).join('');
 $('who').onclick=e=>{const w=e.target.dataset.w;if(!w)return;who=w;if(WHO[w][1].length&&!WHO[w][1].includes(met))met=w==='s'?'tab':'it';load()};
 $('met').onclick=e=>{const m=e.target.dataset.m;if(m){met=m;load()}};
 $('ex').innerHTML=CASES.ex.map((a,i)=>`<option value="${i}">[${a}]</option>`).join('')+'<option value="own">Your own …</option>';
@@ -441,13 +440,14 @@ $('tree').onclick=e=>{const g=e.target.closest('.n');if(g)go(+g.dataset.s)};
 addEventListener('keydown',e=>{if('ckq'.includes(who)||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;if(e.key==='ArrowRight'){e.preventDefault();go(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(at-1)}});
 concept();
 // ---------- code toggles and question ----------
-const LISTS=[['u_dfs','Yours: DFS + memo','top-down, O(n²) space'],['u_it','Yours: loop','bottom-up, O(n) space'],['u_gr','Yours: greedy','one pass, O(1) space'],['m_dfs','Mine: DFS + memo','top-down, O(n) space'],['m_it','Mine: loop, two numbers','bottom-up, O(1) space'],['s_dfs',"Striver's: DFS + memo",'top-down, O(n) space'],['s_tab',"Striver's: 2D table",'bottom-up, O(n) space'],['s_opt',"Striver's: two arrays",'bottom-up, O(1) space']];
+const GROUPS=[['Yours','state = the day you bought, then greedy',[['u_dfs','DFS + memo','top-down, O(n²) space'],['u_it','Loop','bottom-up, O(n) space'],['u_gr','Greedy','one pass, O(1) space']]],['Mine','state = holding or not',[['m_dfs','DFS + memo','top-down, O(n) space'],['m_it','Loop, two numbers','bottom-up, O(1) space']]],["Striver's",'state = allowed to buy or not',[['s_dfs','DFS + memo','top-down, O(n) space'],['s_tab','2D table','bottom-up, O(n) space'],['s_opt','Two arrays','bottom-up, O(1) space']]]];
 const togs=open=>document.querySelectorAll('#tog details').forEach(d=>d.open=open);
-$('tog').innerHTML=`<details class="lang" open><summary>Python</summary><div class="kids">${LISTS.map(([k,a,b])=>{doc=false;return `<details data-k="${k}"><summary>${a} <span>${b}</span></summary><div class="code"><div class="cp"><button type="button" data-c="${k}">Copy</button></div><div class="scroll"><ol class="src mono">${SRC[k].map((l,i)=>`<li><i>${i+1}</i>${hi(l)}</li>`).join('')}</ol></div></div></details>`}).join('')}</div></details>`;
+const one=([k,a,b])=>{doc=false;return `<details data-k="${k}"><summary>${a} <span>${b}</span></summary><div class="code"><div class="cp"><button type="button" data-c="${k}">Copy</button></div><div class="scroll"><ol class="src mono">${SRC[k].map(l=>`<li>${hi(l)||" "}</li>`).join('')}</ol></div></div></details>`};
+$('tog').innerHTML=`<details class="lang" open><summary>Python</summary><div class="kids">${GROUPS.map(([g,n,xs])=>`<details class="grp"><summary>${g} <span>${n} · ${xs.length} methods</span></summary><div class="kids">${xs.map(one).join('')}</div></details>`).join('')}</div></details>`;
 $('oa').onclick=()=>togs(true);$('ca').onclick=()=>togs(false);
 $('tog').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const code=CODE[b.dataset.c];let ok=true;try{await navigator.clipboard.writeText(code)}catch{const t=document.createElement('textarea');t.value=code;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}b.textContent=ok?'Copied':'Copy blocked';setTimeout(()=>b.textContent='Copy',1500)};
 document.querySelectorAll('[data-sl]').forEach(e=>{const a=e.dataset.sl.split(',').map(Number);e.innerHTML=slope(a,a.length-1)});
-const HASH={c:'concept',k:'code',q:'question'},fromHash=()=>Object.keys(HASH).find(k=>'#'+HASH[k]===location.hash);
+const HASH={q:'question',k:'code',c:'concept',u:'steps'},fromHash=()=>Object.keys(HASH).find(k=>'#'+HASH[k]===location.hash);
 addEventListener('hashchange',()=>{const h=fromHash();if(h&&h!==who){who=h;load()}});
 const root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,lab=()=>$('theme').textContent=dark()?'Light theme':'Dark theme';
 try{const t=localStorage.getItem('s2-theme');if(t)root.dataset.theme=t}catch{}
