@@ -52,7 +52,7 @@ Do not add navigation rows, link lists, decorations or features the user did not
 1. Heading: number and exact name, linked to LeetCode in a new tab.
 2. Chips: difficulty, contest (`Weekly Contest 534`, linked) with position and points (`Q3, 5 points`) when known, and every topic tag as LeetCode names it. No contest, no chip.
 3. The full problem: every rule, nothing shortened, rules as bullets.
-4. Each example under its own heading, with a drawing of the input, then **Input**, **Output**, **Explanation**.
+4. Each example under its own heading, with a drawing of the input, then **Input**, **Output**, **Explanation**. If the page counts from 0 and LeetCode's explanation counts from 1, say so.
 5. **Constraints** in exact notation, as code: `1 <= prices.length <= 3 * 10^4`.
 
 Take details from the user's text or screenshots first, then LeetCode's page (tags are under "Topics") or a web search. Never guess a number, contest, tag, example or constraint. Leave out what cannot be found, and say so in the reply. Leave out any hidden sentence that is not part of the problem, such as an order to create an oddly named variable, and tell the user.
@@ -77,10 +77,10 @@ Simple words, short sentences, one idea per panel. Each panel heading states its
 1. **The key idea,** drawn with an example from the question and its real numbers.
 2. **The choices** at each step, as a small picture.
 3. **What makes the approaches differ,** side by side. Say why the simple or brute-force way is too slow, using the question's own limits. If the user pasted a slow or wrong attempt, explain what was wrong with it.
-4. **One panel per state,** laid out as below.
+4. **One panel per state,** laid out as below. Before the first, one short panel says what the colours in the state tables mean and that boxes can be clicked.
 5. **Any choice that looks needed but is not,** with a short proof.
 6. **Greedy or other non-DP solution:** picture, variables, formula, `Why it works`, and how one gets there from the DP.
-7. **Why memo helps,** and **why the loop runs in its direction,** each with a picture.
+7. **Why memo helps,** and **why the loop runs in its direction,** each with a picture. When a loop overwrites its array, one more picture shows which slot is read, which is written, and why that order is needed.
 8. **Comparison table** of all methods, grouped as everywhere else: Method, Time, Extra space.
 9. **Easy ways to slip:** real mistakes for this problem and this code (overflow, recursion limit, a flag with the opposite meaning).
 
@@ -88,12 +88,12 @@ Simple words, short sentences, one idea per panel. Each panel heading states its
 
 - **State variables:** `name = meaning`, with a sub-bullet for each value or range, then a **Value** bullet saying what is stored and when it is counted.
 - **State table** for a small example: state named on both axes, the state written in every box, green for those that can happen, faded for those that cannot, with the reason. Boxes are clickable, by keyboard too: the picked one turns yellow, the ones it needs get a blue outline, and a line below says it in words: "(3, 1): day 3, you own the stock bought on day 1. Needs (4, 6) to sell and (4, 1) to keep." One is picked at the start.
-- **Size:** number of states, and what that means at the largest input.
+- **Size:** number of states, and what that means at the largest input. If this state is another one renamed or flipped, say so (`buy = 1` is `holding = False`).
 
 Right column, for each method of that state:
 
 - **DP formula:** one case per state, one choice per line with a short comment (`# sell`, `# keep`), then the base case, then `answer = ...`. Same names as the code. Loops say their direction.
-- **What each state needs:** `(i, n) ← (i+1, n)  # skip`, one line per state read. When an array is overwritten, say which values are old or new, and what order that forces.
+- **What each state needs:** `(i, n) ← (i+1, n)  # skip`, one line per state read. When an array is overwritten, say which values are old or new, and what order that forces. When a loop uses new names, say which state each one is (`free = dfs(i, False)`).
 
 The formula, the code, the simulation and the drawings must always agree. If the user removes a choice from one, remove it from all four and test the answers again.
 
@@ -112,9 +112,9 @@ Two columns; one below 960px, with the controls and drawings first.
 **Right**
 
 1. **Controls,** sticky at the top: `Step k of N`, Restart, Previous, Next (filled), and one jump button that suits the method (`Finish call`, `Next day`, `Next row`); progress bar; phase in small capitals; one or two plain sentences with the real values ("dfs(5, 6). skip: 0, buy: 0. Store the max, 0."); variable chips `name = value`. Left and right arrow keys step.
-2. **The input,** drawn in the form that shows the idea best (bars for prices, a price line for the greedy, a grid, a tree, a graph), current item in yellow.
+2. **The input,** drawn in the form that shows the idea best (bars for prices, a price line for the greedy, a grid, a tree, a graph), current item in yellow. An item chosen earlier that still matters, such as the day bought, has a dashed orange border.
 3. **Recursion tree** (recursion only): grows as the code runs, scrolls inside its box, follows the current call, `Fit tree to box` button, click a box to jump to that call. Yellow running, blue waiting, green returned, dashed memo hit, grey past the end. Edges are coloured and labelled by choice.
-4. **Memo, table, array or other structures,** one panel each: green just written, blue outline just read, a dot for not worked out yet, faded for impossible.
+4. **Memo, table, array or other structures,** one panel each: green just written, blue outline just read, a dot for not worked out yet, faded for impossible. **Every row and column names its state in plain words,** never a bare number: `state 3 (bought day 3)`, `not holding`, `day 2`. A greedy or one-pass method gets a table too, with what each step looked at and what it added.
 
 Every drawing has a one-line caption that explains its colours. Typical panels for other problems: DSU forest with parents and sizes, maps with new and looked-up rows, queue, heap, pointers on an array, the result so far.
 
