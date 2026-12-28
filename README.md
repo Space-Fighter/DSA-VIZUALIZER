@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-165 visualizers, grouped like my notes and searchable by problem, topic or technique.
+180 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -347,6 +347,45 @@ Step through data structure and algorithm solutions one line at a time.
 
 ## Graphs
 
+### Adjacency list
+
+- [Clone Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/clone-graph/): Remember the copy of each node, so every node is copied once and loops do no harm.
+
+### Cycles
+
+#### Undirected graph
+
+- [Detect Cycle in an Undirected Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/detect-cycle-in-an-undirected-graph/): Walk through the graph; a visited neighbour that is not where you came from closes a loop.
+
+#### Directed graph
+
+- [Course Schedule](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/course-schedule/): All courses can be taken exactly when the graph of needs has no cycle.
+- [Course Schedule II](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/course-schedule-ii/): Always take a course that needs nothing; the order in which you take them is the answer.
+
+### Topo sort
+
+- [Course Schedule](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/course-schedule/): All courses can be taken exactly when the graph of needs has no cycle.
+- [Course Schedule II](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/course-schedule-ii/): Always take a course that needs nothing; the order in which you take them is the answer.
+- [Find Eventual Safe States](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/find-eventual-safe-states/): A node is safe if no path from it can end up in a cycle.
+- [Alien Dictionary](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/alien-dictionary/): The first different letter of two neighbouring words gives one rule; the rules give the order.
+
+### BFS and DFS
+
+#### DFS
+
+- [Number of Provinces](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-provinces/): Start a walk from each city not seen yet; every start is one province.
+- [Number of Islands](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-islands/): Each time you find new land, walk over the whole island and count one.
+- [Number of Enclaves](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-enclaves/): Mark all land that can reach the edge; count the land that is left.
+- [Max Area of Island](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/max-area-of-island/): Walk over each island, sink it as you go, and count its cells.
+- [Connected Components in an Undirected Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/connected-components-in-an-undirected-graph/): Count how many separate walks are needed, or how many groups are left after all unions.
+- [Flood Fill](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/flood-fill/): Colour a pixel, then do the same for every neighbour with the old colour.
+- [Number of Distinct Islands](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-distinct-islands/): Write down the moves of the walk; equal shapes give equal strings.
+
+#### From the edges to the inner part of the matrix
+
+- [Pacific Atlantic Water Flow](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/pacific-atlantic-water-flow/): Walk uphill from each ocean; cells reached from both are the answer.
+- [Surrounded Regions](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/surrounded-regions/): Save the O cells that are connected to the edge, then turn all others into X.
+
 ### Shortest path algorithms
 
 - [Dijkstra on a Small City](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/ecograph-dijkstra/): Follow the distances, parents and heap as Dijkstra crosses a street map in C++.
@@ -368,9 +407,11 @@ Step through data structure and algorithm solutions one line at a time.
 
 #### Disjoint set and union
 
+- [Number of Provinces](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-provinces/): Start a walk from each city not seen yet; every start is one province.
 - [Redundant Connection](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/redundant-connection/): Join edges one by one; the edge whose ends are already joined closes the cycle.
 - [Accounts Merge (emails as nodes)](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/accounts-merge-by-email/): Every email is a node, and a shared email links two accounts.
 - [Accounts Merge (account indexes as nodes)](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/accounts-merge-by-index/): Account numbers are the nodes, and a repeated email joins two of them.
+- [Connected Components in an Undirected Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/connected-components-in-an-undirected-graph/): Count how many separate walks are needed, or how many groups are left after all unions.
 - [Longest Consecutive Sequence](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-consecutive-sequence/): Only start counting at a number that has no left neighbour.
 
 ## Dynamic programming

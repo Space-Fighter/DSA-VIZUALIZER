@@ -1958,6 +1958,21 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "alien-dictionary",
+  "topic": "graphs",
+  "title": "Alien Dictionary",
+  "idea": "The first different letter of two neighbouring words gives one rule; the rules give the order.",
+  "tags": [
+   "LeetCode 269",
+   "Hard",
+   "Array",
+   "String",
+   "Depth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/alien-dictionary/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "bellman-ford-walkthrough",
   "topic": "graphs",
   "title": "Bellman-Ford",
@@ -1980,6 +1995,78 @@
   "date": "2026-10-14"
  },
  {
+  "slug": "clone-graph",
+  "topic": "graphs",
+  "title": "Clone Graph",
+  "idea": "Remember the copy of each node, so every node is copied once and loops do no harm.",
+  "tags": [
+   "LeetCode 133",
+   "Medium",
+   "Hash Table",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/clone-graph/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "connected-components-in-an-undirected-graph",
+  "topic": "graphs",
+  "title": "Connected Components in an Undirected Graph",
+  "idea": "Count how many separate walks are needed, or how many groups are left after all unions.",
+  "tags": [
+   "NeetCode",
+   "Depth-First Search",
+   "Union-Find"
+  ],
+  "link": "https://neetcode.io/problems/count-connected-components/question",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "course-schedule",
+  "topic": "graphs",
+  "title": "Course Schedule",
+  "idea": "All courses can be taken exactly when the graph of needs has no cycle.",
+  "tags": [
+   "LeetCode 207",
+   "Medium",
+   "Depth-First Search",
+   "Breadth-First Search",
+   "Graph Theory"
+  ],
+  "link": "https://leetcode.com/problems/course-schedule/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "course-schedule-ii",
+  "topic": "graphs",
+  "title": "Course Schedule II",
+  "idea": "Always take a course that needs nothing; the order in which you take them is the answer.",
+  "tags": [
+   "LeetCode 210",
+   "Medium",
+   "Depth-First Search",
+   "Breadth-First Search",
+   "Graph Theory"
+  ],
+  "link": "https://leetcode.com/problems/course-schedule-ii/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "detect-cycle-in-an-undirected-graph",
+  "topic": "graphs",
+  "title": "Detect Cycle in an Undirected Graph",
+  "idea": "Walk through the graph; a visited neighbour that is not where you came from closes a loop.",
+  "tags": [
+   "Medium",
+   "GeeksforGeeks",
+   "Breadth-First Search",
+   "Graph Theory"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "ecograph-dijkstra",
   "topic": "graphs",
   "title": "Dijkstra on a Small City",
@@ -1990,6 +2077,109 @@
   ],
   "link": "",
   "date": "2026-10-22"
+ },
+ {
+  "slug": "find-eventual-safe-states",
+  "topic": "graphs",
+  "title": "Find Eventual Safe States",
+  "idea": "A node is safe if no path from it can end up in a cycle.",
+  "tags": [
+   "LeetCode 802",
+   "Medium",
+   "Depth-First Search",
+   "Breadth-First Search",
+   "Graph Theory"
+  ],
+  "link": "https://leetcode.com/problems/find-eventual-safe-states/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "flood-fill",
+  "topic": "graphs",
+  "title": "Flood Fill",
+  "idea": "Colour a pixel, then do the same for every neighbour with the old colour.",
+  "tags": [
+   "LeetCode 733",
+   "Easy",
+   "Array",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/flood-fill/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "max-area-of-island",
+  "topic": "graphs",
+  "title": "Max Area of Island",
+  "idea": "Walk over each island, sink it as you go, and count its cells.",
+  "tags": [
+   "LeetCode 695",
+   "Medium",
+   "Array",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/max-area-of-island/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "number-of-distinct-islands",
+  "topic": "graphs",
+  "title": "Number of Distinct Islands",
+  "idea": "Write down the moves of the walk; equal shapes give equal strings.",
+  "tags": [
+   "GeeksforGeeks",
+   "Depth-First Search",
+   "Matrix"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/number-of-distinct-islands/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "number-of-enclaves",
+  "topic": "graphs",
+  "title": "Number of Enclaves",
+  "idea": "Mark all land that can reach the edge; count the land that is left.",
+  "tags": [
+   "LeetCode 1020",
+   "Medium",
+   "Array",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/number-of-enclaves/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "number-of-islands",
+  "topic": "graphs",
+  "title": "Number of Islands",
+  "idea": "Each time you find new land, walk over the whole island and count one.",
+  "tags": [
+   "LeetCode 200",
+   "Medium",
+   "Array",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/number-of-islands/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "number-of-provinces",
+  "topic": "graphs",
+  "title": "Number of Provinces",
+  "idea": "Start a walk from each city not seen yet; every start is one province.",
+  "tags": [
+   "LeetCode 547",
+   "Medium",
+   "Depth-First Search",
+   "Breadth-First Search",
+   "Union-Find"
+  ],
+  "link": "https://leetcode.com/problems/number-of-provinces/",
+  "date": "2026-12-29"
  },
  {
   "slug": "number-of-ways-to-arrive-at-destination-ways-array",
@@ -2018,6 +2208,36 @@
   ],
   "link": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
   "date": "2026-09-19"
+ },
+ {
+  "slug": "pacific-atlantic-water-flow",
+  "topic": "graphs",
+  "title": "Pacific Atlantic Water Flow",
+  "idea": "Walk uphill from each ocean; cells reached from both are the answer.",
+  "tags": [
+   "LeetCode 417",
+   "Medium",
+   "Array",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "surrounded-regions",
+  "topic": "graphs",
+  "title": "Surrounded Regions",
+  "idea": "Save the O cells that are connected to the edge, then turn all others into X.",
+  "tags": [
+   "LeetCode 130",
+   "Medium",
+   "Array",
+   "Depth-First Search",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/surrounded-regions/",
+  "date": "2026-12-29"
  },
  {
   "slug": "swim-in-rising-water",
