@@ -72,7 +72,7 @@ Before publishing, confirm the needed states shown match the calls the real recu
 - Concept tab: each state heading and each formula heading links back to its code, opening the toggles needed.
 - Step-through tab: the method name above the code links to its concept.
 
-Links keep the heading's own colour with an accent underline. Use plain hashes of letters, digits and hyphens (`#concept-u`, `#concept-u-dfs`, `#code-u-dfs`, `#steps-u-dfs`), handled on load and on `hashchange`, so they can be pasted into notes and the Back button works. On arrival, scroll to the place and outline it. Test every heading link before publishing.
+Links keep the heading's own colour with an accent underline. Use plain hashes of letters, digits and hyphens (`#concept-u`, `#concept-u-dfs`, `#code-u-dfs`, `#steps-u-dfs`), handled on load and on `hashchange`, so they can be pasted into notes and the Back button works. On arrival, scroll to the place and outline it for about 2 seconds, then let the outline fade away by itself. Test every heading link before publishing.
 
 Tab rules: use `role="tablist"`, `role="tab"` with `aria-selected`, and `role="tabpanel"`; route on the plain hash so each tab can be linked; switching tabs keeps the current example and step; arrow keys step only while the step-through tab is open. All four tabs must fit a 360px wide screen.
 
