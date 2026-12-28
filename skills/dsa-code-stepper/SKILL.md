@@ -62,6 +62,14 @@ What each tab holds:
 
 Before publishing, confirm the needed states shown match the calls the real recursion makes. If the problem also has a greedy or other non-DP solution, give it the same layout with "No DP state", its formula and a short proof.
 
+**Quick links between the three views of every solution.** Each solution has the same short key in all tabs, and links jump straight to that solution, not just to the tab:
+
+- above each code block in the Code tab: `Concept` and `Step through`;
+- beside each method's formula or heading in the Concept tab: `Full code` and `Step through`, plus a "Jump to:" row of all methods at the top of the tab;
+- under the code panel heading in the step-through tab: `Concept` and `Full code`.
+
+Use real links with plain hashes of letters, digits and hyphens (`#concept-dfs`, `#code-py-dfs`, `#steps-dfs`), handled on load and on `hashchange`, so they can be pasted into notes and the Back button works. On arrival, open the toggles needed, scroll to the solution and outline it briefly. Going back to the same method keeps its step. Test every link before publishing.
+
 Tab rules: use `role="tablist"`, `role="tab"` with `aria-selected`, and `role="tabpanel"`; route on the plain hash so each tab can be linked; switching tabs keeps the current example and step; arrow keys step only while the step-through tab is open. All four tabs must fit a 360px wide screen.
 
 ### Header and code panel
