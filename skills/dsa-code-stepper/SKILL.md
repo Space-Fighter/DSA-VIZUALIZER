@@ -21,6 +21,10 @@ Makes a single-page visualizer that runs the user's own solution one step at a t
 3. **Run the real code first.** Save each version in the scratchpad, run it on the examples (`python3`; `g++ -std=c++17` / `gcc -std=c11` only when C++/C is used), and keep the outputs. In multi-language mode every version must print the same result, and the page's simulation must reproduce it exactly. If outputs differ (e.g. map iteration order), fix the translation until they match.
 4. **New page by default.** If a visualizer for this problem already exists, create a NEW file path and a new artifact. Only republish an existing one when the user explicitly asks to change it.
 
+## Model page
+
+**Best Time to Buy and Sell Stock II is the model for every visualizer.** Before building or updating a page, read `dynamic-programming/best-time-to-buy-and-sell-stock-ii/index.html` in the `Space-Fighter/DSA-VIZUALIZER` repo (live at https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-ii/) and match it: the same tabs and order, grouping by state, toggle lists, headings as links, complexity tables, state and formula blocks, clickable state tables, colours, type and spacing. Reuse its CSS and helper code, and change only what the new problem needs. Leave out parts that make no sense for the problem (no state table when it is not DP). Do not add navigation rows, extra link lists or other features the user did not ask for. If the model page and a rule below disagree, follow the rule and tell the user.
+
 ## Page layout (keep consistent across all steppers)
 
 ### Tabs (every page)
@@ -62,13 +66,13 @@ What each tab holds:
 
 Before publishing, confirm the needed states shown match the calls the real recursion makes. If the problem also has a greedy or other non-DP solution, give it the same layout with "No DP state", its formula and a short proof.
 
-**Quick links between the three views of every solution.** Each solution has the same short key in all tabs, and links jump straight to that solution, not just to the tab:
+**Headings are the links between code and concept.** No separate link rows, no "Jump to" list, no links on pieces of code.
 
-- above each code block in the Code tab: `Concept` and `Step through`;
-- beside each method's formula or heading in the Concept tab: `Full code` and `Step through`, plus a "Jump to:" row of all methods at the top of the tab;
-- under the code panel heading in the step-through tab: `Concept` and `Full code`.
+- Code tab: each state heading and each method heading in the toggle list links to its exact place in the Concept tab. Clicking the heading text follows the link; clicking the triangle or the rest of the row opens the toggle.
+- Concept tab: each state heading and each formula heading links back to its code, opening the toggles needed.
+- Step-through tab: the method name above the code links to its concept.
 
-Use real links with plain hashes of letters, digits and hyphens (`#concept-dfs`, `#code-py-dfs`, `#steps-dfs`), handled on load and on `hashchange`, so they can be pasted into notes and the Back button works. On arrival, open the toggles needed, scroll to the solution and outline it briefly. Going back to the same method keeps its step. Test every link before publishing.
+Links keep the heading's own colour with an accent underline. Use plain hashes of letters, digits and hyphens (`#concept-u`, `#concept-u-dfs`, `#code-u-dfs`, `#steps-u-dfs`), handled on load and on `hashchange`, so they can be pasted into notes and the Back button works. On arrival, scroll to the place and outline it. Test every heading link before publishing.
 
 Tab rules: use `role="tablist"`, `role="tab"` with `aria-selected`, and `role="tabpanel"`; route on the plain hash so each tab can be linked; switching tabs keeps the current example and step; arrow keys step only while the step-through tab is open. All four tabs must fit a 360px wide screen.
 
