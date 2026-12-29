@@ -93,9 +93,11 @@ linked-list-cycle-ii
 find-the-duplicate-number
 reorder-list
 ---
+middle-of-the-linked-list
+reverse-linked-list
 palindrome-linked-list
+end all
 ---
-## More linked lists
 copy-list-with-random-pointer
 add-two-numbers
 remove-duplicates-from-sorted-list
@@ -140,9 +142,12 @@ binary-tree-maximum-path-sum
 ### BST
 validate-binary-search-tree
 search-in-a-binary-search-tree
-### Inorder traversal of a BST is sorted
+#### Inorder traversal of a BST is sorted
 kth-smallest-element-in-a-bst
+kth-largest-element-in-bst
 minimum-distance-between-bst-nodes
+end
+lowest-common-ancestor-of-a-binary-search-tree
 ### Serialize and deserialize
 serialize-and-deserialize-binary-tree
 # Binary trees and binary search trees
@@ -205,6 +210,7 @@ meeting-rooms-ii
 insert-interval
 merge-intervals
 non-overlapping-intervals
+minimum-interval-to-include-each-query
 # Backtracking
 ## Subsets
 subsets
@@ -227,6 +233,7 @@ clone-graph
 ### Undirected graph
 detect-cycle-in-an-undirected-graph
 ### Directed graph
+#### Topo sort
 course-schedule
 course-schedule-ii
 ## Topo sort
@@ -241,26 +248,34 @@ number-of-islands
 number-of-enclaves
 max-area-of-island
 connected-components-in-an-undirected-graph
+number-of-provinces
 flood-fill
 number-of-distinct-islands
-### From the edges to the inner part of the matrix
+#### From the edges to the inner part of the matrix
 pacific-atlantic-water-flow
 surrounded-regions
 ### BFS
+#### Matrix BFS
 shortest-path-in-binary-matrix
 rotting-oranges
+end
+rotting-oranges
 01-matrix
+map-of-highest-peak
 word-ladder
+word-ladder-ii
 ## Shortest path algorithms
 shortest-path-in-an-undirected-graph
 shortest-path-in-a-dag
 ---
+dijkstra-algorithm
 ecograph-dijkstra
 bellman-ford-walkthrough
 bellman-ford-cycle-detector
 floyd-warshall
 ---
 print-shortest-path
+shortest-path-in-weighted-undirected-graph
 shortest-path-in-binary-matrix
 path-with-minimum-effort
 cheapest-flights-within-k-stops
@@ -289,6 +304,28 @@ making-a-large-island
 number-of-islands-ii
 most-stones-removed-with-same-row-or-column
 # Dynamic programming
+## Problem table
+### 1. Fibonacci numbers
+climbing-stairs
+house-robber
+fibonacci-number
+maximum-alternating-subsequence-sum
+### 2. Zero / one knapsack
+partition-equal-subset-sum
+target-sum
+### 3. Unbounded knapsack
+coin-change
+coin-change-ii
+minimum-cost-for-tickets
+### 4. Longest common subsequence
+longest-common-subsequence
+longest-increasing-subsequence
+edit-distance
+distinct-subsequences
+### 5. Palindromes
+longest-palindromic-substring
+palindromic-substrings
+longest-palindromic-subsequence
 ## Fibonacci pattern
 climbing-stairs
 min-cost-climbing-stairs
@@ -320,6 +357,7 @@ count-square-submatrices-with-all-ones
 ## Stocks questions
 best-time-to-buy-and-sell-stock
 best-time-to-buy-and-sell-stock-ii
+---
 ## LeetCode contests
 ### 1D DP
 sum-of-subarray-extremum-ratios-iii

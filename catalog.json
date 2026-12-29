@@ -1593,6 +1593,19 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "kth-largest-element-in-bst",
+  "topic": "trees",
+  "title": "Kth Largest Element in BST",
+  "idea": "Walk right, node, left: that visits a search tree from large to small.",
+  "tags": [
+   "GeeksforGeeks",
+   "Tree",
+   "Depth-First Search"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/kth-largest-element-in-bst/1",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "kth-smallest-element-in-a-bst",
   "topic": "trees",
   "title": "Kth Smallest Element in a BST",
@@ -2110,6 +2123,20 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "dijkstra-algorithm",
+  "topic": "graphs",
+  "title": "Dijkstra Algorithm",
+  "idea": "Always finish the closest node that is not done yet; its distance can no longer get better.",
+  "tags": [
+   "Medium",
+   "GeeksforGeeks",
+   "Graph",
+   "Greedy"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "ecograph-dijkstra",
   "topic": "graphs",
   "title": "Dijkstra on a Small City",
@@ -2192,6 +2219,21 @@
    "Breadth-First Search"
   ],
   "link": "https://leetcode.com/problems/making-a-large-island/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "map-of-highest-peak",
+  "topic": "graphs",
+  "title": "Map of Highest Peak",
+  "idea": "The highest allowed height of a cell is its distance to the nearest water.",
+  "tags": [
+   "LeetCode 1765",
+   "Medium",
+   "Array",
+   "Breadth-First Search",
+   "Matrix"
+  ],
+  "link": "https://leetcode.com/problems/map-of-highest-peak/",
   "date": "2026-12-29"
  },
  {
@@ -2540,6 +2582,21 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "word-ladder-ii",
+  "topic": "graphs",
+  "title": "Word Ladder II",
+  "idea": "BFS remembers every parent on a shortest way; walking back through them gives all chains.",
+  "tags": [
+   "LeetCode 126",
+   "Hard",
+   "Hash Table",
+   "String",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/word-ladder-ii/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "accounts-merge-by-index",
   "topic": "union-find",
   "title": "Accounts Merge (account indexes as nodes)",
@@ -2636,6 +2693,21 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "coin-change-ii",
+  "topic": "dynamic-programming",
+  "title": "Coin Change II",
+  "idea": "Decide one coin at a time, so each combination is counted in only one order.",
+  "tags": [
+   "LeetCode 518",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Knapsack Problem"
+  ],
+  "link": "https://leetcode.com/problems/coin-change-ii/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "count-square-submatrices-with-all-ones",
   "topic": "dynamic-programming",
   "title": "Count Square Submatrices with All Ones",
@@ -2647,6 +2719,49 @@
   ],
   "link": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/",
   "date": "2026-12-24"
+ },
+ {
+  "slug": "distinct-subsequences",
+  "topic": "dynamic-programming",
+  "title": "Distinct Subsequences",
+  "idea": "If the letters fit, count both ways: use this letter of s, or leave it out.",
+  "tags": [
+   "LeetCode 115",
+   "Hard",
+   "String",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/distinct-subsequences/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "edit-distance",
+  "topic": "dynamic-programming",
+  "title": "Edit Distance",
+  "idea": "Equal letters cost nothing; otherwise try insert, delete and replace.",
+  "tags": [
+   "LeetCode 72",
+   "Medium",
+   "String",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/edit-distance/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "fibonacci-number",
+  "topic": "dynamic-programming",
+  "title": "Fibonacci Number",
+  "idea": "Each number is the sum of the two before it, so never work one out twice.",
+  "tags": [
+   "LeetCode 509",
+   "Easy",
+   "Math",
+   "Dynamic Programming",
+   "Recursion"
+  ],
+  "link": "https://leetcode.com/problems/fibonacci-number/",
+  "date": "2026-12-29"
  },
  {
   "slug": "frog-jump",
@@ -2717,6 +2832,65 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "longest-common-subsequence",
+  "topic": "dynamic-programming",
+  "title": "Longest Common Subsequence",
+  "idea": "Equal letters are taken together; if they differ, drop one from either text.",
+  "tags": [
+   "LeetCode 1143",
+   "Medium",
+   "String",
+   "Dynamic Programming",
+   "Longest Common Subsequence"
+  ],
+  "link": "https://leetcode.com/problems/longest-common-subsequence/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "longest-increasing-subsequence",
+  "topic": "dynamic-programming",
+  "title": "Longest Increasing Subsequence",
+  "idea": "For each number, find the longest rising chain that starts there.",
+  "tags": [
+   "LeetCode 300",
+   "Medium",
+   "Array",
+   "Binary Search",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/longest-increasing-subsequence/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "longest-palindromic-subsequence",
+  "topic": "dynamic-programming",
+  "title": "Longest Palindromic Subsequence",
+  "idea": "Equal ends are taken together; otherwise drop one end.",
+  "tags": [
+   "LeetCode 516",
+   "Medium",
+   "String",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/longest-palindromic-subsequence/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "longest-palindromic-substring",
+  "topic": "dynamic-programming",
+  "title": "Longest Palindromic Substring",
+  "idea": "Every palindrome has a middle, so grow outward from each possible one.",
+  "tags": [
+   "LeetCode 5",
+   "Medium",
+   "Two Pointers",
+   "String",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/longest-palindromic-substring/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "maximal-square",
   "topic": "dynamic-programming",
   "title": "Maximal Square",
@@ -2728,6 +2902,20 @@
   ],
   "link": "https://leetcode.com/problems/maximal-square/",
   "date": "2026-12-24"
+ },
+ {
+  "slug": "maximum-alternating-subsequence-sum",
+  "topic": "dynamic-programming",
+  "title": "Maximum Alternating Subsequence Sum",
+  "idea": "All that matters is whether the next picked number is added or subtracted.",
+  "tags": [
+   "LeetCode 1911",
+   "Medium",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/maximum-alternating-subsequence-sum/",
+  "date": "2026-12-29"
  },
  {
   "slug": "min-cost-climbing-stairs",
@@ -2757,6 +2945,20 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "minimum-cost-for-tickets",
+  "topic": "dynamic-programming",
+  "title": "Minimum Cost For Tickets",
+  "idea": "On each travel day try the three passes and jump to the first day they do not cover.",
+  "tags": [
+   "LeetCode 983",
+   "Medium",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/minimum-cost-for-tickets/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "minimum-falling-path-sum",
   "topic": "dynamic-programming",
   "title": "Minimum Falling Path Sum",
@@ -2769,6 +2971,21 @@
    "Matrix"
   ],
   "link": "https://leetcode.com/problems/minimum-falling-path-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "palindromic-substrings",
+  "topic": "dynamic-programming",
+  "title": "Palindromic Substrings",
+  "idea": "Grow outward from every middle and count each successful step.",
+  "tags": [
+   "LeetCode 647",
+   "Medium",
+   "Two Pointers",
+   "String",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/palindromic-substrings/",
   "date": "2026-12-29"
  },
  {
@@ -3001,6 +3218,21 @@
    "Greedy"
   ],
   "link": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "minimum-interval-to-include-each-query",
+  "topic": "greedy",
+  "title": "Minimum Interval to Include Each Query",
+  "idea": "Answer the queries from small to large and keep the open intervals in a heap, shortest on top.",
+  "tags": [
+   "LeetCode 1851",
+   "Hard",
+   "Array",
+   "Binary Search",
+   "Sweep Line"
+  ],
+  "link": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
   "date": "2026-12-29"
  },
  {

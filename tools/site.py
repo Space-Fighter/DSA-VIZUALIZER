@@ -121,19 +121,20 @@ def many(a):
 
 def layout():
     """The home page groups, in the order of the notes: tools/notes.txt.
-    # page   ## group   ### group inside it   --- a gap   and one slug per line."""
+    # page   ## toggle   ### toggle inside it   #### one more level   --- a gap   and one slug per line.
+    end closes the innermost toggle, end all goes back to the page."""
     items = {x["slug"]: x for x in load()}
     pages, used = [], set()
+    marks = {"## ": "h3", "### ": "h4", "#### ": "h5"}
     for ln in (ROOT / "tools" / "notes.txt").read_text("utf8").splitlines():
         ln = ln.strip()
-        if ln.startswith("# "):
+        head = ln.split(" ")[0] + " "
+        if head == "# ":
             pages.append((ln[2:], []))
-        elif ln.startswith("## "):
-            pages[-1][1].append(("h3", ln[3:]))
-        elif ln.startswith("### "):
-            pages[-1][1].append(("h4", ln[4:]))
-        elif ln == "---":
-            pages[-1][1].append(("gap", ""))
+        elif head in marks:
+            pages[-1][1].append((marks[head], ln[len(head):]))
+        elif ln in ("---", "end", "end all"):
+            pages[-1][1].append(({"---": "gap"}.get(ln, ln), ""))
         elif ln in items:
             pages[-1][1].append(("item", items[ln]))
             used.add(ln)
@@ -145,25 +146,8 @@ def layout():
             if xs:
                 pages[-1][1].append(("h3", name))
                 pages[-1][1].extend(("item", x) for x in xs)
-    out = []
-    for name, rows in pages:  # drop headings and gaps with nothing under them
-        keep = []
-        for i, (kind, val) in enumerate(rows):
-            if kind in ("h3", "h4"):
-                stop = ("h3",) if kind == "h3" else ("h3", "h4")
-                j = i + 1
-                while j < len(rows) and rows[j][0] not in stop and rows[j][0] != "item":
-                    j += 1
-                if j == len(rows) or rows[j][0] != "item":
-                    continue
-            if kind == "gap" and (not keep or keep[-1][0] != "item"):
-                continue
-            keep.append((kind, val))
-        while keep and keep[-1][0] == "gap":
-            keep.pop()
-        if any(k == "item" for k, _ in keep):
-            out.append((re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"), name, keep))
-    return out
+    return [(re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-"), name, rows)
+            for name, rows in pages if any(k == "item" for k, _ in rows)]
 
 
 def build():
@@ -180,11 +164,18 @@ def build():
 
     def toggle(rows, path, key, depth):
         """Rows to nested toggles. A gap in the notes stays a gap here."""
-        h, n, i, lst = [], 0, 0, []
+        h, n, i, lst, gap = [], 0, 0, [], False
+
+        def add(text):
+            nonlocal gap
+            if gap and h:
+                h.append('<div class="gap"></div>')
+            gap = False
+            h.append(text)
 
         def flush():
             if lst:
-                h.append("<ul>" + "".join(lst) + "</ul>")
+                add("<ul>" + "".join(lst) + "</ul>")
                 lst.clear()
         while i < len(rows):
             kind, x = rows[i]
@@ -194,22 +185,31 @@ def build():
                 n += 1
             elif kind == "gap":
                 flush()
-                h.append('<div class="gap"></div>')
-            else:
+                gap = True
+            elif kind[0] == "h":
                 flush()
-                stop = ("h3",) if kind == "h3" else ("h3", "h4")
-                j = i
-                while j < len(rows) and rows[j][0] not in stop:
+                j, open_ = i, 1
+                while j < len(rows):
+                    k2 = rows[j][0]
+                    if k2 == "end all" or k2[0] == "h" and k2 <= kind:
+                        break
+                    if k2[0] == "h":
+                        open_ += 1
+                    if k2 == "end":
+                        open_ -= 1
+                        if not open_:
+                            break
                     j += 1
-                sub, after = rows[i:j], []
+                sub, late = rows[i:j], False
                 while sub and sub[-1][0] == "gap":  # a gap before the next heading belongs outside
-                    after = [sub.pop()]
+                    sub.pop()
+                    late = True
                 kk = key + "/" + re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")
                 inner, m = toggle(sub, [*path, x], kk, depth + 1)
-                n += m
-                h.append(f'<details class="tg" data-k="{e(kk)}"><summary><h{depth}>{e(x)}</h{depth}><small>{m}</small></summary><div class="in">{inner}</div></details>')
-                if after:
-                    h.append('<div class="gap"></div>')
+                if m:
+                    n += m
+                    add(f'<details class="tg" data-k="{e(kk)}"><summary><h{depth}>{e(x)}</h{depth}><small>{m}</small></summary><div class="in">{inner}</div></details>')
+                gap = gap or late
                 i = j
         flush()
         return "".join(h), n
@@ -233,11 +233,11 @@ def build():
     for k, name, rows in pages:
         md += [f"## {name}", ""]
         for kind, x in rows:
-            if kind in ("h3", "h4"):
-                md += ["", ("### " if kind == "h3" else "#### ") + x, ""]
+            if kind[0] == "h":
+                md += ["", "#" * int(kind[1]) + " " + x, ""]
             elif kind == "gap":
                 md += ["", "<br>", ""]
-            else:
+            elif kind == "item":
                 md.append(f'- [{x["title"]}]({SITE}{x["topic"]}/{x["slug"]}/): {x["idea"]}')
         md.append("")
     md += ["## Adding one", "", "```", "python3 tools/site.py add page.html --topic graphs --slug my-problem \\",

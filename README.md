@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-215 visualizers, grouped like my notes and searchable by problem, topic or technique.
+231 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -149,11 +149,11 @@ Step through data structure and algorithm solutions one line at a time.
 
 <br>
 
+- [Middle of the Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/middle-of-the-linked-list/): One pointer goes twice as fast; when it ends, the other is in the middle.
+- [Reverse Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/reverse-linked-list/): Turn each arrow around, keeping hold of the rest of the list.
 - [Palindrome Linked List](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/palindrome-linked-list/): Reverse the second half and compare it with the first.
 
 <br>
-
-### More linked lists
 
 - [Copy List with Random Pointer](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/copy-list-with-random-pointer/): Copy the nodes first, remember which copy belongs to which node, then set the random arrows.
 - [Add Two Numbers](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/add-two-numbers/): Add digit by digit from the front and carry the 1, as on paper.
@@ -230,10 +230,12 @@ Step through data structure and algorithm solutions one line at a time.
 - [Validate Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/validate-binary-search-tree/): Every node must lie between two limits that get tighter on the way down.
 - [Search in a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/search-in-a-binary-search-tree/): Compare once at each node and go to the only side that can hold the value.
 
-#### Inorder traversal of a BST is sorted
+##### Inorder traversal of a BST is sorted
 
 - [Kth Smallest Element in a BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/kth-smallest-element-in-a-bst/): Inorder visits a search tree in sorted order, so stop at the k-th node.
+- [Kth Largest Element in BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/kth-largest-element-in-bst/): Walk right, node, left: that visits a search tree from large to small.
 - [Minimum Distance Between BST Nodes](https://space-fighter.github.io/DSA-VIZUALIZER/trees/minimum-distance-between-bst-nodes/): Write the values in sorted order; the closest two are neighbours.
+- [Lowest Common Ancestor of a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/lowest-common-ancestor-of-a-binary-search-tree/): Walk down until the two targets fall on different sides.
 
 #### Serialize and deserialize
 
@@ -322,6 +324,7 @@ Step through data structure and algorithm solutions one line at a time.
 - [Insert Interval](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/insert-interval/): Each interval is before the new one, after it, or gets swallowed by it.
 - [Merge Intervals](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/merge-intervals/): Sort by start; each interval either extends the last one or starts a new one.
 - [Non-overlapping Intervals](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/non-overlapping-intervals/): When two intervals overlap, remove the one that ends later.
+- [Minimum Interval to Include Each Query](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/minimum-interval-to-include-each-query/): Answer the queries from small to large and keep the open intervals in a heap, shortest on top.
 
 ## Backtracking
 
@@ -359,6 +362,8 @@ Step through data structure and algorithm solutions one line at a time.
 
 #### Directed graph
 
+##### Topo sort
+
 - [Course Schedule](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/course-schedule/): All courses can be taken exactly when the graph of needs has no cycle.
 - [Course Schedule II](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/course-schedule-ii/): Always take a course that needs nothing; the order in which you take them is the answer.
 
@@ -378,20 +383,26 @@ Step through data structure and algorithm solutions one line at a time.
 - [Number of Enclaves](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-enclaves/): Mark all land that can reach the edge; count the land that is left.
 - [Max Area of Island](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/max-area-of-island/): Walk over each island, sink it as you go, and count its cells.
 - [Connected Components in an Undirected Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/connected-components-in-an-undirected-graph/): Count how many separate walks are needed, or how many groups are left after all unions.
+- [Number of Provinces](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-provinces/): Start a walk from each city not seen yet; every start is one province.
 - [Flood Fill](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/flood-fill/): Colour a pixel, then do the same for every neighbour with the old colour.
 - [Number of Distinct Islands](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-distinct-islands/): Write down the moves of the walk; equal shapes give equal strings.
 
-#### From the edges to the inner part of the matrix
+##### From the edges to the inner part of the matrix
 
 - [Pacific Atlantic Water Flow](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/pacific-atlantic-water-flow/): Walk uphill from each ocean; cells reached from both are the answer.
 - [Surrounded Regions](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/surrounded-regions/): Save the O cells that are connected to the edge, then turn all others into X.
 
 #### BFS
 
+##### Matrix BFS
+
 - [Shortest Path in Binary Matrix](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/shortest-path-in-binary-matrix/): Every step costs the same, so breadth-first search reaches the goal by the shortest way.
 - [Rotting Oranges](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/rotting-oranges/): Start from all rotten oranges at once; each BFS level is one minute.
+- [Rotting Oranges](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/rotting-oranges/): Start from all rotten oranges at once; each BFS level is one minute.
 - [01 Matrix](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/01-matrix/): Start from all zeros at once and let the distance grow outward.
+- [Map of Highest Peak](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/map-of-highest-peak/): The highest allowed height of a cell is its distance to the nearest water.
 - [Word Ladder](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/word-ladder/): Words are nodes, one changed letter is an edge, and BFS finds the shortest way.
+- [Word Ladder II](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/word-ladder-ii/): BFS remembers every parent on a shortest way; walking back through them gives all chains.
 
 ### Shortest path algorithms
 
@@ -400,6 +411,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 <br>
 
+- [Dijkstra Algorithm](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/dijkstra-algorithm/): Always finish the closest node that is not done yet; its distance can no longer get better.
 - [Dijkstra on a Small City](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/ecograph-dijkstra/): Follow the distances, parents and heap as Dijkstra crosses a street map in C++.
 - [Bellman-Ford](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/bellman-ford-walkthrough/): Relax every edge again and again until the distances settle.
 - [Bellman-Ford: Negative Cycles](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/bellman-ford-cycle-detector/): If one extra pass still improves a distance, there is a negative cycle.
@@ -449,6 +461,39 @@ Step through data structure and algorithm solutions one line at a time.
 
 ## Dynamic programming
 
+### Problem table
+
+#### 1. Fibonacci numbers
+
+- [Climbing Stairs](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/climbing-stairs/): The ways from a step are the ways from the next step plus the ways from the one after.
+- [House Robber](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/house-robber/): For each house: skip it, or take it and skip its neighbour.
+- [Fibonacci Number](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/fibonacci-number/): Each number is the sum of the two before it, so never work one out twice.
+- [Maximum Alternating Subsequence Sum](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/maximum-alternating-subsequence-sum/): All that matters is whether the next picked number is added or subtracted.
+
+#### 2. Zero / one knapsack
+
+- [Partition Equal Subset Sum](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/partition-equal-subset-sum/): Both halves must have half of the total, so look for one subset with that sum.
+- [Target Sum](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/target-sum/): Every number gets a plus or a minus; count the ways that end at the target.
+
+#### 3. Unbounded knapsack
+
+- [Coin Change](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/coin-change/): Use the current coin again, or move on to the next one.
+- [Coin Change II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/coin-change-ii/): Decide one coin at a time, so each combination is counted in only one order.
+- [Minimum Cost For Tickets](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/minimum-cost-for-tickets/): On each travel day try the three passes and jump to the first day they do not cover.
+
+#### 4. Longest common subsequence
+
+- [Longest Common Subsequence](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/longest-common-subsequence/): Equal letters are taken together; if they differ, drop one from either text.
+- [Longest Increasing Subsequence](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/longest-increasing-subsequence/): For each number, find the longest rising chain that starts there.
+- [Edit Distance](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/edit-distance/): Equal letters cost nothing; otherwise try insert, delete and replace.
+- [Distinct Subsequences](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/distinct-subsequences/): If the letters fit, count both ways: use this letter of s, or leave it out.
+
+#### 5. Palindromes
+
+- [Longest Palindromic Substring](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/longest-palindromic-substring/): Every palindrome has a middle, so grow outward from each possible one.
+- [Palindromic Substrings](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/palindromic-substrings/): Grow outward from every middle and count each successful step.
+- [Longest Palindromic Subsequence](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/longest-palindromic-subsequence/): Equal ends are taken together; otherwise drop one end.
+
 ### Fibonacci pattern
 
 - [Climbing Stairs](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/climbing-stairs/): The ways from a step are the ways from the next step plus the ways from the one after.
@@ -495,6 +540,8 @@ Step through data structure and algorithm solutions one line at a time.
 
 - [Best Time to Buy and Sell Stock](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/best-time-to-buy-and-sell-stock/): Hold the cheapest day so far, and try to sell on every later day.
 - [Best Time to Buy and Sell Stock II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-ii/): Eight solutions compared, from recursion with memo down to a one-pass greedy.
+
+<br>
 
 ### LeetCode contests
 
