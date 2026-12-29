@@ -85,6 +85,11 @@ Nested toggle lists, like Notion:
 
 Simple words, short sentences, one idea per panel. Each panel heading states its point ("Loops run from the last day to the first"), not a topic name. In this order, using what applies:
 
+- **First, the user's own note.** If their Notion page has a concept note for this problem, it goes at the very top in a box titled `From my notes`, in their words. Correct only real errors, and only sum up text that was copied from other sites.
+- **Then the definition,** always. Say what every special word in the title and the question means (diameter, height, balanced, subsequence, topological order), what is counted (nodes or edges), and what is allowed. Draw it, with one example that fits and one that is a trap or does not fit.
+
+After these two:
+
 1. **The key idea,** drawn with an example from the question and its real numbers.
 2. **The choices** at each step, as a small picture.
 3. **What makes the approaches differ,** side by side. Say why the simple or brute-force way is too slow, using the question's own limits. If the user pasted a slow or wrong attempt, explain what was wrong with it.
@@ -294,9 +299,12 @@ Copy this for each page. `[x]` is done and seen, `[N/A: reason]` does not apply,
 
 ### D. Concept view
 
-A concept with one or two short panels has failed this part. The reader must be able to understand the problem from this view alone, without the code.
+A concept with one or two short panels, or without a definition, has failed this part. Every panel is short and to the point, but nothing is left out. The reader must be able to understand the problem from this view alone, without the code.
 
+- [ ] Looked in the user's Notion notes for a concept note, and put it in the `From my notes` box at the very top (6)
+- [ ] The first panel **defines** every special word of the problem, with a drawing and a trap or counterexample (6)
 - [ ] The key idea, **drawn**, with real numbers from an example (6.1)
+- [ ] Special cases are covered: empty, one element, equal values, the trap from the question
 - [ ] The choices at each step, as a picture (6.2)
 - [ ] The simple or brute-force way, and why it is too slow, worked out with this problem's own limits (6.3)
 - [ ] One full example from start to finish, with a picture for each important stage
