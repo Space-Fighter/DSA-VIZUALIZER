@@ -1037,10 +1037,13 @@
   "slug": "design-circular-queue",
   "topic": "stacks-queues",
   "title": "Design Circular Queue",
-  "idea": "An array whose front and rear wrap around with modulo.",
+  "idea": "After the last place comes the first one again, so freed places are used anew.",
   "tags": [
-   "ring buffer",
-   "LeetCode 622"
+   "LeetCode 622",
+   "Medium",
+   "Array",
+   "Linked List",
+   "Design"
   ],
   "link": "https://leetcode.com/problems/design-circular-queue/",
   "date": "2026-09-18"
@@ -1064,10 +1067,13 @@
   "slug": "implement-queue-using-stacks",
   "topic": "stacks-queues",
   "title": "Implement Queue using Stacks",
-  "idea": "Pouring one stack into another reverses it, so the oldest value lands on top.",
+  "idea": "Pouring one stack into another turns the order around.",
   "tags": [
-   "amortized",
-   "LeetCode 232"
+   "LeetCode 232",
+   "Easy",
+   "Stack",
+   "Design",
+   "Queue"
   ],
   "link": "https://leetcode.com/problems/implement-queue-using-stacks/",
   "date": "2026-09-17"
@@ -2030,9 +2036,11 @@
   "title": "Bellman-Ford",
   "idea": "Relax every edge again and again until the distances settle.",
   "tags": [
-   "shortest path"
+   "GeeksforGeeks",
+   "Dynamic Programming",
+   "Shortest Path"
   ],
-  "link": "",
+  "link": "https://www.geeksforgeeks.org/dsa/bellman-ford-algorithm-dp-23/",
   "date": "2026-10-15"
  },
  {
@@ -2041,9 +2049,11 @@
   "title": "Bellman-Ford: Negative Cycles",
   "idea": "If one extra pass still improves a distance, there is a negative cycle.",
   "tags": [
-   "cycle detection"
+   "GeeksforGeeks",
+   "Shortest Path",
+   "Graph Theory"
   ],
-  "link": "",
+  "link": "https://www.geeksforgeeks.org/dsa/bellman-ford-algorithm-dp-23/",
   "date": "2026-10-14"
  },
  {
@@ -2426,12 +2436,13 @@
   "slug": "number-of-ways-to-arrive-at-destination-ways-array",
   "topic": "graphs",
   "title": "Number of Ways to Arrive at Destination (the ways[] fix)",
-  "idea": "Tight edges form an ordered graph, so counts can be added as Dijkstra runs.",
+  "idea": "Dijkstra plus a counter at every node: a shorter way replaces it, an equal way adds to it.",
   "tags": [
-   "dijkstra",
-   "shortest path",
-   "counting",
-   "LeetCode 1976"
+   "LeetCode 1976",
+   "Medium",
+   "Dynamic Programming",
+   "Graph Theory",
+   "Topological Sort"
   ],
   "link": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
   "date": "2026-09-19"
@@ -2440,12 +2451,13 @@
   "slug": "number-of-ways-to-arrive-at-destination-lost-paths",
   "topic": "graphs",
   "title": "Number of Ways to Arrive at Destination (why paths get lost)",
-  "idea": "See the moment a tie makes the simple version drop a shortest path.",
+  "idea": "Counting only at the goal misses every fork that closes before it.",
   "tags": [
-   "dijkstra",
-   "shortest path",
-   "counting",
-   "LeetCode 1976"
+   "LeetCode 1976",
+   "Medium",
+   "Dynamic Programming",
+   "Graph Theory",
+   "Topological Sort"
   ],
   "link": "https://leetcode.com/problems/number-of-ways-to-arrive-at-destination/",
   "date": "2026-09-19"
@@ -2569,10 +2581,13 @@
   "slug": "swim-in-rising-water",
   "topic": "graphs",
   "title": "Swim in Rising Water",
-  "idea": "Cells open as the water climbs; find the earliest time a path exists.",
+  "idea": "Dijkstra, where a way costs its highest cell instead of the sum.",
   "tags": [
-   "grid",
-   "LeetCode 778"
+   "LeetCode 778",
+   "Hard",
+   "Array",
+   "Binary Search",
+   "Depth-First Search"
   ],
   "link": "https://leetcode.com/problems/swim-in-rising-water/",
   "date": "2026-10-16"
@@ -2611,11 +2626,13 @@
   "slug": "accounts-merge-by-index",
   "topic": "union-find",
   "title": "Accounts Merge (account indexes as nodes)",
-  "idea": "Account numbers are the nodes, and a repeated email joins two of them.",
+  "idea": "Remember which account an email came from; meeting it again joins the two accounts.",
   "tags": [
-   "union by size",
-   "dictionary",
-   "LeetCode 721"
+   "LeetCode 721",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "String"
   ],
   "link": "https://leetcode.com/problems/accounts-merge/",
   "date": "2026-10-28"
@@ -2624,10 +2641,13 @@
   "slug": "accounts-merge-by-email",
   "topic": "union-find",
   "title": "Accounts Merge (emails as nodes)",
-  "idea": "Every email is a node, and a shared email links two accounts.",
+  "idea": "Join every email of an account to its first one; a shared email then links two accounts.",
   "tags": [
-   "union by size",
-   "LeetCode 721"
+   "LeetCode 721",
+   "Medium",
+   "Array",
+   "Hash Table",
+   "String"
   ],
   "link": "https://leetcode.com/problems/accounts-merge/",
   "date": "2026-10-27"
@@ -2636,10 +2656,13 @@
   "slug": "redundant-connection",
   "topic": "union-find",
   "title": "Redundant Connection",
-  "idea": "Join edges one by one; the edge whose ends are already joined closes the cycle.",
+  "idea": "The first edge whose two ends are already connected closes the cycle.",
   "tags": [
-   "cycle detection",
-   "LeetCode 684"
+   "LeetCode 684",
+   "Medium",
+   "Depth-First Search",
+   "Breadth-First Search",
+   "Union-Find"
   ],
   "link": "https://leetcode.com/problems/redundant-connection/",
   "date": "2026-10-25"

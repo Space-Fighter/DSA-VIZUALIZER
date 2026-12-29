@@ -423,7 +423,7 @@ Step through data structure and algorithm solutions one line at a time.
 - [Shortest Path in Binary Matrix](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/shortest-path-in-binary-matrix/): Every step costs the same, so breadth-first search reaches the goal by the shortest way.
 - [Path With Minimum Effort](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/path-with-minimum-effort/): Dijkstra, where a path costs its biggest single step instead of the sum.
 - [Cheapest Flights Within K Stops](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/cheapest-flights-within-k-stops/): k stops means at most k + 1 flights, so improve all prices exactly k + 1 times.
-- [Swim in Rising Water](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/swim-in-rising-water/): Cells open as the water climbs; find the earliest time a path exists.
+- [Swim in Rising Water](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/swim-in-rising-water/): Dijkstra, where a way costs its highest cell instead of the sum.
 
 <br>
 
@@ -431,8 +431,8 @@ Step through data structure and algorithm solutions one line at a time.
 
 <br>
 
-- [Number of Ways to Arrive at Destination (the ways[] fix)](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-ways-to-arrive-at-destination-ways-array/): Tight edges form an ordered graph, so counts can be added as Dijkstra runs.
-- [Number of Ways to Arrive at Destination (why paths get lost)](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-ways-to-arrive-at-destination-lost-paths/): See the moment a tie makes the simple version drop a shortest path.
+- [Number of Ways to Arrive at Destination (the ways[] fix)](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-ways-to-arrive-at-destination-ways-array/): Dijkstra plus a counter at every node: a shorter way replaces it, an equal way adds to it.
+- [Number of Ways to Arrive at Destination (why paths get lost)](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-ways-to-arrive-at-destination-lost-paths/): Counting only at the goal misses every fork that closes before it.
 - [Network Delay Time](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/network-delay-time/): Find the shortest time to every node; the slowest one decides.
 
 <br>
@@ -449,9 +449,9 @@ Step through data structure and algorithm solutions one line at a time.
 #### Disjoint set and union
 
 - [Number of Provinces](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-provinces/): Start a walk from each city not seen yet; every start is one province.
-- [Redundant Connection](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/redundant-connection/): Join edges one by one; the edge whose ends are already joined closes the cycle.
-- [Accounts Merge (emails as nodes)](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/accounts-merge-by-email/): Every email is a node, and a shared email links two accounts.
-- [Accounts Merge (account indexes as nodes)](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/accounts-merge-by-index/): Account numbers are the nodes, and a repeated email joins two of them.
+- [Redundant Connection](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/redundant-connection/): The first edge whose two ends are already connected closes the cycle.
+- [Accounts Merge (emails as nodes)](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/accounts-merge-by-email/): Join every email of an account to its first one; a shared email then links two accounts.
+- [Accounts Merge (account indexes as nodes)](https://space-fighter.github.io/DSA-VIZUALIZER/union-find/accounts-merge-by-index/): Remember which account an email came from; meeting it again joins the two accounts.
 - [Connected Components in an Undirected Graph](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/connected-components-in-an-undirected-graph/): Count how many separate walks are needed, or how many groups are left after all unions.
 - [Longest Consecutive Sequence](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-consecutive-sequence/): Only start counting at a number that has no left neighbour.
 - [Number of Operations to Make Network Connected](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/number-of-operations-to-make-network-connected/): Count the groups and the cables that are not needed; joining g groups takes g - 1 cables.
@@ -565,8 +565,8 @@ Step through data structure and algorithm solutions one line at a time.
 
 ### Stacks and queues
 
-- [Design Circular Queue](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/design-circular-queue/): An array whose front and rear wrap around with modulo.
-- [Implement Queue using Stacks](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/implement-queue-using-stacks/): Pouring one stack into another reverses it, so the oldest value lands on top.
+- [Design Circular Queue](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/design-circular-queue/): After the last place comes the first one again, so freed places are used anew.
+- [Implement Queue using Stacks](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/implement-queue-using-stacks/): Pouring one stack into another turns the order around.
 
 ### Recursion
 
