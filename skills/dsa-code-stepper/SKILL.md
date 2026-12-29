@@ -7,6 +7,17 @@ description: "Build, or change, fix, correct or update, an interactive step-thro
 
 Makes a single-page visualizer that teaches one problem: the question, every solution, the idea behind each, and the user's own code running one step at a time with every data structure drawn.
 
+## Follow every step
+
+This skill is a set of orders, not suggestions. Every page goes through the checklist in section 17.
+
+- Before starting, copy the whole checklist into your task list or working notes, once **for each page**.
+- Tick a box only after doing the step and seeing the proof with your own eyes: a command's output, a screenshot, a live link. Never tick from memory or because a template "should" cover it.
+- A step that does not apply gets `N/A` and the reason. An empty box is a missed step.
+- **Do not publish while a box in parts A to F is empty.** Fix it first.
+- Many pages at once is no reason to do less. Each page gets the full checklist. If time or tokens run out, stop after a finished page and say which pages are left. Never make the remaining pages thinner.
+- If a step cannot be done, say so in the same turn. Never call the work finished with a gap the user has not been told about.
+
 ## 1. The standard
 
 **Best Time to Buy and Sell Stock II is the standard for every page**, new or corrected.
@@ -245,3 +256,104 @@ Both copies must have the same text. If they differ, keep every rule the user as
 ## 16. Reply
 
 Short. Give the artifact and website links, or say why one was not updated. Say what the page shows and anything left out or not found. Mention a bug only if one was found in the user's code.
+
+End with one line on the checklist, such as `Checklist: 60 done, 9 N/A, 0 open`, and name every open or N/A step that the user would care about. Count the real boxes. For several pages, give one line for each, or a table.
+
+## 17. Checklist
+
+Copy this for each page. `[x]` is done and seen, `[N/A: reason]` does not apply, `[ ]` is open. The number in brackets is the section with the details.
+
+### A. Before building
+
+- [ ] Read this whole file in this session, not from memory
+- [ ] Opened the standard page, Stock II, and compared against it (1)
+- [ ] Looked in the catalog and the artifact list: new page, or update at the same link (2)
+- [ ] Took the user's exact code, with **every** version in their notes or message (2)
+- [ ] Ran all versions on the examples, edge cases and at least 50 random inputs, and all agree (2)
+- [ ] Noted every real bug in the user's code, to tell them (2)
+- [ ] Got number, exact name, difficulty, tags, contest and link from a source, none guessed (4)
+
+### B. Question view
+
+- [ ] Page opens on Question, and the buttons are in the order Question, Code, Concept, steps (3)
+- [ ] Heading is the number and exact name, linked to the original in a new tab (4)
+- [ ] Chips for difficulty and all tags, and for contest, position and points if known (4)
+- [ ] Every rule of the problem is there, nothing shortened (4)
+- [ ] Every example has a drawing, Input, Output and Explanation (4)
+- [ ] All constraints in exact notation (4)
+- [ ] Hidden odd sentences left out and reported (4)
+- [ ] Website copy is in our own words (4)
+
+### C. Code view
+
+- [ ] Nested toggles: language, state group if there is one, method, code (5)
+- [ ] Every solution is shown in full, with a Copy button and no line numbers (5)
+- [ ] Time and Space table with reasons under **every** code block (5)
+- [ ] Grouped by state, the same way everywhere, with no "Yours", "Mine" or "Striver's" (3)
+- [ ] Only the languages the user gave or asked for (2, 9)
+
+### D. Concept view
+
+A concept with one or two short panels has failed this part. The reader must be able to understand the problem from this view alone, without the code.
+
+- [ ] The key idea, **drawn**, with real numbers from an example (6.1)
+- [ ] The choices at each step, as a picture (6.2)
+- [ ] The simple or brute-force way, and why it is too slow, worked out with this problem's own limits (6.3)
+- [ ] One full example from start to finish, with a picture for each important stage
+- [ ] Why the method is **correct**, as a short proof and not only a description
+- [ ] How one gets to the idea from the simple way
+- [ ] Why the time and space are what they are (6)
+- [ ] Any choice that looks needed but is not, with a proof (6.5)
+- [ ] Why the loop runs in its direction, with a picture (6.7)
+- [ ] Every method has its own explanation
+- [ ] Comparison table, if there is more than one method (6.8)
+- [ ] Easy ways to slip: real mistakes for this problem and this code (6.9)
+- [ ] Every sentence was checked against the code, and every number was worked out again
+
+DP and memo problems also need:
+
+- [ ] A panel for each state, with the variables, their values and what is stored (6.4)
+- [ ] Clickable state table with both axes named, one box picked at the start, and the needed boxes outlined (6)
+- [ ] States are written in the same order as in the code: `(i, j)` everywhere (6)
+- [ ] Number of states at the largest input (6)
+- [ ] DP formula with one commented choice per line, the base case and the answer (6)
+- [ ] What each state needs, one line per state read (6)
+- [ ] Formula, code, steps and drawings all agree (6)
+
+### E. Step view
+
+- [ ] Every method can be stepped through, with its line highlighted (7)
+- [ ] State and formula, or idea and formula, beside the code (7)
+- [ ] Every structure the code uses is drawn: array, map, stack, queue, heap, tree, graph, table (7)
+- [ ] Recursion has a call stack and a call tree (7)
+- [ ] Rows and columns are named by their state, never with a bare number (7)
+- [ ] Every drawing has a caption that explains its colours (7)
+- [ ] Restart, Previous, Next, a jump button, a progress bar and the arrow keys all work (7)
+- [ ] Notes are plain sentences with the real values (7)
+- [ ] Own input works, and a wrong input shows an error in the page (7)
+
+### F. Links, look and checks
+
+- [ ] Headings link code to concept and back, and the outline fades (8)
+- [ ] No link shows as raw text and no link is broken (8)
+- [ ] The simulation matches the real code on all test inputs, for every method (12)
+- [ ] The outputs in the question match the real outputs (12)
+- [ ] The shown code is identical to the code that was run, and every step points at exactly one real line (12)
+- [ ] Needed states match the calls the real recursion makes (12)
+- [ ] Colours, fonts and sizes come from the standard, and the theme button works and is remembered (10)
+- [ ] Text is short and plain, with real numbers and no filler (11)
+- [ ] No script errors, and no sideways scroll at 360px in any view (12)
+- [ ] **Looked at** a screenshot of each view, in dark and in light (12)
+- [ ] Every drawing in the Concept view was looked at: nothing black, empty, cut off or overlapping (12)
+- [ ] Compared side by side with Stock II: the same depth, not only the same layout (1)
+
+### G. Publishing
+
+- [ ] Artifact updated at its **same** link, or created if there was none (13)
+- [ ] Website page updated in the same turn (13)
+- [ ] `tools/notes.txt` lists the problem in the same toggle, order and gap group as the user's notes (13)
+- [ ] `site.py check` passes (13)
+- [ ] Commit in the user's name only, with no co-author or attribution (13)
+- [ ] Opened the live page and saw the change (13)
+- [ ] Skill changed? Then both copies were updated (15)
+- [ ] Reply names the bugs, what was left out, what is not done, and the checklist line (16)
