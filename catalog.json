@@ -2578,6 +2578,51 @@
   "date": "2026-12-27"
  },
  {
+  "slug": "cherry-pickup-ii",
+  "topic": "dynamic-programming",
+  "title": "Cherry Pickup II",
+  "idea": "Move both robots at the same time, row by row, so one state holds both columns.",
+  "tags": [
+   "LeetCode 1463",
+   "Hard",
+   "Array",
+   "Dynamic Programming",
+   "Matrix"
+  ],
+  "link": "https://leetcode.com/problems/cherry-pickup-ii/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "climbing-stairs",
+  "topic": "dynamic-programming",
+  "title": "Climbing Stairs",
+  "idea": "The ways from a step are the ways from the next step plus the ways from the one after.",
+  "tags": [
+   "LeetCode 70",
+   "Easy",
+   "Math",
+   "Dynamic Programming",
+   "Memoization"
+  ],
+  "link": "https://leetcode.com/problems/climbing-stairs/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "coin-change",
+  "topic": "dynamic-programming",
+  "title": "Coin Change",
+  "idea": "Use the current coin again, or move on to the next one.",
+  "tags": [
+   "LeetCode 322",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Breadth-First Search"
+  ],
+  "link": "https://leetcode.com/problems/coin-change/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "count-square-submatrices-with-all-ones",
   "topic": "dynamic-programming",
   "title": "Count Square Submatrices with All Ones",
@@ -2591,6 +2636,74 @@
   "date": "2026-12-24"
  },
  {
+  "slug": "frog-jump",
+  "topic": "dynamic-programming",
+  "title": "Frog Jump",
+  "idea": "Where the frog is does not say enough; the length of its last jump matters too.",
+  "tags": [
+   "LeetCode 403",
+   "Hard",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/frog-jump/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "frog-jump-height-cost",
+  "topic": "dynamic-programming",
+  "title": "Frog Jump (Height Cost)",
+  "idea": "From each stair try a jump of one or two and keep the cheaper total.",
+  "tags": [
+   "GeeksforGeeks",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/geek-jump/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "geeks-training",
+  "topic": "dynamic-programming",
+  "title": "Geek's Training",
+  "idea": "The best choice today depends only on what was done yesterday.",
+  "tags": [
+   "GeeksforGeeks",
+   "Matrix",
+   "Dynamic Programming"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/geeks-training/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "house-robber",
+  "topic": "dynamic-programming",
+  "title": "House Robber",
+  "idea": "For each house: skip it, or take it and skip its neighbour.",
+  "tags": [
+   "LeetCode 198",
+   "Medium",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/house-robber/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "house-robber-ii",
+  "topic": "dynamic-programming",
+  "title": "House Robber II",
+  "idea": "The first and the last house are neighbours, so solve the street twice, each time without one of them.",
+  "tags": [
+   "LeetCode 213",
+   "Medium",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/house-robber-ii/",
+  "date": "2026-12-29"
+ },
+ {
   "slug": "maximal-square",
   "topic": "dynamic-programming",
   "title": "Maximal Square",
@@ -2602,6 +2715,119 @@
   ],
   "link": "https://leetcode.com/problems/maximal-square/",
   "date": "2026-12-24"
+ },
+ {
+  "slug": "min-cost-climbing-stairs",
+  "topic": "dynamic-programming",
+  "title": "Min Cost Climbing Stairs",
+  "idea": "Pay for this step, then continue on the cheaper of the next two.",
+  "tags": [
+   "LeetCode 746",
+   "Easy",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "frog-jump-k-steps",
+  "topic": "dynamic-programming",
+  "title": "Minimal Cost (Frog Jump with K Steps)",
+  "idea": "Try every jump from 1 to k and keep the cheapest total.",
+  "tags": [
+   "GeeksforGeeks",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/minimal-cost/1",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "minimum-falling-path-sum",
+  "topic": "dynamic-programming",
+  "title": "Minimum Falling Path Sum",
+  "idea": "Each cell adds the cheapest of the three cells below it.",
+  "tags": [
+   "LeetCode 931",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Matrix"
+  ],
+  "link": "https://leetcode.com/problems/minimum-falling-path-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "partition-equal-subset-sum",
+  "topic": "dynamic-programming",
+  "title": "Partition Equal Subset Sum",
+  "idea": "Both halves must have half of the total, so look for one subset with that sum.",
+  "tags": [
+   "LeetCode 416",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Knapsack Problem"
+  ],
+  "link": "https://leetcode.com/problems/partition-equal-subset-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "sum-of-subarray-extremum-ratios-iii",
+  "topic": "dynamic-programming",
+  "title": "Sum of Subarray Extremum Ratios III",
+  "idea": "The ratio is 1 only if all numbers are equal, so count the subarrays with equal numbers.",
+  "tags": [
+   "LeetCode 4149",
+   "Medium"
+  ],
+  "link": "https://leetcode.com/problems/sum-of-subarray-extremum-ratios-iii/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "target-sum",
+  "topic": "dynamic-programming",
+  "title": "Target Sum",
+  "idea": "Every number gets a plus or a minus; count the ways that end at the target.",
+  "tags": [
+   "LeetCode 494",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Backtracking"
+  ],
+  "link": "https://leetcode.com/problems/target-sum/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "triangle",
+  "topic": "dynamic-programming",
+  "title": "Triangle",
+  "idea": "Fold the triangle from the bottom up, always adding the smaller number below.",
+  "tags": [
+   "LeetCode 120",
+   "Medium",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/triangle/",
+  "date": "2026-12-29"
+ },
+ {
+  "slug": "unique-paths",
+  "topic": "dynamic-programming",
+  "title": "Unique Paths",
+  "idea": "The paths from a cell are the paths from the right cell plus those from the cell below.",
+  "tags": [
+   "LeetCode 62",
+   "Medium",
+   "Math",
+   "Dynamic Programming",
+   "Combinatorics"
+  ],
+  "link": "https://leetcode.com/problems/unique-paths/",
+  "date": "2026-12-29"
  },
  {
   "slug": "unique-paths-ii",

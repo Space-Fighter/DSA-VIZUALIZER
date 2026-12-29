@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-199 visualizers, grouped like my notes and searchable by problem, topic or technique.
+215 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -449,9 +449,42 @@ Step through data structure and algorithm solutions one line at a time.
 
 ## Dynamic programming
 
+### Fibonacci pattern
+
+- [Climbing Stairs](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/climbing-stairs/): The ways from a step are the ways from the next step plus the ways from the one after.
+- [Min Cost Climbing Stairs](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/min-cost-climbing-stairs/): Pay for this step, then continue on the cheaper of the next two.
+- [House Robber](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/house-robber/): For each house: skip it, or take it and skip its neighbour.
+
+### 0/1 knapsack
+
+- [Partition Equal Subset Sum](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/partition-equal-subset-sum/): Both halves must have half of the total, so look for one subset with that sum.
+- [Target Sum](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/target-sum/): Every number gets a plus or a minus; count the ways that end at the target.
+
+### Unbounded knapsack
+
+- [Coin Change](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/coin-change/): Use the current coin again, or move on to the next one.
+
+### 1D DP
+
+- [Climbing Stairs](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/climbing-stairs/): The ways from a step are the ways from the next step plus the ways from the one after.
+- [Min Cost Climbing Stairs](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/min-cost-climbing-stairs/): Pay for this step, then continue on the cheaper of the next two.
+- [Frog Jump (Height Cost)](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/frog-jump-height-cost/): From each stair try a jump of one or two and keep the cheaper total.
+- [Minimal Cost (Frog Jump with K Steps)](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/frog-jump-k-steps/): Try every jump from 1 to k and keep the cheapest total.
+- [Frog Jump](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/frog-jump/): Where the frog is does not say enough; the length of its last jump matters too.
+- [House Robber](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/house-robber/): For each house: skip it, or take it and skip its neighbour.
+- [House Robber II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/house-robber-ii/): The first and the last house are neighbours, so solve the street twice, each time without one of them.
+
+### 2D DP
+
+- [Geek's Training](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/geeks-training/): The best choice today depends only on what was done yesterday.
+
 ### Grids
 
+- [Unique Paths](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/unique-paths/): The paths from a cell are the paths from the right cell plus those from the cell below.
 - [Unique Paths II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/unique-paths-ii/): Paths from a cell are the paths going down plus the paths going right; an obstacle gives 0.
+- [Minimum Falling Path Sum](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/minimum-falling-path-sum/): Each cell adds the cheapest of the three cells below it.
+- [Triangle](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/triangle/): Fold the triangle from the bottom up, always adding the smaller number below.
+- [Cherry Pickup II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/cherry-pickup-ii/): Move both robots at the same time, row by row, so one state holds both columns.
 
 <br>
 
@@ -462,6 +495,12 @@ Step through data structure and algorithm solutions one line at a time.
 
 - [Best Time to Buy and Sell Stock](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/best-time-to-buy-and-sell-stock/): Hold the cheapest day so far, and try to sell on every later day.
 - [Best Time to Buy and Sell Stock II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-ii/): Eight solutions compared, from recursion with memo down to a one-pass greedy.
+
+### LeetCode contests
+
+#### 1D DP
+
+- [Sum of Subarray Extremum Ratios III](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/sum-of-subarray-extremum-ratios-iii/): The ratio is 1 only if all numbers are equal, so count the subarrays with equal numbers.
 
 ## More visualizers
 
