@@ -163,15 +163,15 @@ def build():
                 + "</div></li>")
 
     def toggle(rows, path, key, depth):
-        """Rows to nested toggles. A gap in the notes stays a gap here."""
-        h, n, i, lst, gap = [], 0, 0, [], False
+        """Rows to nested toggles. Problems between two gaps in the notes share a box."""
+        parts, n, i, lst, gap = [[]], 0, 0, [], False
 
         def add(text):
             nonlocal gap
-            if gap and h:
-                h.append('<div class="gap"></div>')
+            if gap and parts[-1]:
+                parts.append([])
             gap = False
-            h.append(text)
+            parts[-1].append(text)
 
         def flush():
             if lst:
@@ -212,7 +212,9 @@ def build():
                 gap = gap or late
                 i = j
         flush()
-        return "".join(h), n
+        if len(parts) == 1:
+            return "".join(parts[0]), n
+        return "".join(f'<div class="{"box" if any(t.startswith("<ul>") for t in q) else "seg"}">{"".join(q)}</div>' for q in parts), n
     for k, name, rows in pages:
         inner, n = toggle(rows, [name], k, 3)
         body.append(f'<details class="pg tg" id="{k}" data-k="{k}"><summary><h2>{e(name)}</h2><small>{n}</small></summary><div class="in">{inner}</div></details>')

@@ -4,8 +4,8 @@
 <meta name="description" content="Step through data structure and algorithm solutions one line at a time.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light;--btn:#e3f0f7;--btn-ink:#1f6f9a;--hov:#e9eeee;--bg:#f4f6f5;--ink:#17242c;--muted:#5a6973;--line:#d0d9dc;--accent:#1f6f9a;--hl:#fbe59a;--field:#fff}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--btn:#1f3a4a;--btn-ink:#a8dbf3;--hov:#18222a;--bg:#0f161b;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#7cc4ea;--hl:#4d4016;--field:#18222a}}
+:root{color-scheme:light;--btn:#e3f0f7;--btn-ink:#1f6f9a;--hov:#e9eeee;--box:#9fb2ba;--bg:#f4f6f5;--ink:#17242c;--muted:#5a6973;--line:#d0d9dc;--accent:#1f6f9a;--hl:#fbe59a;--field:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--btn:#1f3a4a;--btn-ink:#a8dbf3;--hov:#18222a;--box:#4a5d69;--bg:#0f161b;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#7cc4ea;--hl:#4d4016;--field:#18222a}}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
@@ -21,13 +21,13 @@ nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin:14px 0 36px}nav a{color:var(
 summary{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 8px;border-radius:8px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover{background:var(--hov)}
 summary::before{content:"";flex:none;border:5px solid transparent;border-left:8px solid var(--muted);border-right:0;transition:transform .12s}@media(prefers-reduced-motion:reduce){summary::before{transition:none}}details[open]>summary::before{transform:rotate(90deg)}
 summary h2,summary h3,summary h4{margin:0;line-height:1.3}summary h2{font-size:22px}summary h3{font-size:18px}summary h4{font-size:16px;font-weight:600}small{color:var(--muted);font-size:15px}
-.pg{border-top:1px solid var(--line);padding:6px 0}.pg:last-child{border-bottom:1px solid var(--line)}.in{margin:4px 0 14px 12px;padding:4px 0 0 22px;border-left:2px solid var(--line)}.gap{height:44px}
+.pg{border-top:1px solid var(--line);padding:6px 0}.pg:last-child{border-bottom:1px solid var(--line)}.in{margin:4px 0 14px 12px;padding:4px 0 0 22px;border-left:2px solid var(--line)}.box{border:1.5px solid var(--box);border-radius:12px;padding:18px 20px 4px;margin:0 0 18px}.box+.seg,.seg+.seg,.box+details{margin-top:26px}.seg{margin-bottom:18px}
 ul{list-style:none;margin:0;padding:0}li{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid var(--line)}li:last-child{border:0;margin:0}
 .t{font-size:19px;font-weight:600;color:var(--ink);text-decoration-color:var(--line);text-underline-offset:4px}.t:hover{background:var(--hl);text-decoration-color:var(--ink)}
 li p{margin:4px 0 6px;color:var(--muted);max-width:64ch}
 .m{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--muted)}.m span{font-family:"JetBrains Mono",monospace;font-size:13px}.m a{color:var(--accent)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
-@media(max-width:720px){.w{padding-top:28px}.in{margin-left:6px;padding-left:14px}}
+@media(max-width:720px){.w{padding-top:28px}.in{margin-left:6px;padding-left:14px}.box{padding:14px 14px 2px}}
 </style></head><body><div class="w">
 <header><p class="brand">DSA Viz</p><h1>Algorithms, <mark>one line</mark> at a time</h1>
 <p class="sub">{{COUNT}} visualizers that run real solution code step by step and draw every array, tree, graph and table as it changes.</p>
@@ -51,7 +51,7 @@ addEventListener('hashchange',go);go();nav.onclick=e=>{if(e.target.hash===locati
 q.oninput=()=>{const w=q.value.toLowerCase().split(/\s+/).filter(Boolean),on=w.length>0;
  document.querySelectorAll('li').forEach(l=>l.hidden=!w.every(x=>l.dataset.s.includes(x)));
  document.querySelectorAll('ul').forEach(u=>u.hidden=![...u.children].some(l=>!l.hidden));
- document.querySelectorAll('.gap').forEach(g=>g.hidden=on);let any=false;
+ document.querySelectorAll('.box,.seg').forEach(b=>b.hidden=![...b.querySelectorAll('li')].some(l=>!l.hidden));let any=false;
  D.forEach(d=>{const n=[...d.querySelectorAll('li')].filter(l=>!l.hidden).length;d.hidden=!n;d.querySelector('small').textContent=n;any=any||n>0;if(on)d.open=true});
  if(!on)show();nav.hidden=on;$('none').hidden=any};
 </script></body></html>
