@@ -3113,11 +3113,11 @@
   "title": "Unique Paths II",
   "idea": "Paths from a cell are the paths going down plus the paths going right; an obstacle gives 0.",
   "tags": [
-   "grid",
-   "memo",
-   "1D DP",
-   "Python and C++",
-   "LeetCode 63"
+   "LeetCode 63",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Matrix"
   ],
   "link": "https://leetcode.com/problems/unique-paths-ii/",
   "date": "2026-12-28"
