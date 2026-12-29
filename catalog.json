@@ -518,8 +518,11 @@
   "title": "Sort an Array (Bubble Sort)",
   "idea": "Swap neighbours that are out of order; each pass settles the largest value left.",
   "tags": [
-   "O(n²)",
-   "LeetCode 912"
+   "LeetCode 912",
+   "Medium",
+   "Array",
+   "Divide and Conquer",
+   "Sorting"
   ],
   "link": "https://leetcode.com/problems/sort-an-array/",
   "date": "2026-11-14"
@@ -530,8 +533,11 @@
   "title": "Sort an Array (Insertion Sort)",
   "idea": "Lift out one value, shift bigger ones right, and drop it in the gap.",
   "tags": [
-   "O(n²)",
-   "LeetCode 912"
+   "LeetCode 912",
+   "Medium",
+   "Array",
+   "Divide and Conquer",
+   "Sorting"
   ],
   "link": "https://leetcode.com/problems/sort-an-array/",
   "date": "2026-11-14"
@@ -542,9 +548,11 @@
   "title": "Sort an Array (Merge Sort)",
   "idea": "Split down to single values, then merge sorted halves back together.",
   "tags": [
-   "O(n log n)",
-   "divide and conquer",
-   "LeetCode 912"
+   "LeetCode 912",
+   "Medium",
+   "Array",
+   "Divide and Conquer",
+   "Sorting"
   ],
   "link": "https://leetcode.com/problems/sort-an-array/",
   "date": "2026-11-14"
@@ -555,9 +563,11 @@
   "title": "Sort an Array (Quick Sort)",
   "idea": "Sweep smaller values left of a pivot, then sort each side.",
   "tags": [
-   "O(n log n) average",
-   "partition",
-   "LeetCode 912"
+   "LeetCode 912",
+   "Medium",
+   "Array",
+   "Divide and Conquer",
+   "Sorting"
   ],
   "link": "https://leetcode.com/problems/sort-an-array/",
   "date": "2026-11-14"
@@ -568,8 +578,11 @@
   "title": "Sort an Array (Selection Sort)",
   "idea": "Find the smallest value left and swap it into the next place.",
   "tags": [
-   "O(n²)",
-   "LeetCode 912"
+   "LeetCode 912",
+   "Medium",
+   "Array",
+   "Divide and Conquer",
+   "Sorting"
   ],
   "link": "https://leetcode.com/problems/sort-an-array/",
   "date": "2026-11-14"

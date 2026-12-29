@@ -170,43 +170,52 @@ def build():
     items, e = load(), html.escape
     pages = layout()
     body = []
-    for k, name, rows in pages:
-        h, n, lv, path = [], 0, 0, ["", ""]
-        def close(to):
-            nonlocal lv
-            while lv > to:
-                h.append("</ul></div>" if lv == 3 else "</div>")
-                lv -= 1
-        for kind, x in rows:
-            if kind == "h3":
-                close(0)
-                path = [x, ""]
-                h.append(f'<div class="g"><h3>{e(x)}</h3>')
-                lv = 1
-            elif kind == "h4":
-                if lv == 0:
-                    h.append('<div class="g">'); lv = 1
-                close(1)
-                path[1] = x
-                h.append(f'<div class="g2"><h4>{e(x)}</h4>')
-                lv = 2
-            elif kind == "gap":
-                if lv == 3:
-                    close(2)
-                    h.append('<div class="gap"></div>')
-            else:
-                if lv < 3:
-                    while lv < 2:
-                        h.append('<div>'); lv += 1
-                    h.append('<div><ul>'); lv = 3
+
+    def li(x, path):
+        s = " ".join([x["title"], x["idea"], *x["tags"], *path]).lower()
+        return (f'<li data-s="{e(s)}"><a class="t" href="{x["topic"]}/{x["slug"]}/">{e(x["title"])}</a><p>{e(x["idea"])}</p>'
+                f'<div class="m">{"".join(f"<span>{e(t)}</span>" for t in x["tags"])}'
+                + (f'<a href="{e(x["link"])}" rel="noopener">Original problem<i class="vh"> for {e(x["title"])}</i></a>' if x["link"] else "")
+                + "</div></li>")
+
+    def toggle(rows, path, key, depth):
+        """Rows to nested toggles. A gap in the notes stays a gap here."""
+        h, n, i, lst = [], 0, 0, []
+
+        def flush():
+            if lst:
+                h.append("<ul>" + "".join(lst) + "</ul>")
+                lst.clear()
+        while i < len(rows):
+            kind, x = rows[i]
+            i += 1
+            if kind == "item":
+                lst.append(li(x, path))
                 n += 1
-                s = " ".join([x["title"], x["idea"], *x["tags"], name, *path]).lower()
-                h.append(f'<li data-s="{e(s)}"><a class="t" href="{x["topic"]}/{x["slug"]}/">{e(x["title"])}</a><p>{e(x["idea"])}</p>'
-                         f'<div class="m">{"".join(f"<span>{e(t)}</span>" for t in x["tags"])}'
-                         + (f'<a href="{e(x["link"])}" rel="noopener">Original problem<i class="vh"> for {e(x["title"])}</i></a>' if x["link"] else "")
-                         + "</div></li>")
-        close(0)
-        body.append(f'<section id="{k}"><h2>{e(name)} <small>{n}</small></h2><div>{"".join(h)}</div></section>')
+            elif kind == "gap":
+                flush()
+                h.append('<div class="gap"></div>')
+            else:
+                flush()
+                stop = ("h3",) if kind == "h3" else ("h3", "h4")
+                j = i
+                while j < len(rows) and rows[j][0] not in stop:
+                    j += 1
+                sub, after = rows[i:j], []
+                while sub and sub[-1][0] == "gap":  # a gap before the next heading belongs outside
+                    after = [sub.pop()]
+                kk = key + "/" + re.sub(r"[^a-z0-9]+", "-", x.lower()).strip("-")
+                inner, m = toggle(sub, [*path, x], kk, depth + 1)
+                n += m
+                h.append(f'<details class="tg" data-k="{e(kk)}"><summary><h{depth}>{e(x)}</h{depth}><small>{m}</small></summary><div class="in">{inner}</div></details>')
+                if after:
+                    h.append('<div class="gap"></div>')
+                i = j
+        flush()
+        return "".join(h), n
+    for k, name, rows in pages:
+        inner, n = toggle(rows, [name], k, 3)
+        body.append(f'<details class="pg tg" id="{k}" data-k="{k}"><summary><h2>{e(name)}</h2><small>{n}</small></summary><div class="in">{inner}</div></details>')
     nav = "".join(f'<a href="#{k}">{e(name)}</a>' for k, name, _ in pages)
     page = (ROOT / "tools" / "home.html").read_text("utf8")
     for key, val in {"NAV": nav, "BODY": "\n".join(body), "COUNT": str(len(items))}.items():
