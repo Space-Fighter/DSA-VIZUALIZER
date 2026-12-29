@@ -90,6 +90,17 @@ Step through data structure and algorithm solutions one line at a time.
 
 - [Longest Consecutive Sequence](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/longest-consecutive-sequence/): Only start counting at a number that has no left neighbour.
 
+## Sorting
+
+- [Sort an Array (Bubble Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-bubble-sort/): Swap neighbours that are out of order; each pass settles the largest value left.
+- [Sort an Array (Selection Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-selection-sort/): Find the smallest value left and swap it into the next place.
+- [Sort an Array (Insertion Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-insertion-sort/): Lift out one value, shift bigger ones right, and drop it in the gap.
+
+<br>
+
+- [Sort an Array (Merge Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-merge-sort/): Split down to single values, then merge sorted halves back together.
+- [Sort an Array (Quick Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-quick-sort/): Sweep smaller values left of a pivot, then sort each side.
+
 ## Stacks and queues
 
 ### Stacks
@@ -101,6 +112,11 @@ Step through data structure and algorithm solutions one line at a time.
 - [Daily Temperatures](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/daily-temperatures/): Days wait on a stack until a warmer day comes and answers them.
 - [Car Fleet](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/car-fleet/): From the front car backward, a car that would arrive sooner joins the fleet ahead.
 - [Largest Rectangle in Histogram](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/largest-rectangle-in-histogram/): A bar can stretch right until a lower bar comes; the stack finds that moment.
+
+### Queues
+
+- [Implement Queue using Stacks](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/implement-queue-using-stacks/): Pouring one stack into another turns the order around.
+- [Design Circular Queue](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/design-circular-queue/): After the last place comes the first one again, so freed places are used anew.
 
 ## Binary search
 
@@ -123,6 +139,10 @@ Step through data structure and algorithm solutions one line at a time.
 #### Doubly linked list
 
 - [Design Browser History](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/design-browser-history/): Pages form a doubly linked list, and one pointer is the page you are on.
+
+#### Circular linked list
+
+- [Round Robin Scheduling](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/round-robin-time-slots/): Processes sit in a circular linked list and take turns on the CPU.
 
 ### Merging concept
 
@@ -216,6 +236,10 @@ Step through data structure and algorithm solutions one line at a time.
 #### Count good nodes
 
 - [Count Good Nodes in Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/count-good-nodes-in-binary-tree/): Carry the largest value on the path; a node that is not smaller is good.
+
+#### Counting siblings
+
+- [Count Nodes with a Sibling](https://space-fighter.github.io/DSA-VIZUALIZER/trees/sibling-node-counter/): Every node with two children adds 2 to the count on the way back up.
 
 #### Building trees
 
@@ -325,6 +349,12 @@ Step through data structure and algorithm solutions one line at a time.
 - [Merge Intervals](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/merge-intervals/): Sort by start; each interval either extends the last one or starts a new one.
 - [Non-overlapping Intervals](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/non-overlapping-intervals/): When two intervals overlap, remove the one that ends later.
 - [Minimum Interval to Include Each Query](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/minimum-interval-to-include-each-query/): Answer the queries from small to large and keep the open intervals in a heap, shortest on top.
+
+## Recursion
+
+- [Tower of Hanoi](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi/): Watch the recursive solution move the disks, one move at a time.
+- [Tower of Hanoi: The Recursion](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi-recursion/): The same puzzle, with the focus on the recursive calls.
+- [Tower of Hanoi with a Stack](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi-explicit-stack/): Replace recursion with a to-do stack of smaller moves.
 
 ## Backtracking
 
@@ -548,35 +578,6 @@ Step through data structure and algorithm solutions one line at a time.
 #### 1D DP
 
 - [Sum of Subarray Extremum Ratios III](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/sum-of-subarray-extremum-ratios-iii/): The ratio is 1 only if all numbers are equal, so count the subarrays with equal numbers.
-
-## More visualizers
-
-### Sorting
-
-- [Sort an Array (Bubble Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-bubble-sort/): Swap neighbours that are out of order; each pass settles the largest value left.
-- [Sort an Array (Insertion Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-insertion-sort/): Lift out one value, shift bigger ones right, and drop it in the gap.
-- [Sort an Array (Merge Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-merge-sort/): Split down to single values, then merge sorted halves back together.
-- [Sort an Array (Quick Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-quick-sort/): Sweep smaller values left of a pivot, then sort each side.
-- [Sort an Array (Selection Sort)](https://space-fighter.github.io/DSA-VIZUALIZER/sorting/sort-an-array-selection-sort/): Find the smallest value left and swap it into the next place.
-
-### Linked lists
-
-- [Round Robin Scheduling](https://space-fighter.github.io/DSA-VIZUALIZER/linked-lists/round-robin-time-slots/): Processes sit in a circular linked list and take turns on the CPU.
-
-### Stacks and queues
-
-- [Design Circular Queue](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/design-circular-queue/): After the last place comes the first one again, so freed places are used anew.
-- [Implement Queue using Stacks](https://space-fighter.github.io/DSA-VIZUALIZER/stacks-queues/implement-queue-using-stacks/): Pouring one stack into another turns the order around.
-
-### Recursion
-
-- [Tower of Hanoi](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi/): Watch the recursive solution move the disks, one move at a time.
-- [Tower of Hanoi with a Stack](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi-explicit-stack/): Replace recursion with a to-do stack of smaller moves.
-- [Tower of Hanoi: The Recursion](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi-recursion/): The same puzzle, with the focus on the recursive calls.
-
-### Trees
-
-- [Count Nodes with a Sibling](https://space-fighter.github.io/DSA-VIZUALIZER/trees/sibling-node-counter/): Every node with two children adds 2 to the count on the way back up.
 
 ## Adding one
 

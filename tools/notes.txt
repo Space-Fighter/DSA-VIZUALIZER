@@ -53,6 +53,13 @@ count-frequency-staircase-subarray
 number-of-subarrays-with-bitwise-and-equal-to-gcd-i
 # Hashing
 longest-consecutive-sequence
+# Sorting
+sort-an-array-bubble-sort
+sort-an-array-selection-sort
+sort-an-array-insertion-sort
+---
+sort-an-array-merge-sort
+sort-an-array-quick-sort
 # Stacks and queues
 ## Stacks
 baseball-game
@@ -62,6 +69,9 @@ evaluate-reverse-polish-notation
 daily-temperatures
 car-fleet
 largest-rectangle-in-histogram
+## Queues
+implement-queue-using-stacks
+design-circular-queue
 # Binary search
 binary-search
 search-a-2d-matrix
@@ -77,6 +87,8 @@ design-linked-list
 lru-cache
 ### Doubly linked list
 design-browser-history
+### Circular linked list
+round-robin-time-slots
 ## Merging concept
 merge-two-sorted-lists
 merge-k-sorted-lists
@@ -135,6 +147,8 @@ lowest-common-ancestor-of-a-binary-tree
 lowest-common-ancestor-of-a-binary-search-tree
 ### Count good nodes
 count-good-nodes-in-binary-tree
+### Counting siblings
+sibling-node-counter
 ### Building trees
 construct-binary-tree-from-preorder-and-inorder-traversal
 ### Maximum path sum
@@ -211,6 +225,10 @@ insert-interval
 merge-intervals
 non-overlapping-intervals
 minimum-interval-to-include-each-query
+# Recursion
+tower-of-hanoi
+tower-of-hanoi-recursion
+tower-of-hanoi-explicit-stack
 # Backtracking
 ## Subsets
 subsets

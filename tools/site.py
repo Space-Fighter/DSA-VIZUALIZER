@@ -256,6 +256,10 @@ def check():
     have = {p.relative_to(ROOT).as_posix() for p in ROOT.glob("*/*/index.html")}
     if want != have:
         sys.exit(f"Missing files: {sorted(want - have)}\nNot in catalog: {sorted(have - want)}")
+    placed = {ln.strip() for ln in (ROOT / "tools/notes.txt").read_text().splitlines()}
+    lost = sorted(x["slug"] for x in load() if x["slug"] not in placed)
+    if lost:
+        sys.exit(f"Give these a place in a chapter of tools/notes.txt: {lost}")
     print(f"{len(want)} visualizers, all present")
 
 
