@@ -982,8 +982,9 @@
   "title": "Round Robin Scheduling",
   "idea": "Processes sit in a circular linked list and take turns on the CPU.",
   "tags": [
-   "circular list",
-   "scheduling"
+   "Circular Linked List",
+   "Scheduling",
+   "Operating Systems"
   ],
   "link": "",
   "date": "2026-11-08"
@@ -1286,9 +1287,10 @@
   "slug": "tower-of-hanoi",
   "topic": "recursion",
   "title": "Tower of Hanoi",
-  "idea": "Watch the recursive solution move the disks, one move at a time.",
+  "idea": "Move the smaller tower out of the way, move the largest disk, move the smaller tower on top.",
   "tags": [
-   "recursion"
+   "Recursion",
+   "Divide and Conquer"
   ],
   "link": "",
   "date": "2026-09-20"
@@ -1297,9 +1299,11 @@
   "slug": "tower-of-hanoi-explicit-stack",
   "topic": "recursion",
   "title": "Tower of Hanoi with a Stack",
-  "idea": "Replace recursion with a to-do stack of smaller moves.",
+  "idea": "Replace the recursion with a to-do stack; each task remembers how far it is.",
   "tags": [
-   "explicit stack"
+   "Stack",
+   "Recursion",
+   "Simulation"
   ],
   "link": "",
   "date": "2026-09-20"
@@ -1308,9 +1312,10 @@
   "slug": "tower-of-hanoi-recursion",
   "topic": "recursion",
   "title": "Tower of Hanoi: The Recursion",
-  "idea": "The same puzzle, with the focus on the recursive calls.",
+  "idea": "The same puzzle with real rods: watch which call moves which disk.",
   "tags": [
-   "call stack"
+   "Recursion",
+   "Call Stack"
   ],
   "link": "",
   "date": "2026-09-20"
@@ -1437,11 +1442,13 @@
   "slug": "closest-nodes-queries-in-a-binary-search-tree",
   "topic": "trees",
   "title": "Closest Nodes Queries in a Binary Search Tree",
-  "idea": "Find the nearest value at or below, and at or above, each query.",
+  "idea": "Write the tree as a sorted list once, then answer each query with a binary search.",
   "tags": [
-   "BST",
-   "binary search",
-   "LeetCode 2476"
+   "LeetCode 2476",
+   "Medium",
+   "Array",
+   "Binary Search",
+   "Tree"
   ],
   "link": "https://leetcode.com/problems/closest-nodes-queries-in-a-binary-search-tree/",
   "date": "2026-11-03"
@@ -1730,6 +1737,20 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "one-pass-tree-traversals",
+  "topic": "trees",
+  "title": "Preorder, Inorder and Postorder in One Traversal",
+  "idea": "Every node is passed three times; each time belongs to one of the three orders.",
+  "tags": [
+   "Medium",
+   "Tree",
+   "Stack",
+   "Depth-First Search"
+  ],
+  "link": "https://www.naukri.com/code360/problems/tree-traversal_981269",
+  "date": "2026-11-02"
+ },
+ {
   "slug": "same-tree",
   "topic": "trees",
   "title": "Same Tree",
@@ -1788,18 +1809,6 @@
   ],
   "link": "https://leetcode.com/problems/subtree-of-another-tree/",
   "date": "2026-12-29"
- },
- {
-  "slug": "one-pass-tree-traversals",
-  "topic": "trees",
-  "title": "Three Traversals in One Pass",
-  "idea": "Visit each node three times with one stack to get preorder, inorder and postorder.",
-  "tags": [
-   "stack",
-   "iterative"
-  ],
-  "link": "",
-  "date": "2026-11-02"
  },
  {
   "slug": "validate-binary-search-tree",
@@ -2161,10 +2170,11 @@
   "slug": "ecograph-dijkstra",
   "topic": "graphs",
   "title": "Dijkstra on a Small City",
-  "idea": "Follow the distances, parents and heap as Dijkstra crosses a street map in C++.",
+  "idea": "Follow the distances, parents and heap as Dijkstra crosses a street map with zones.",
   "tags": [
-   "heap",
-   "shortest path"
+   "Graph",
+   "Heap (Priority Queue)",
+   "Shortest Path"
   ],
   "link": "",
   "date": "2026-10-22"
@@ -2747,9 +2757,11 @@
   "title": "Count Square Submatrices with All Ones",
   "idea": "Each cell asks how big a square of 1s can start there; the answers add up to the count.",
   "tags": [
-   "grid",
-   "2D DP",
-   "LeetCode 1277"
+   "LeetCode 1277",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Matrix"
   ],
   "link": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/",
   "date": "2026-12-24"
@@ -2930,9 +2942,11 @@
   "title": "Maximal Square",
   "idea": "The biggest all-1s square starting at a cell depends on its three neighbours.",
   "tags": [
-   "grid",
-   "2D DP",
-   "LeetCode 221"
+   "LeetCode 221",
+   "Medium",
+   "Array",
+   "Dynamic Programming",
+   "Matrix"
   ],
   "link": "https://leetcode.com/problems/maximal-square/",
   "date": "2026-12-24"
@@ -3320,10 +3334,10 @@
   "title": "Number of Subarrays With Bitwise AND Equal to GCD I",
   "idea": "Group subarrays that share the same GCD and AND, and carry only the groups forward.",
   "tags": [
-   "gcd",
-   "dictionary",
    "LeetCode 4155",
-   "Weekly Contest 534"
+   "Medium",
+   "Weekly Contest 534 (Q3",
+   "5 points)"
   ],
   "link": "https://leetcode.com/problems/number-of-subarrays-with-bitwise-and-equal-to-gcd-i/",
   "date": "2026-12-27"

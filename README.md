@@ -190,7 +190,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 <br>
 
-- [Three Traversals in One Pass](https://space-fighter.github.io/DSA-VIZUALIZER/trees/one-pass-tree-traversals/): Visit each node three times with one stack to get preorder, inorder and postorder.
+- [Preorder, Inorder and Postorder in One Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/one-pass-tree-traversals/): Every node is passed three times; each time belongs to one of the three orders.
 
 <br>
 
@@ -271,7 +271,7 @@ Step through data structure and algorithm solutions one line at a time.
 - [Binary Tree Inorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-inorder-traversal/): Finish the whole left side, write the node, then do the right side.
 - [Binary Tree Postorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-postorder-traversal/): Finish both sides first and write the node last.
 - [Binary Tree Level Order Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-level-order-traversal/): A queue hands out the nodes level by level; its size tells where a level ends.
-- [Three Traversals in One Pass](https://space-fighter.github.io/DSA-VIZUALIZER/trees/one-pass-tree-traversals/): Visit each node three times with one stack to get preorder, inorder and postorder.
+- [Preorder, Inorder and Postorder in One Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/one-pass-tree-traversals/): Every node is passed three times; each time belongs to one of the three orders.
 - [Same Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/same-tree/): Two trees are equal if the roots match and both pairs of subtrees match.
 
 <br>
@@ -293,7 +293,7 @@ Step through data structure and algorithm solutions one line at a time.
 - [Min Value in BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/min-value-in-bst/): Keep going left; the last node is the smallest.
 - [Floor in BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/floor-in-bst/): Every node that is small enough is a candidate; then try for a larger one on its right.
 - [Ceil in BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/ceil-in-bst/): Every node that is large enough is a candidate; then try for a smaller one on its left.
-- [Closest Nodes Queries in a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/closest-nodes-queries-in-a-binary-search-tree/): Find the nearest value at or below, and at or above, each query.
+- [Closest Nodes Queries in a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/closest-nodes-queries-in-a-binary-search-tree/): Write the tree as a sorted list once, then answer each query with a binary search.
 - [Kth Smallest Element in a BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/kth-smallest-element-in-a-bst/): Inorder visits a search tree in sorted order, so stop at the k-th node.
 
 <br>
@@ -352,9 +352,9 @@ Step through data structure and algorithm solutions one line at a time.
 
 ## Recursion
 
-- [Tower of Hanoi](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi/): Watch the recursive solution move the disks, one move at a time.
-- [Tower of Hanoi: The Recursion](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi-recursion/): The same puzzle, with the focus on the recursive calls.
-- [Tower of Hanoi with a Stack](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi-explicit-stack/): Replace recursion with a to-do stack of smaller moves.
+- [Tower of Hanoi](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi/): Move the smaller tower out of the way, move the largest disk, move the smaller tower on top.
+- [Tower of Hanoi: The Recursion](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi-recursion/): The same puzzle with real rods: watch which call moves which disk.
+- [Tower of Hanoi with a Stack](https://space-fighter.github.io/DSA-VIZUALIZER/recursion/tower-of-hanoi-explicit-stack/): Replace the recursion with a to-do stack; each task remembers how far it is.
 
 ## Backtracking
 
@@ -442,7 +442,7 @@ Step through data structure and algorithm solutions one line at a time.
 <br>
 
 - [Dijkstra Algorithm](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/dijkstra-algorithm/): Always finish the closest node that is not done yet; its distance can no longer get better.
-- [Dijkstra on a Small City](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/ecograph-dijkstra/): Follow the distances, parents and heap as Dijkstra crosses a street map in C++.
+- [Dijkstra on a Small City](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/ecograph-dijkstra/): Follow the distances, parents and heap as Dijkstra crosses a street map with zones.
 - [Bellman-Ford](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/bellman-ford-walkthrough/): Relax every edge again and again until the distances settle.
 - [Bellman-Ford: Negative Cycles](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/bellman-ford-cycle-detector/): If one extra pass still improves a distance, there is a negative cycle.
 - [Floyd Warshall](https://space-fighter.github.io/DSA-VIZUALIZER/graphs/floyd-warshall/): Allow one more stop at a time and see if any pair gets closer.
