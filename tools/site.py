@@ -122,6 +122,7 @@ def many(a):
 def layout():
     """The home page groups, in the order of the notes: tools/notes.txt.
     # page   ## toggle   ### toggle inside it   #### one more level   --- a gap   and one slug per line.
+    --- some text   puts the text on top of the box that follows.
     end closes the innermost toggle, end all goes back to the page."""
     items = {x["slug"]: x for x in load()}
     pages, used = [], set()
@@ -135,6 +136,8 @@ def layout():
             pages[-1][1].append((marks[head], ln[len(head):]))
         elif ln in ("---", "end", "end all"):
             pages[-1][1].append(({"---": "gap"}.get(ln, ln), ""))
+        elif ln.startswith("--- "):
+            pages[-1][1].append(("gap", ln[4:]))
         elif ln in items:
             pages[-1][1].append(("item", items[ln]))
             used.add(ln)
@@ -164,13 +167,16 @@ def build():
 
     def toggle(rows, path, key, depth):
         """Rows to nested toggles. Problems between two gaps in the notes share a box."""
-        parts, n, i, lst, gap = [[]], 0, 0, [], False
+        parts, n, i, lst, gap, label = [[]], 0, 0, [], False, ""
 
         def add(text):
-            nonlocal gap
+            nonlocal gap, label
             if gap and parts[-1]:
                 parts.append([])
             gap = False
+            if label:
+                parts[-1].append(f'<p class="bl">{e(label)}</p>')
+                label = ""
             parts[-1].append(text)
 
         def flush():
@@ -185,7 +191,7 @@ def build():
                 n += 1
             elif kind == "gap":
                 flush()
-                gap = True
+                gap, label = True, x
             elif kind[0] == "h":
                 flush()
                 j, open_ = i, 1
@@ -238,7 +244,7 @@ def build():
             if kind[0] == "h":
                 md += ["", "#" * int(kind[1]) + " " + x, ""]
             elif kind == "gap":
-                md += ["", "<br>", ""]
+                md += ["", f"**{x}**" if x else "<br>", ""]
             elif kind == "item":
                 md.append(f'- [{x["title"]}]({SITE}{x["topic"]}/{x["slug"]}/): {x["idea"]}')
         md.append("")

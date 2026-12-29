@@ -115,69 +115,34 @@ add-two-numbers
 remove-duplicates-from-sorted-list
 delete-node-in-a-linked-list
 # Trees
-## Traversals
+// one chapter for both kinds of tree, every problem once (asked for on 29 Dec 2026)
+## Binary trees
+### Traversals
 binary-tree-preorder-traversal
 binary-tree-inorder-traversal
 binary-tree-postorder-traversal
 ---
 one-pass-tree-traversals
----
-binary-tree-level-order-traversal
-## BFS
-### Basic BFS
-binary-tree-right-side-view
-## Morris traversal
 morris-inorder-traversal
----
-## Tries
-implement-trie-prefix-tree
-design-add-and-search-words-data-structure
-word-search
-word-search-ii
-## DFS
-### Comparing two trees
-same-tree
-subtree-of-another-tree
+### BFS
+binary-tree-level-order-traversal
+binary-tree-right-side-view
 ### Depth of binary tree
 maximum-depth-of-binary-tree
 diameter-of-binary-tree
 balanced-binary-tree
-### Lowest common ancestor
-lowest-common-ancestor-of-a-binary-tree
-lowest-common-ancestor-of-a-binary-search-tree
-### Count good nodes
+### Maximum path sum
+binary-tree-maximum-path-sum
+### Comparing two trees
+same-tree
+subtree-of-another-tree
+### Counting nodes
 count-good-nodes-in-binary-tree
-### Counting siblings
 sibling-node-counter
 ### Building trees
 construct-binary-tree-from-preorder-and-inorder-traversal
-### Maximum path sum
-binary-tree-maximum-path-sum
-### BST
-validate-binary-search-tree
-search-in-a-binary-search-tree
-#### Inorder traversal of a BST is sorted
-kth-smallest-element-in-a-bst
-kth-largest-element-in-bst
-minimum-distance-between-bst-nodes
-end
-lowest-common-ancestor-of-a-binary-search-tree
-### Serialize and deserialize
 serialize-and-deserialize-binary-tree
-# Binary trees and binary search trees
-binary-tree-preorder-traversal
-binary-tree-inorder-traversal
-binary-tree-postorder-traversal
-binary-tree-level-order-traversal
-one-pass-tree-traversals
-same-tree
----
-height-of-a-node-in-a-binary-tree
-depth-of-a-node-in-a-binary-tree
-balanced-binary-tree
-diameter-of-binary-tree
-binary-tree-maximum-path-sum
----
+## Binary search trees
 validate-binary-search-tree
 search-in-a-binary-search-tree
 ---
@@ -186,12 +151,26 @@ min-value-in-bst
 floor-in-bst
 ceil-in-bst
 closest-nodes-queries-in-a-binary-search-tree
-kth-smallest-element-in-a-bst
 ---
 insert-into-a-binary-search-tree
 delete-node-in-a-bst
 ---
+### Inorder traversal of a BST is sorted
+kth-smallest-element-in-a-bst
+kth-largest-element-in-bst
+minimum-distance-between-bst-nodes
+end all
+--- Related: the same question for a binary tree and a BST
+height-of-a-node-in-a-binary-tree
+depth-of-a-node-in-a-binary-tree
+lowest-common-ancestor-of-a-binary-tree
 lowest-common-ancestor-of-a-binary-search-tree
+---
+## Tries
+implement-trie-prefix-tree
+design-add-and-search-words-data-structure
+word-search
+word-search-ii
 # Heap and priority queues
 heap-implementation
 check-if-an-array-is-a-min-heap

@@ -182,7 +182,9 @@ Step through data structure and algorithm solutions one line at a time.
 
 ## Trees
 
-### Traversals
+### Binary trees
+
+#### Traversals
 
 - [Binary Tree Preorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-preorder-traversal/): Write the node first, then everything on its left, then everything on its right.
 - [Binary Tree Inorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-inorder-traversal/): Finish the whole left side, write the node, then do the right side.
@@ -191,36 +193,12 @@ Step through data structure and algorithm solutions one line at a time.
 <br>
 
 - [Preorder, Inorder and Postorder in One Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/one-pass-tree-traversals/): Every node is passed three times; each time belongs to one of the three orders.
-
-<br>
-
-- [Binary Tree Level Order Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-level-order-traversal/): A queue hands out the nodes level by level; its size tells where a level ends.
-
-### BFS
-
-#### Basic BFS
-
-- [Binary Tree Right Side View](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-right-side-view/): Go level by level and keep the last node of each level.
-
-### Morris traversal
-
 - [Morris Inorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/morris-inorder-traversal/): Borrow empty right arrows as a way back up, so no stack is needed.
 
-<br>
+#### BFS
 
-### Tries
-
-- [Implement Trie (Prefix Tree)](https://space-fighter.github.io/DSA-VIZUALIZER/trees/implement-trie-prefix-tree/): Words that start the same share the same path of letters.
-- [Design Add and Search Words Data Structure](https://space-fighter.github.io/DSA-VIZUALIZER/trees/design-add-and-search-words-data-structure/): A trie, where a dot in the search tries every child.
-- [Word Search](https://space-fighter.github.io/DSA-VIZUALIZER/trees/word-search/): Follow the word from cell to cell, and undo a step when it leads nowhere.
-- [Word Search II](https://space-fighter.github.io/DSA-VIZUALIZER/trees/word-search-ii/): Put all words in a trie, then walk the board and the trie together.
-
-### DFS
-
-#### Comparing two trees
-
-- [Same Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/same-tree/): Two trees are equal if the roots match and both pairs of subtrees match.
-- [Subtree of Another Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/subtree-of-another-tree/): At every node with the right value, ask: is this the same tree?
+- [Binary Tree Level Order Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-level-order-traversal/): A queue hands out the nodes level by level; its size tells where a level ends.
+- [Binary Tree Right Side View](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-right-side-view/): Go level by level and keep the last node of each level.
 
 #### Depth of binary tree
 
@@ -228,61 +206,26 @@ Step through data structure and algorithm solutions one line at a time.
 - [Diameter of Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/diameter-of-binary-tree/): The longest path through a node is its left height plus its right height.
 - [Balanced Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/balanced-binary-tree/): Compute heights from the bottom and compare both sides at every node.
 
-#### Lowest common ancestor
+#### Maximum path sum
 
-- [Lowest Common Ancestor of a Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/lowest-common-ancestor-of-a-binary-tree/): The first node that hears back from both sides is the answer.
-- [Lowest Common Ancestor of a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/lowest-common-ancestor-of-a-binary-search-tree/): Walk down until the two targets fall on different sides.
+- [Binary Tree Maximum Path Sum](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-maximum-path-sum/): Each node returns its best one-sided path, and records the best path that bends at it.
 
-#### Count good nodes
+#### Comparing two trees
+
+- [Same Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/same-tree/): Two trees are equal if the roots match and both pairs of subtrees match.
+- [Subtree of Another Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/subtree-of-another-tree/): At every node with the right value, ask: is this the same tree?
+
+#### Counting nodes
 
 - [Count Good Nodes in Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/count-good-nodes-in-binary-tree/): Carry the largest value on the path; a node that is not smaller is good.
-
-#### Counting siblings
-
 - [Count Nodes with a Sibling](https://space-fighter.github.io/DSA-VIZUALIZER/trees/sibling-node-counter/): Every node with two children adds 2 to the count on the way back up.
 
 #### Building trees
 
 - [Construct Binary Tree from Preorder and Inorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/construct-binary-tree-from-preorder-and-inorder-traversal/): Preorder names the root, and inorder shows what is left and right of it.
-
-#### Maximum path sum
-
-- [Binary Tree Maximum Path Sum](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-maximum-path-sum/): Each node returns its best one-sided path, and records the best path that bends at it.
-
-#### BST
-
-- [Validate Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/validate-binary-search-tree/): Every node must lie between two limits that get tighter on the way down.
-- [Search in a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/search-in-a-binary-search-tree/): Compare once at each node and go to the only side that can hold the value.
-
-##### Inorder traversal of a BST is sorted
-
-- [Kth Smallest Element in a BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/kth-smallest-element-in-a-bst/): Inorder visits a search tree in sorted order, so stop at the k-th node.
-- [Kth Largest Element in BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/kth-largest-element-in-bst/): Walk right, node, left: that visits a search tree from large to small.
-- [Minimum Distance Between BST Nodes](https://space-fighter.github.io/DSA-VIZUALIZER/trees/minimum-distance-between-bst-nodes/): Write the values in sorted order; the closest two are neighbours.
-- [Lowest Common Ancestor of a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/lowest-common-ancestor-of-a-binary-search-tree/): Walk down until the two targets fall on different sides.
-
-#### Serialize and deserialize
-
 - [Serialize and Deserialize Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/serialize-and-deserialize-binary-tree/): Write the tree in preorder with a mark for every empty place, and read it back the same way.
 
-## Binary trees and binary search trees
-
-- [Binary Tree Preorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-preorder-traversal/): Write the node first, then everything on its left, then everything on its right.
-- [Binary Tree Inorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-inorder-traversal/): Finish the whole left side, write the node, then do the right side.
-- [Binary Tree Postorder Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-postorder-traversal/): Finish both sides first and write the node last.
-- [Binary Tree Level Order Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-level-order-traversal/): A queue hands out the nodes level by level; its size tells where a level ends.
-- [Preorder, Inorder and Postorder in One Traversal](https://space-fighter.github.io/DSA-VIZUALIZER/trees/one-pass-tree-traversals/): Every node is passed three times; each time belongs to one of the three orders.
-- [Same Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/same-tree/): Two trees are equal if the roots match and both pairs of subtrees match.
-
-<br>
-
-- [Height of a Node in a Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/height-of-a-node-in-a-binary-tree/): Go down to the leaves first, then count the edges on the way back up.
-- [Depth of a Node in a Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/depth-of-a-node-in-a-binary-tree/): Carry the distance from the root along with each node.
-- [Balanced Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/balanced-binary-tree/): Compute heights from the bottom and compare both sides at every node.
-- [Diameter of Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/diameter-of-binary-tree/): The longest path through a node is its left height plus its right height.
-- [Binary Tree Maximum Path Sum](https://space-fighter.github.io/DSA-VIZUALIZER/trees/binary-tree-maximum-path-sum/): Each node returns its best one-sided path, and records the best path that bends at it.
-
-<br>
+### Binary search trees
 
 - [Validate Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/validate-binary-search-tree/): Every node must lie between two limits that get tighter on the way down.
 - [Search in a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/search-in-a-binary-search-tree/): Compare once at each node and go to the only side that can hold the value.
@@ -294,7 +237,6 @@ Step through data structure and algorithm solutions one line at a time.
 - [Floor in BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/floor-in-bst/): Every node that is small enough is a candidate; then try for a larger one on its right.
 - [Ceil in BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/ceil-in-bst/): Every node that is large enough is a candidate; then try for a smaller one on its left.
 - [Closest Nodes Queries in a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/closest-nodes-queries-in-a-binary-search-tree/): Write the tree as a sorted list once, then answer each query with a binary search.
-- [Kth Smallest Element in a BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/kth-smallest-element-in-a-bst/): Inorder visits a search tree in sorted order, so stop at the k-th node.
 
 <br>
 
@@ -303,7 +245,27 @@ Step through data structure and algorithm solutions one line at a time.
 
 <br>
 
+#### Inorder traversal of a BST is sorted
+
+- [Kth Smallest Element in a BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/kth-smallest-element-in-a-bst/): Inorder visits a search tree in sorted order, so stop at the k-th node.
+- [Kth Largest Element in BST](https://space-fighter.github.io/DSA-VIZUALIZER/trees/kth-largest-element-in-bst/): Walk right, node, left: that visits a search tree from large to small.
+- [Minimum Distance Between BST Nodes](https://space-fighter.github.io/DSA-VIZUALIZER/trees/minimum-distance-between-bst-nodes/): Write the values in sorted order; the closest two are neighbours.
+
+**Related: the same question for a binary tree and a BST**
+
+- [Height of a Node in a Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/height-of-a-node-in-a-binary-tree/): Go down to the leaves first, then count the edges on the way back up.
+- [Depth of a Node in a Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/depth-of-a-node-in-a-binary-tree/): Carry the distance from the root along with each node.
+- [Lowest Common Ancestor of a Binary Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/lowest-common-ancestor-of-a-binary-tree/): The first node that hears back from both sides is the answer.
 - [Lowest Common Ancestor of a Binary Search Tree](https://space-fighter.github.io/DSA-VIZUALIZER/trees/lowest-common-ancestor-of-a-binary-search-tree/): Walk down until the two targets fall on different sides.
+
+<br>
+
+### Tries
+
+- [Implement Trie (Prefix Tree)](https://space-fighter.github.io/DSA-VIZUALIZER/trees/implement-trie-prefix-tree/): Words that start the same share the same path of letters.
+- [Design Add and Search Words Data Structure](https://space-fighter.github.io/DSA-VIZUALIZER/trees/design-add-and-search-words-data-structure/): A trie, where a dot in the search tries every child.
+- [Word Search](https://space-fighter.github.io/DSA-VIZUALIZER/trees/word-search/): Follow the word from cell to cell, and undo a step when it leads nowhere.
+- [Word Search II](https://space-fighter.github.io/DSA-VIZUALIZER/trees/word-search-ii/): Put all words in a trie, then walk the board and the trie together.
 
 ## Heap and priority queues
 
