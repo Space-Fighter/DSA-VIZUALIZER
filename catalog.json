@@ -2706,6 +2706,20 @@
   "date": "2026-12-30"
  },
  {
+  "slug": "best-time-to-buy-and-sell-stock-iv",
+  "topic": "dynamic-programming",
+  "title": "Best Time to Buy and Sell Stock IV",
+  "idea": "The same three facts as in Stock III: the day, whether you own a stock, and the sales done. Now the limit is k.",
+  "tags": [
+   "LeetCode 188",
+   "Hard",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+  "date": "2026-12-30"
+ },
+ {
   "slug": "cherry-pickup-ii",
   "topic": "dynamic-programming",
   "title": "Cherry Pickup II",
