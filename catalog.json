@@ -2720,6 +2720,20 @@
   "date": "2026-12-30"
  },
  {
+  "slug": "best-time-to-buy-and-sell-stock-with-cooldown",
+  "topic": "dynamic-programming",
+  "title": "Best Time to Buy and Sell Stock with Cooldown",
+  "idea": "Remember the day and whether you own a stock. A sale jumps two days ahead, because the next day is a break.",
+  "tags": [
+   "LeetCode 309",
+   "Medium",
+   "Array",
+   "Dynamic Programming"
+  ],
+  "link": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+  "date": "2026-12-30"
+ },
+ {
   "slug": "best-time-to-buy-and-sell-stock-with-transaction-fee",
   "topic": "dynamic-programming",
   "title": "Best Time to Buy and Sell Stock with Transaction Fee",
