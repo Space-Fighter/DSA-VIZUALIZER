@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-231 visualizers, grouped like my notes and searchable by problem, topic or technique.
+232 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -532,6 +532,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 - [Best Time to Buy and Sell Stock](https://space-fighter.github.io/DSA-VIZUALIZER/arrays/best-time-to-buy-and-sell-stock/): Hold the cheapest day so far, and try to sell on every later day.
 - [Best Time to Buy and Sell Stock II](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-ii/): Eight solutions compared, from recursion with memo down to a one-pass greedy.
+- [Best Time to Buy and Sell Stock III](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-iii/): Remember three things: the day, whether you own a stock, and how many sales are done.
 
 <br>
 
