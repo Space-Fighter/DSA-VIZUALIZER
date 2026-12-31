@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-235 visualizers, grouped like my notes and searchable by problem, topic or technique.
+236 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -538,6 +538,10 @@ Step through data structure and algorithm solutions one line at a time.
 - [Best Time to Buy and Sell Stock with Cooldown](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/best-time-to-buy-and-sell-stock-with-cooldown/): Remember the day and whether you own a stock. A sale jumps two days ahead, because the next day is a break.
 
 <br>
+
+### Problems on subsequences
+
+- [Subset Sum Problem](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/subset-sum-problem/): Decide for each number: skip it or take it. Remember only the index and the sum so far.
 
 ### LeetCode contests
 

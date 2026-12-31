@@ -3109,6 +3109,19 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "subset-sum-problem",
+  "topic": "dynamic-programming",
+  "title": "Subset Sum Problem",
+  "idea": "Decide for each number: skip it or take it. Remember only the index and the sum so far.",
+  "tags": [
+   "Medium",
+   "GeeksforGeeks",
+   "Dynamic Programming"
+  ],
+  "link": "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1",
+  "date": "2026-12-31"
+ },
+ {
   "slug": "sum-of-subarray-extremum-ratios-iii",
   "topic": "dynamic-programming",
   "title": "Sum of Subarray Extremum Ratios III",
