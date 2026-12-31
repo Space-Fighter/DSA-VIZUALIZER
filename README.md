@@ -542,6 +542,7 @@ Step through data structure and algorithm solutions one line at a time.
 ### Problems on subsequences
 
 - [Subset Sum Problem](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/subset-sum-problem/): Decide for each number: skip it or take it. Remember only the index and the sum so far.
+- [Partition Equal Subset Sum](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/partition-equal-subset-sum/): Both halves must have half of the total, so look for one subset with that sum.
 
 ### LeetCode contests
 

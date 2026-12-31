@@ -361,6 +361,7 @@ best-time-to-buy-and-sell-stock-with-cooldown
 ---
 ## Problems on subsequences
 subset-sum-problem
+partition-equal-subset-sum
 ## LeetCode contests
 ### 1D DP
 sum-of-subarray-extremum-ratios-iii
