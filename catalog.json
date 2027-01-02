@@ -3399,6 +3399,20 @@
   "date": "2026-12-29"
  },
  {
+  "slug": "who-clapped",
+  "topic": "greedy",
+  "title": "Who Clapped?",
+  "idea": "Neighbours may differ by at most 1, and everyone with no earlier neighbour must have clapped.",
+  "tags": [
+   "Codeforces 2305C",
+   "Codeforces Round 1143 (Div. 3)",
+   "Greedy",
+   "Math"
+  ],
+  "link": "https://codeforces.com/contest/2305/problem/C",
+  "date": "2027-01-02"
+ },
+ {
   "slug": "number-of-subarrays-with-bitwise-and-equal-to-gcd-i",
   "topic": "bit-manipulation",
   "title": "Number of Subarrays With Bitwise AND Equal to GCD I",

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who Clapped?</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='78' font-size='80' text-anchor='middle'>%F0%9F%91%A8%E2%80%8D%F0%9F%92%BB</text></svg>">
+<meta name="claude:search" content="Step-by-step visualizer for Codeforces 2305C, Who Clapped?, from Codeforces Round 1143 (Div. 3). Shows the C++ solution running line by line over a row of people drawn as bars, with a simple and a short version, Python code, the full question, and a Concept tab that draws how a clap spreads and why the lowest points must clap.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,600;1,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f6f5;--surface:#fff;--ink:#17242c;--muted:#5a6973;--line:#d5dde0;--accent:#1f6f9a;--root:#8a5a00;--danger:#b3372f;--good:#1b7f4d;--good-bg:#d3f0df;--cur:#fbe59a;--one:#dbe7ec;--c1:#1c6fc4;--c2:#c4540f;--c3:#8a3fb5;--btn:#e3f0f7;--btn-t:#1f6f9a;--p1:#2a85b5;--p2:#1f6f9a;--p-t:#fff;--code-panel:#f6f8fa;--code-txt:#1f2933;--code-kw:#1f63b8;--code-num:#c45a12;--code-cm:#697583;--code-ln:#8a96a3;--code-on:#fbefc4;--code-soft:#fdf7e1;--code-edge:#1f63b8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f161b;--surface:#18222a;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#5fb2dd;--root:#f0c060;--danger:#ff938a;--good:#6bd69d;--good-bg:#1c4a34;--cur:#665417;--one:#2a3a45;--c1:#6fb3ff;--c2:#ff9d5c;--c3:#d59bf5;--btn:#1f3a4a;--btn-t:#a8dbf3;--p1:#74c0e6;--p2:#5fb2dd;--p-t:#0c1418;--code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f161b;--surface:#18222a;--ink:#e6edf1;--muted:#9dabb5;--line:#2e3c46;--accent:#5fb2dd;--root:#f0c060;--danger:#ff938a;--good:#6bd69d;--good-bg:#1c4a34;--cur:#665417;--one:#2a3a45;--c1:#6fb3ff;--c2:#ff9d5c;--c3:#d59bf5;--btn:#1f3a4a;--btn-t:#a8dbf3;--p1:#74c0e6;--p2:#5fb2dd;--p-t:#0c1418;--code-panel:#17202a;--code-txt:#e4eaf1;--code-kw:#73aaea;--code-num:#e6873e;--code-cm:#7d8896;--code-ln:#5f6a76;--code-on:#3d3517;--code-soft:#241f12;--code-edge:#73aaea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:auto;padding:22px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.mono,code,pre{font-family:"JetBrains Mono",ui-monospace,monospace;font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px;font-weight:600}
+button,select,textarea{font:inherit;font-size:16px}
+button{background:var(--btn);color:var(--btn-t);border:1px solid transparent;border-radius:8px;padding:7px 14px;min-height:44px;font-weight:500;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+button.pri{background:linear-gradient(var(--p1),var(--p2));color:var(--p-t);font-weight:600}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body><!--site-bar--><style>html{padding-top:40px!important}label,select{max-width:100%;min-width:0}@media(max-width:480px){label:has(select){flex-wrap:wrap}}</style><a href="../../" style="position:absolute;z-index:99;top:0;left:0;width:100%;height:40px;box-sizing:border-box;padding:10px max(16px,env(safe-area-inset-left));font:600 14px/20px system-ui,sans-serif;color:#a8dbf3;background:#17202a;text-decoration:none">&larr; DSA Viz</a><!--/site-bar--><div class="wrap">
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;margin-bottom:16px}header>div:first-child{flex:1 1 380px}
+h1{font-size:clamp(28px,4vw,38px);line-height:1.05;margin:0 0 6px}header p{margin:0;color:var(--muted);max-width:64ch}
+.tools,.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.tabs{margin-bottom:10px;align-items:center}.tabs>span{font-size:14px;color:var(--muted);width:66px}
+label{font-size:14px;color:var(--muted);display:grid;gap:3px}
+select,input{font:inherit;font-size:16px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px;max-width:100%}
+[hidden]{display:none!important}.tabs button[aria-pressed=true]{background:linear-gradient(var(--p1),var(--p2));color:var(--p-t);font-weight:600}
+#own{width:240px}#err{color:var(--danger)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;margin-top:6px}
+.code{background:var(--code-panel);padding:14px 0}.code h2{padding:0 16px;display:flex;justify-content:space-between;gap:10px}.code h2 span{color:var(--muted);font-weight:500;font-size:14px}
+.scroll{overflow-x:auto}#code{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}
+#code li{white-space:pre;padding:0 14px 0 13px;border-left:3px solid transparent}#code li.on{background:var(--code-on);border-color:var(--code-edge)}#code li.soft{background:var(--code-soft)}
+.kw{color:var(--code-kw)}.num{color:var(--code-num)}.cm{color:var(--code-cm);font-style:italic}
+#ctl{position:relative}@media(min-height:640px){#ctl{position:sticky;top:0;z-index:5;box-shadow:0 6px 14px -10px #0008}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#cnt{margin-right:auto;font-weight:600;font-variant-numeric:tabular-nums}
+.prog{height:6px;border-radius:3px;background:var(--line);margin:12px 0;overflow:hidden}#fill{height:100%;background:var(--accent)}
+#phase{font-size:13px;font-weight:600;text-transform:uppercase;color:var(--accent)}#note{margin:2px 0 10px;min-height:4.5em}
+#vars{display:flex;flex-wrap:wrap;gap:6px}#vars span{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+#chart{display:flex;gap:6px;align-items:end;height:150px}#chart>div{flex:1;max-width:60px;display:flex;flex-direction:column;justify-content:end;text-align:center;height:100%;font-size:13px}
+#chart i{display:block;background:var(--one);border:2px solid transparent;border-radius:4px 4px 0 0}#chart .now i{background:var(--cur);border-color:var(--ink)}#chart .own i{border-color:var(--c2);border-style:dashed}#chart small{color:var(--muted)}
+table{border-collapse:collapse;font-size:14px;text-align:center}th,td{border:1px solid var(--line);min-width:42px;height:32px;padding:0 6px}th{color:var(--muted);font-weight:500;white-space:nowrap}
+td.now{background:var(--cur);font-weight:600}td.new{background:var(--good-bg);font-weight:600}td.read{box-shadow:inset 0 0 0 3px var(--c1);font-weight:600}td.na{color:var(--muted);opacity:.55}
+#tables h3{font-size:14px;margin:12px 0 6px;color:var(--muted);font-weight:500}#tables h3:first-child{margin-top:0}
+#tbox{height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}#tree{display:block;margin:auto}
+#tree text{font:500 12px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#tree .n{cursor:pointer}#tree rect{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+#tree .done rect{fill:var(--good-bg);stroke:var(--good);stroke-width:1.5}#tree .base rect{stroke:var(--line)}#tree .memo rect{stroke:var(--root);stroke-dasharray:5 3}#tree .now rect{fill:var(--cur);stroke:var(--ink)}#tree .now text{fill:var(--ink)}
+#tree path{fill:none;stroke-width:2.5}#tree .el{font-size:11px;fill:var(--muted)}
+#stk{list-style:none;margin:0;padding:0;font-size:13px}#stk li{border:1px solid var(--line);border-radius:8px;padding:5px 10px;margin-top:6px}#stk li:last-child{background:var(--cur);border-color:transparent;font-weight:600}
+.cap{font-size:14px;color:var(--muted);margin:8px 0 0}#thead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}#thead h2{margin:0}
+@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.right{order:-1}}
+
+#con h2{font-size:22px;line-height:1.2;margin-bottom:6px}#con h3{font-size:17px;margin:0 0 6px}#con p{max-width:70ch;margin:0 0 12px}#con svg{display:block;max-width:100%;height:auto}
+#con svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#con svg .m{fill:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}.cols>div{border:1px solid var(--line);border-radius:10px;padding:14px}
+#con pre{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:13px;line-height:1.8;overflow-x:auto}
+#con table{margin:4px 0}#con td.ok{cursor:pointer}#con td.ok:hover{text-decoration:underline}#con .need{margin:10px 0 8px;padding:8px 12px;border-left:3px solid var(--c1);background:var(--bg);border-radius:0 8px 8px 0}h3.nd{margin:12px 0 6px!important}.st{margin:0 0 12px;padding-left:20px}.st ul{padding-left:20px;margin:4px 0 0;list-style:circle}.st li,#con .st li{margin:0 0 4px}.fx,#con pre.fx{margin:0;padding:10px 12px;border-radius:8px;background:var(--code-panel);color:var(--code-txt);font-size:12.5px;line-height:1.65;overflow-x:auto;border:1px solid var(--line)}#fxp h3,#con .sf h3{font-size:14px;color:var(--muted);font-weight:500;margin:0 0 6px}#chart.ln{display:block;height:auto}#chart.ln svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#chart.ln svg .m{fill:var(--muted)}#con .sf h3:not(:first-child){margin-top:14px}.sf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:18px 24px;align-items:start}#con .sf table{margin:0}#con .sf th{padding:4px 8px;line-height:1.35}#con .sf td{padding:0 8px;white-space:nowrap;font-weight:500}.sk{display:inline-block;width:16px;height:16px;border:1px solid var(--line);border-radius:4px;vertical-align:-3px}.sk.new{background:var(--good-bg)}#con .big{font-size:19px;font-weight:600;color:var(--good)}#con li{margin-bottom:6px;max-width:75ch}
+
+.lc{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}.chips span{border:1px solid var(--line);border-radius:999px;padding:2px 12px;font-size:14px}
+#question h2{font-size:22px;line-height:1.2;margin-bottom:8px}#question p{max-width:70ch;margin:0 0 12px}#question li{margin-bottom:5px;max-width:75ch}#question h3{font-size:16px;font-weight:600;margin:18px 0 8px}#question .exm{border-left:2px solid var(--line);padding-left:16px;margin-bottom:18px}#question svg text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}#question svg .m{fill:var(--muted)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.head h2{margin:0}
+summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;min-height:44px;padding:4px 8px;border-radius:8px;font-weight:600}summary::-webkit-details-marker{display:none}summary:hover{background:var(--btn)}summary::before{content:"";flex:none;border-left:8px solid var(--ink);border-block:5px solid transparent;margin:0 4px;transition:transform .15s}details[open]>summary::before{transform:rotate(90deg)}
+.tabs>.by{width:auto;white-space:nowrap;margin-left:12px}@media(max-width:480px){.tabs>.by{margin:0;width:100%}}.cx{width:100%;border-collapse:collapse;font:14px/1.45 "Schibsted Grotesk",system-ui,sans-serif;text-align:left;margin-top:12px;color:var(--ink)}.cx th,.cx td{border:0;border-top:1px solid var(--line);padding:7px 16px;height:auto;min-width:0;text-align:left;vertical-align:top}.cx th{color:var(--muted);font-weight:500;width:1%;white-space:nowrap;font-size:14px}.cx td:nth-child(2){font-weight:600;width:1%;white-space:nowrap}.hl{color:inherit;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}.hl:hover{color:var(--accent)}.fl{display:block;min-height:1.65em}.mark{outline:3px solid transparent;outline-offset:4px;border-radius:8px;animation:mark 2s ease-out}@keyframes mark{0%,60%{outline-color:var(--c1)}100%{outline-color:transparent}}section.mark{outline-offset:0;border-radius:12px}.lang>summary{font-size:20px}.grp>summary{font-size:17px}.kids{border-left:1px solid var(--line);margin-left:15px}.kids{padding-left:12px}.kids summary span{color:var(--muted);font-weight:400;font-size:14px}.kids .code{border:1px solid var(--line);border-radius:10px;margin:4px 0 14px;padding:8px 0 12px}.cp{display:flex;flex-wrap:wrap;justify-content:flex-end;padding:0 10px 4px}@media(max-width:480px){.kids{padding-left:2px;margin-left:8px}}
+.src{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.9;color:var(--code-txt);width:max-content;min-width:100%}.src li{white-space:pre;padding:0 14px 0 16px}
+
+svg.row{max-width:none!important}svg.row text{font:500 13px "JetBrains Mono",monospace;fill:var(--ink);text-anchor:middle}svg.row .m{fill:var(--muted)}
+svg.row rect{fill:var(--one);stroke:transparent;stroke-width:2}svg.row .did rect{fill:var(--good-bg);stroke:var(--good)}svg.row .now rect{fill:var(--cur);stroke:var(--ink)}svg.row .read rect{stroke:var(--c1);stroke-width:3}svg.row .bad rect{stroke:var(--danger);stroke-width:3;stroke-dasharray:5 3}svg.row .max rect{fill:none;stroke:var(--line);stroke-dasharray:4 3}
+#con svg.row .cl,#question svg.row .cl,svg.row .cl{fill:var(--good);font-weight:600}svg.row .max text{font-size:11px}svg.row .ar{fill:none;stroke:var(--c1);stroke-width:2}
+#con .cols+.cap{margin-top:12px}#con h3{margin-top:10px}#con .cols h3{margin-top:0}#con .cap{margin-bottom:8px}.an{background:var(--good-bg);font-weight:600}.cmp{text-align:left}.cmp td,.cmp th{padding:6px 12px}#err:empty{display:none}#err{margin:0 0 8px}.tabs>.by{font-size:14px;color:var(--muted)}#arr td,#tab td{white-space:nowrap}
+</style>
+<header><div><h1><a class="lc" href="https://codeforces.com/contest/2305/problem/C" target="_blank" rel="noopener" title="Open on Codeforces">2305C. Who Clapped?</a></h1><div class="chips" style="margin:10px 0"><span>Rated 1000</span><span>constructive algorithms</span><span>greedy</span><span>implementation</span><span>math</span></div><p id="how"></p></div>
+<div class="tools"><div class="tools" id="tools"><label>Times heard<select id="ex"></select></label><label id="ownl" hidden>Your times<input id="own" value="1, 0, 1, 2, 1" autocomplete="off"></label><button id="run" type="button" hidden>Run</button></div><button id="theme" type="button">Dark theme</button></div></header>
+<p id="err" role="alert"></p>
+<nav class="tabs" aria-label="Sections"><div class="tabs" style="margin:0" id="who"></div></nav>
+<main id="steps" hidden>
+<div><section class="panel code"><h2><b id="ctitle"></b><span>C++</span></h2><div class="scroll"><ol id="code" class="mono"></ol></div><div id="cxs"></div></section>
+<section class="panel" id="fxp"><h2>Idea and formula</h2><div id="fst"></div><h3>Rules</h3><div id="ffx"></div></section></div>
+<div class="right">
+<section class="panel" id="ctl"><div class="bar"><span id="cnt"></span><button id="rs" type="button">Restart</button><button id="pv" type="button">Previous</button><button id="nx" type="button" class="pri">Next</button><button id="sk" type="button">Next person</button></div><div class="prog"><div id="fill"></div></div><div id="phase"></div><p id="note" aria-live="polite"></p><div id="vars" class="mono"></div></section>
+<section class="panel"><h2>The row of people</h2><div id="crow"></div><p class="cap">The number on a bar is the time heard; P1 is person 1. Yellow is the current person, a blue outline is the neighbour being read, green must clap, dashed red is an impossible gap.</p></section>
+<section class="panel"><h2>Array a</h2><div class="scroll mono" id="arr"></div><p class="cap">Yellow is the current box, a blue outline was just read. MAX is INT_MAX. Faded boxes hold no person.</p></section>
+<section class="panel"><h2>What each check found</h2><div class="scroll mono" id="tab"></div><p class="cap">Green was just written. A dot is not worked out yet. P1 is person 1, and "none" means there is no neighbour on that side.</p></section>
+</div></main>
+<div id="con" hidden>
+<section class="panel"><h2>A clap spreads one person per second</h2><p>Person 3 claps at time 2. The sound walks outwards, one step each second.</p><div data-row="4,3,2,3,4,5" data-clap="3" data-arr="3>2,2>1,3>4,4>5,5>6"></div><p class="cap">The number on a bar is the time that person first hears a clap. Green clapped. Arrows show the sound moving.</p>
+<ul class="st"><li><b>Heard first</b>: only the earliest clap counts. Later ones change nothing.</li><li><b>Own clap</b>: you hear it at once, with no delay.</li><li><b>Report</b> <code>a[i]</code>: the time of that first clap for person <code>i</code>.</li><li><b>Possible</b>: some set of claps gives every person exactly their reported time.</li><li><b>What we count</b>: people who clapped, as few as possible.</li></ul>
+<h3>Trap: one wrong report spoils the row</h3><div data-row="1,0,1,3" data-bad="3,4"></div><p>Person 3 heard something at 1, so person 4 hears it by 2. A report of 3 is impossible, and the answer is <code>-1</code>.</p></section>
+
+<section class="panel"><h2>The lowest points are the people who clapped</h2><p>Draw each time as a bar. Sound starts at the bottom of a valley and climbs by 1 on each side.</p><div data-row="2,1,2,3,2,1,1" data-clap="2,6,7" data-arr="2>1,2>3,3>4,6>5"></div><p class="big mono">3 low points, so 3 claps</p><p>Person 4 hears person 2 and person 6 at the same moment: <code>1 + 2 = 3</code> both ways.</p></section>
+
+<section class="panel"><h2>Each person only looks at two neighbours</h2><p>Sound from far away must pass through a neighbour first. So three cases cover everything.</p><div class="cols"><div><h3>A neighbour is earlier: silent</h3><div data-row="1,2,3" data-now="2" data-arr="1>2"></div><p>Person 2 heard the sound that passed person 1. No clap needed.</p></div><div><h3>Both are later: must clap</h3><div data-row="2,1,2" data-now="2" data-clap="2"></div><p>Nobody near heard it earlier, so the sound began at person 2.</p></div><div><h3>A neighbour is equal: must clap</h3><div data-row="2,1,1" data-now="2" data-clap="2,3"></div><p>A clap by person 3 at time 1 arrives at time 2. Too late, so person 2 clapped too.</p></div></div><p class="cap">The yellow bar is the person being decided, person 2.</p></section>
+
+<section class="panel"><h2>Trying every group of clappers is far too slow</h2><div class="cols"><div><h3>Simple way</h3><ul class="st"><li>Each person claps or not: <code>2<sup>n</sup></code> groups.</li><li>For 20 people that is already 1,048,576 groups.</li><li>At <code>n = 200,000</code> it can never finish.</li></ul></div><div><h3>Better, still slow</h3><ul class="st"><li>For each person, look at all others to see who was heard.</li><li>That is <code>n × n = 4 × 10<sup>10</sup></code> looks.</li><li>The limit is 1 second, about 10<sup>8</sup> simple steps.</li></ul></div><div><h3>Neighbours only</h3><ul class="st"><li>Sound always arrives through a neighbour.</li><li>So two looks per person are enough.</li><li>About <code>3 × n = 600,000</code> looks in total.</li></ul></div></div><p class="cap">That is how you get to the idea: ask "who told me?" and notice it can only be the person next to you.</p></section>
+
+<section class="panel"><h2 data-m="simple">Two rules solve it</h2><div class="sf"><div><h3>Variables</h3><div data-vars></div><h3>Rules</h3><div data-fx></div></div><div><h3>Rule 1: a gap of 2 or more is impossible</h3><div data-row="1,3" data-bad="1,2"></div><p>If you hear a clap at time 1, your neighbour hears it by time 2. This works in both directions, so neighbours differ by 0 or 1.</p><h3>Rule 2: nobody next to you was earlier</h3><div data-row="2,1,2" data-clap="2"></div><p><code>a[i] &lt;= a[i-1]</code> and <code>a[i] &lt;= a[i+1]</code> means you clapped. At the ends, the missing neighbour is ignored.</p></div></div></section>
+
+<section class="panel"><h2>One full example, start to finish</h2><p><code>a = [2, 1, 2, 3, 2, 1, 1]</code></p><div class="cols"><div><h3>1. Check the gaps</h3><div data-row="2,1,2,3,2,1,1"></div><p>Gaps: 1, 1, 1, 1, 1, 0. None is above 1, so the reports can be true.</p></div><div><h3>2. Mark who must clap</h3><div data-row="2,1,2,3,2,1,1" data-clap="2,6,7"></div><p>Persons 2, 6 and 7 have no earlier neighbour. Count = 3.</p></div><div><h3>3. Send the sound and compare</h3><div data-row="2,1,2,3,2,1,1" data-clap="2,6,7" data-arr="2>1,2>3,3>4,6>5"></div><p>1 hears 2 at 1+1 = 2. 3 hears 2 at 2. 4 hears 2 at 1+2 = 3. 5 hears 6 at 2. All match.</p></div></div></section>
+
+<section class="panel"><h2>Why the count is exactly right</h2><div class="cols"><div><h3>Fewer claps cannot work</h3><ul class="st"><li>Say person <code>i</code> first heard someone else's clap.</li><li>It passed a neighbour one second before.</li><li>So that neighbour's time is smaller than <code>a[i]</code>.</li><li>No smaller neighbour means it was <code>i</code>'s own clap.</li></ul></div><div><h3>These claps are enough</h3><div data-row="1,2,3,4" data-clap="1" data-arr="4>3,3>2,2>1"></div><ul class="st"><li>From person 4, keep stepping to a smaller neighbour: 4, 3, 2, 1.</li><li>By rule 1 each step drops the time by exactly 1.</li><li>The walk ends at someone who claps, here at time 1.</li><li>3 steps away, so the sound arrives at 1 + 3 = 4. Exactly right.</li></ul></div><div><h3>Nobody hears a clap too early</h3><ul class="st"><li>Times change by at most 1 per person.</li><li>So <code>a[i]</code> is at most <code>a[j] + |i − j|</code>.</li><li>That right side is when <code>j</code>'s clap reaches <code>i</code>.</li><li>So it never arrives before <code>a[i]</code>.</li></ul></div></div><p class="cap">The proof follows the <a href="https://codeforces.com/blog/entry/160173" target="_blank" rel="noopener" style="color:var(--accent)">official editorial</a>, retold here in simpler words.</p></section>
+
+<section class="panel"><h2 data-m="short">Reading the short version, piece by piece</h2><p>It is the same two rules, squeezed into one loop.</p><ul class="st"><li><code>vector&lt;int&gt; a(n + 2, INT_MAX)</code><ul><li>Adds a box on each side, <code>a[0]</code> and <code>a[n+1]</code>, holding a huge number.</li><li>The end people then have a "neighbour" who is never earlier, so no <code>if</code> is needed.</li></ul></li><li><code>ok &amp;= i == 1 || abs(a[i] - a[i - 1]) &lt;= 1;</code><ul><li>C++ reads it as <code>ok = ok &amp; ( (i == 1) || (gap &lt;= 1) )</code>.</li><li><code>i == 1 ||</code>: person 1 has no left neighbour. The left part is true, so the right part is skipped.</li><li><code>&amp;=</code>: once <code>ok</code> is false it stays false.</li></ul></li><li><code>ans += a[i] &lt;= min(a[i - 1], a[i + 1]);</code><ul><li>The comparison is done first. True counts as 1, false as 0.</li><li>Being at most the smaller neighbour means being at most both.</li></ul></li><li><code>ok ? ans : -1</code><ul><li>Means: if <code>ok</code> then <code>ans</code>, else <code>-1</code>.</li></ul></li></ul><div data-row="M,2,1,2,M" data-zero="1" data-clap="3"></div><p class="cap">For <code>a = [2, 1, 2]</code> the array has 5 boxes. MAX is <code>INT_MAX</code>, in box 0 and box 4.</p></section>
+
+<section class="panel"><h2>Small cases all follow the same rules</h2><div class="cols"><div><h3>One person: always 1</h3><div data-row="5" data-clap="1"></div><p>No neighbours, and at least one clap is needed.</p></div><div><h3>All equal: everybody</h3><div data-row="3,3" data-clap="1,2"></div><p>A neighbour's clap would come at 4, not 3.</p></div><div><h3>A straight slope: 1</h3><div data-row="0,1,2,3" data-clap="1" data-arr="1>2,2>3,3>4"></div><p>Only the lowest end clapped.</p></div></div></section>
+
+<section class="panel"><h2>Things you do not need</h2><ul class="st"><li><b>Choosing clap times.</b> A person who must clap does it at <code>a[i]</code>. Earlier would change their own report, later would be too late.</li><li><b>Simulating the sound.</b> The proof above says every time will match.</li><li><b>A special loop direction.</b> Each check only reads <code>a</code> and never changes it, so right to left gives the same count.</li></ul><div data-row="2,1,2" data-now="2" data-read="1,3"></div><p class="cap">The decision for person 2 reads persons 1 and 3 only (blue outline), and both are ready before the loop begins.</p></section>
+
+<section class="panel"><h2>Same speed, different style</h2><div class="scroll"><table class="cmp"><tr><th>Method</th><th>Time</th><th>Extra space</th></tr><tr><td>Every group of clappers</td><td>O(2ⁿ · n²)</td><td>O(n)</td></tr><tr><td>Simple version (C++, Python)</td><td>O(n)</td><td>O(1)</td></tr><tr><td>Short version (C++)</td><td>O(n)</td><td>O(1)</td></tr></table></div><p class="cap">Extra space leaves out the array <code>a</code>, which takes O(n). Each person is checked a fixed number of times, so the time grows in step with n.</p></section>
+
+<section class="panel"><h2>Easy ways to slip</h2><ul class="st"><li><b>Using <code>&lt;</code> in place of <code>&lt;=</code>.</b> For <code>[0, 0, 0]</code> it counts 0, but the answer is 3.</li><li><b>Writing <code>ok =</code> in place of <code>ok &amp;=</code>.</b> For <code>[0, 2, 2]</code> the last good gap would hide the bad one.</li><li><b>Dropping <code>i == 1 ||</code>.</b> Person 1 is then compared with <code>INT_MAX</code>, and almost every row prints -1.</li><li><b>Stopping while still reading.</b> If you leave at the first bad gap before all <code>n</code> numbers are read, the next test case starts in the wrong place.</li><li><b>Reading past the end.</b> In the simple version, <code>i &gt; 1 &amp;&amp;</code> and <code>i &lt; n &amp;&amp;</code> must come first.</li></ul></section>
+</div>
+<section class="panel" id="codes" hidden><div class="head"><h2>All solutions</h2><div class="tools"><button type="button" id="oa">Open all</button><button type="button" id="ca">Close all</button></div></div><div id="tog"></div></section>
+<div class="panel" id="question">
+<h2><a class="lc" href="https://codeforces.com/contest/2305/problem/C" target="_blank" rel="noopener" title="Open on Codeforces">2305C. Who Clapped?</a></h2>
+<div class="chips"><span>Rated 1000</span><span><a class="lc" href="https://codeforces.com/contest/2305" target="_blank" rel="noopener">Codeforces Round 1143 (Div. 3)</a></span><span>Problem C</span><span>constructive algorithms</span><span>greedy</span><span>implementation</span><span>math</span></div>
+<p class="cap">Explained in our own words. Click the title for the original on Codeforces.</p>
+<p><code>n</code> people stand in one row, numbered 1 to <code>n</code> from left to right.</p>
+<ul><li>Each person may clap <b>once</b>, at a whole-number time 0 or later, or stay silent.</li><li>At least one person claps. Several may clap at the same time.</li><li>Sound moves <b>one person per second</b>. If person <code>j</code> claps at time <code>s</code>, person <code>i</code> hears it at time <code>s + |i − j|</code>.</li><li>You hear your own clap at once.</li><li>Person <code>i</code> reports <code>a[i]</code>, the time they heard a clap for the <b>first</b> time.</li></ul>
+<p>Can all the reports be true together? If yes, print the <b>smallest</b> number of people who could have clapped. If no, print <code>-1</code>.</p>
+<h3>Input and output</h3>
+<ul><li>The first line has <code>t</code>, the number of test cases.</li><li>Each test case has <code>n</code> on one line, then the <code>n</code> times <code>a[1] … a[n]</code> on the next.</li><li>Print one answer per line.</li></ul>
+<p class="cap">The three examples below are our own, not the samples from Codeforces.</p>
+<h3>Example 1</h3><div class="exm"><div data-row="2,1,2,3,2,1,1" data-clap="2,6,7"></div><p><b>Input:</b> <span class="mono">n = 7, a = [2,1,2,3,2,1,1]</span></p><p><b>Output:</b> <span class="mono">3</span></p><p><b>Explanation:</b> persons 2, 6 and 7 clap at time 1. Everyone else hears one of them at exactly the reported time, and no two people could do it alone.</p></div>
+<h3>Example 2</h3><div class="exm"><div data-row="1,0,1,3" data-bad="3,4"></div><p><b>Input:</b> <span class="mono">n = 4, a = [1,0,1,3]</span></p><p><b>Output:</b> <span class="mono">-1</span></p><p><b>Explanation:</b> person 3 heard a clap at time 1. That sound reaches person 4 at time 2 at the latest, so a report of 3 cannot be true.</p></div>
+<h3>Example 3</h3><div class="exm"><div data-row="0,0,0" data-clap="1,2,3"></div><p><b>Input:</b> <span class="mono">n = 3, a = [0,0,0]</span></p><p><b>Output:</b> <span class="mono">3</span></p><p><b>Explanation:</b> a clap from a neighbour arrives one second late. To hear something at time 0, each person had to clap.</p></div>
+<h3>Constraints</h3><ul><li><code>1 &lt;= t &lt;= 10<sup>4</sup></code></li><li><code>1 &lt;= n &lt;= 2 * 10<sup>5</sup></code></li><li>The sum of <code>n</code> over all test cases is at most <code>2 * 10<sup>5</sup></code></li><li>Time limit 1 second, memory limit 256 MB</li></ul><p class="cap">The limit on <code>a[i]</code> is on the original page; we could not confirm it here.</p>
+
+</div>
+</div>
+<script>{
+const CODE={"simple": "#include <bits/stdc++.h>\nusing namespace std;\n\n// Returns the answer for one row. People are numbered 1 to n.\nint solve(int n, vector<int>& a) {\n    // Rule 1: neighbours can differ by at most 1\n    for (int i = 2; i <= n; i++) {\n        int diff = abs(a[i] - a[i - 1]);\n        if (diff > 1) {\n            return -1;\n        }\n    }\n\n    // Rule 2: count the people who must have clapped\n    int claps = 0;\n    for (int i = 1; i <= n; i++) {\n        bool mustClap = true;\n        if (i > 1 && a[i - 1] < a[i]) {\n            mustClap = false;  // the left neighbour heard it first\n        }\n        if (i < n && a[i + 1] < a[i]) {\n            mustClap = false;  // the right neighbour heard it first\n        }\n        if (mustClap) {\n            claps++;\n        }\n    }\n    return claps;\n}\n\nint main() {\n    int t;\n    cin >> t;\n    while (t--) {\n        int n;\n        cin >> n;\n        vector<int> a(n + 1);  // a[0] is not used\n        for (int i = 1; i <= n; i++) {\n            cin >> a[i];\n        }\n        cout << solve(n, a) << \"\\n\";\n    }\n}\n", "short": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int t, n;\n    cin >> t;\n    for (int tc = 0; tc < t; ++tc) {\n        cin >> n;\n        vector<int> a(n + 2, INT_MAX);\n        for (int i = 1; i <= n; ++i)\n            cin >> a[i];\n        bool ok = true;\n        int ans = 0;\n        for (int i = 1; i <= n; ++i) {\n            ok &= i == 1 || abs(a[i] - a[i - 1]) <= 1;\n            ans += a[i] <= min(a[i - 1], a[i + 1]);\n        }\n        cout << (ok ? ans : -1) << endl;\n    }\n}\n", "py": "import sys\ninput = sys.stdin.readline\n\n# Returns the answer for one row. People are numbered 1 to n.\ndef solve(n, a):\n    # Rule 1: neighbours can differ by at most 1\n    for i in range(2, n + 1):\n        diff = abs(a[i] - a[i - 1])\n        if diff > 1:\n            return -1\n\n    # Rule 2: count the people who must have clapped\n    claps = 0\n    for i in range(1, n + 1):\n        must_clap = True\n        if i > 1 and a[i - 1] < a[i]:\n            must_clap = False  # the left neighbour heard it first\n        if i < n and a[i + 1] < a[i]:\n            must_clap = False  # the right neighbour heard it first\n        if must_clap:\n            claps += 1\n    return claps\n\nt = int(input())\nfor _ in range(t):\n    n = int(input())\n    a = [0] + list(map(int, input().split()))  # a[0] is not used\n    print(solve(n, a))\n"};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EX=[[2,1,2,3,2,1,1],[1,0,1,3],[0,0,0],[3,2,1,0,1],[5]];
+const M={simple:{name:'Simple version',how:'Check every gap first, then count the people who have no earlier neighbour.'},short:{name:'Short version',how:'The same two rules in one loop, with a huge number standing in for the missing neighbours.'}};
+// each step names code lines by meaning; every piece of text must match exactly one line
+const LINES={
+simple:{read:'cin >> a[i];',call:'cout << solve(n, a)',fn:'int solve(',l1:'for (int i = 2;',diff:'int diff =',if1:'if (diff > 1)',bad:'return -1;',init:'int claps = 0;',must:'bool mustClap = true;',il:'if (i > 1',fl:'// the left neighbour',ir:'if (i < n',fr:'// the right neighbour',im:'if (mustClap)',inc:'claps++;',ret:'return claps;'},
+short:{vec:'vector<int> a(n + 2',read:'cin >> a[i];',ok:'bool ok = true;',init:'int ans = 0;',loop:'++i) {',gap:'ok &=',add:'ans +=',out:'cout <<'}};
+const SRC={},AT={};let broken='';
+for(const k in CODE)SRC[k]=CODE[k].replace(/\n$/,'').split('\n');
+for(const m in LINES){AT[m]={};for(const k in LINES[m]){const h=SRC[m].flatMap((l,i)=>l.includes(LINES[m][k])?[i]:[]);if(h.length!==1)broken+=` ${m}.${k}: ${h.length} lines.`;AT[m][k]=h[0]}}
+const CX={simple:[['O(n)','n − 1 gap checks, then 2 looks for each person'],['O(n)','the array a; solve itself keeps only diff, claps and mustClap']],short:[['O(n)','one loop, 2 checks for each person'],['O(n)','the array a with n + 2 boxes; otherwise only ok and ans']],py:[['O(n)','n − 1 gap checks, then 2 looks for each person'],['O(n)','the list a; solve itself keeps only diff, claps and must_clap']]};
+const cx=k=>`<table class="cx"><tr><th>Time</th>${CX[k][0].map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>Space</th>${CX[k][1].map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
+const VARS=k=>`<ul class="st"><li><code>a[i]</code> = the time person <code>i</code> first heard a clap, <code>i</code> from 1 to n</li>`+(k==='short'?`<li><code>a[0]</code>, <code>a[n+1]</code> = <code>INT_MAX</code>, a neighbour who is never earlier</li><li><code>ok</code> = have all gaps been fine so far?</li><li><code>ans</code> = people who must have clapped so far</li></ul>`:`<li><code>diff</code> = gap between person <code>i</code> and the one before</li><li><code>mustClap</code> = true until an earlier neighbour is found</li><li><code>claps</code> = people who must have clapped so far</li></ul>`);
+const FX=`# Rule 1
+if |a[i] - a[i-1]| > 1 for any i:
+    answer = -1
+
+# Rule 2
+person i claps when
+    a[i] <= a[i-1]     # left is not earlier
+    a[i] <= a[i+1]     # right is not earlier
+
+answer = number of people who clap`;
+const READS=`gap for i   ← a[i-1], a[i]
+claps for i ← a[i-1], a[i], a[i+1]
+# nothing in a is ever changed`;
+const pre=s=>`<pre class="fx mono">${s.split('\n').map(l=>{const c=l.indexOf('#');l=esc(l);const d=l.indexOf('#');return c<0?l:l.slice(0,d)+'<span class="cm">'+l.slice(d)+'</span>'}).join('\n')}</pre>`;
+// ---------- drawing a row of people ----------
+function row(a,o={}){
+ const W=37,n=a.length,num=a.filter(x=>x!=='M'),mx=Math.max(1,...num),base=128,ar=o.arr||[],H=ar.length?206:178,f=o.zero?0:1,has=(k,p)=>(o[k]||[]).includes(p);
+ const X=p=>(p-f)*W+W/2+2;
+ return `<div class="scroll"><svg class="row" width="${n*W+4}" height="${H}" viewBox="0 0 ${n*W+4} ${H}" role="img" aria-label="Times: ${a.join(', ').replace(/M/g,'INT_MAX')}${o.clap?.length?'. Clapped: '+o.clap.map(p=>'person '+(o.zero?p-1:p)).join(', '):''}">`+a.map((v,i)=>{const p=i+f,q=i+1,h=v==='M'?98:v/mx*84+6,y=base-h,c=has('now',q)?'now':has('clap',q)?'clap':'';
+  return `<g class="${c} ${has('bad',q)?'bad':''} ${has('read',q)?'read':''} ${has('clap',q)?'did':''} ${v==='M'?'max':''}"><rect x="${X(p)-14}" y="${y}" width="28" height="${h}" rx="4"/><text x="${X(p)}" y="${y-7}">${v==='M'?'MAX':v}</text><text class="m" x="${X(p)}" y="${base+18}">${o.zero?'':'P'}${p}</text>${has('clap',q)?`<text class="cl" x="${X(p)}" y="${base+36}">clap</text>`:''}</g>`}).join('')
+ +ar.map(s=>{const[i,j]=s.split('>').map(Number),d=j>i?1:-1,x1=X(i)+d*8,x2=X(j)-d*8,y=188;return `<path class="ar" d="M${x1} ${y}H${x2}M${x2-d*6} ${y-5}L${x2} ${y}L${x2-d*6} ${y+5}"/>`}).join('')+'</svg></div>'}
+const ints=s=>s?s.split(',').map(Number):[];
+document.querySelectorAll('[data-row]').forEach(e=>{const d=e.dataset;e.innerHTML=row(d.row.split(',').map(x=>x==='M'?x:+x),{clap:ints(d.clap),bad:ints(d.bad),now:ints(d.now),read:ints(d.read),arr:d.arr?d.arr.split(','):[],zero:d.zero})});
+// ---------- simulation ----------
+function simulate(m,a){
+ const n=a.length,S=[],A=i=>a[i-1],gap=Array(n+1).fill('·'),L=Array(n+1).fill('·'),R=Array(n+1).fill('·'),C=Array(n+1).fill('·'),clap=[],short=m==='short';
+ const push=(phase,lines,note,o={})=>S.push({phase,lines,note,gap:[...gap],L:[...L],R:[...R],C:[...C],clap:[...clap],vars:{},now:[],read:[],bad:[],w:'',...o});
+ const list=`[${a.join(', ')}]`;
+ const sides=i=>{L[i]=i===1?'none':A(i-1)<A(i)?'yes':'no';R[i]=i===n?'none':A(i+1)<A(i)?'yes':'no'};
+ if(short){
+  push('Read the row',['vec','read'],`n = ${n}, so a gets ${n+2} boxes, all INT_MAX. The times ${list} go into boxes 1 to ${n}. Boxes 0 and ${n+1} keep INT_MAX.`,{vars:{n}});
+  push('Start values',['ok','init'],'No bad gap seen yet, so ok = true. Nobody is counted yet, so ans = 0.',{vars:{n,ok:true,ans:0}});
+  let ok=true,ans=0;
+  for(let i=1;i<=n;i++){
+   const was=ok,g=i===1?null:Math.abs(A(i)-A(i-1)),fine=i===1||g<=1;ok=ok&&fine;gap[i]=i===1?'none':g;
+   push('Rule 1: the gap',['gap','loop'],i===1?'i == 1 is true: person 1 has no left neighbour. The part after || is skipped, and ok stays true.':`i == 1 is false, so look at the gap: |${A(i)} − ${A(i-1)}| = ${g}. ${g<=1?'That is at most 1: true.':'That is more than 1: false.'} ok = ${was} & ${fine} = ${ok}.`,{i,now:[i],read:i>1?[i-1]:[],bad:fine?[]:[i-1,i],w:'gap',vars:{n,i,ok,ans}});
+   const l=i===1?'INT_MAX':A(i-1),r=i===n?'INT_MAX':A(i+1),mn=Math.min(i===1?Infinity:A(i-1),i===n?Infinity:A(i+1)),t=A(i)<=mn;ans+=+t;if(t)clap.push(i);sides(i);C[i]=t?'yes':'no';
+   push('Rule 2: who claps',['add','loop'],`min(${l}, ${r}) = ${mn===Infinity?'INT_MAX':mn}. Is ${A(i)} <= ${mn===Infinity?'INT_MAX':mn}? ${t?'Yes, so true adds 1':'No, so false adds 0'}. ans = ${ans}.`,{i,now:[i],read:[i-1,i+1].filter(x=>x>=1&&x<=n),w:'C',vars:{n,i,ok,ans}})}
+  push('Print',['out'],ok?`ok is true, so print ans = ${ans}.`:`ok is false, so print -1. The count ${ans} is thrown away.`,{vars:{n,ok,ans},ans:ok?ans:-1,end:1,clap:ok?[...clap]:[]});return S}
+ push('Read the row',['read'],`n = ${n}. The times ${list} go into a[1] to a[${n}].`,{vars:{n}});
+ push('Call solve',['call','fn'],`Ask solve for the answer of this row.`,{vars:{n}});
+ if(n===1)push('Rule 1: gaps',['l1'],'i starts at 2, but there is only 1 person. The loop does nothing.',{vars:{n}});
+ for(let i=2;i<=n;i++){const g=Math.abs(A(i)-A(i-1));gap[i]=g;
+  push('Rule 1: gaps',['diff','if1','l1'],`Persons ${i-1} and ${i}: |${A(i)} − ${A(i-1)}| = ${g}. ${g>1?'More than 1, so this cannot happen.':'At most 1, fine.'}`,{i,now:[i],read:[i-1],bad:g>1?[i-1,i]:[],w:'gap',vars:{n,i,diff:g}});
+  if(g>1){push('Impossible',['bad','if1'],`Stop here and return -1. Person ${A(i)>A(i-1)?i:i-1} would have heard the clap by time ${Math.min(A(i),A(i-1))+1}, not ${Math.max(A(i),A(i-1))}.`,{i,bad:[i-1,i],vars:{n,i,diff:g}});
+   push('Print',['call'],'Print -1.',{bad:[i-1,i],vars:{n},ans:-1,end:1});return S}}
+ let claps=0;push('Start counting',['init'],'Every gap is fine, so the reports can be true. Start with claps = 0.',{vars:{n,claps}});
+ for(let i=1;i<=n;i++){let must=true;
+  const le=i>1&&A(i-1)<A(i);L[i]=i===1?'none':le?'yes':'no';if(le)must=false;
+  push('Look left',[...(le?['fl','il']:['il']),'must'],`Person ${i}, time ${A(i)}. `+(i===1?'There is no left neighbour, so mustClap stays true.':le?`Person ${i-1} heard it at ${A(i-1)}, which is earlier. The sound came from there: mustClap = false.`:`Person ${i-1} has time ${A(i-1)}, not earlier. mustClap stays true.`),{i,now:[i],read:i>1?[i-1]:[],w:'L',vars:{n,i,mustClap:must,claps}});
+  const ri=i<n&&A(i+1)<A(i);R[i]=i===n?'none':ri?'yes':'no';if(ri)must=false;
+  push('Look right',ri?['fr','ir']:['ir'],i===n?`Person ${i} is the last one, so there is no right neighbour. mustClap stays ${must}.`:ri?`Person ${i+1} heard it at ${A(i+1)}, earlier than ${A(i)}: mustClap = false.`:`Person ${i+1} has time ${A(i+1)}, not earlier than ${A(i)}. mustClap stays ${must}.`,{i,now:[i],read:i<n?[i+1]:[],w:'R',vars:{n,i,mustClap:must,claps}});
+  if(must){claps++;clap.push(i)}C[i]=must?'yes':'no';
+  push('Decide',must?['inc','im']:['im'],must?`mustClap is true: person ${i} clapped at time ${A(i)}. claps = ${claps}.`:`mustClap is false: person ${i} can stay silent. claps stays ${claps}.`,{i,now:[i],w:'C',vars:{n,i,mustClap:must,claps}})}
+ push('Return',['ret'],`${claps} ${claps===1?'person':'people'} must have clapped, and that is also enough. Return ${claps}.`,{vars:{n,claps}});
+ push('Print',['call'],`Print ${claps}.`,{vars:{n,claps},ans:claps,end:1});return S}
+// ---------- code colours ----------
+const KW={cpp:new Set('using namespace int bool return for if else while true false vector abs min cin cout endl const auto void include'.split(' ')),py:new Set('import def return for if elif else while in not and or is None True False range int max min list map print abs len'.split(' '))};
+const hi=(l,g)=>l.replace(g==='py'?/(#.*)|("[^"]*")|([A-Za-z_]\w*)|(\d+)|([^\w#"]+)/g:/(\/\/.*)|("[^"]*")|([A-Za-z_]\w*)|(\d+)|([^\w"/]+|\/)/g,(a,c,s,w,d)=>c?`<span class="cm">${esc(a)}</span>`:d?`<span class="num">${a}</span>`:w&&KW[g].has(w)?`<span class="kw">${a}</span>`:esc(a));
+const lis=(k,g)=>SRC[k].map(l=>`<li>${hi(l,g)||' '}</li>`).join('');
+// ---------- views ----------
+const HASH={q:'question',k:'code',c:'concept'};let who='q',met='simple',S,at=0,P=EX[0],ex='0',last='';
+const hl=(tab,m,t)=>`<a class="hl" href="#${tab}-${m}">${t}</a>`;
+function draw(){const s=S[at],n=P.length,sh=met==='short';
+ $('cnt').textContent=`Step ${at+1} of ${S.length}`;$('fill').style.width=at/(S.length-1)*100+'%';$('rs').disabled=$('pv').disabled=at===0;$('nx').disabled=$('sk').disabled=at===S.length-1;
+ $('phase').textContent=s.phase;$('note').textContent=s.note;$('vars').innerHTML=Object.entries(s.vars).map(([k,v])=>`<span>${k} = ${v}</span>`).join('')+(s.end?`<span class="an">answer = ${s.ans}</span>`:'');
+ const li=$('code').children;for(const l of li)l.className='';s.lines.forEach((k,x)=>{const l=li[AT[met][k]];if(l&&!l.className)l.className=x?'soft':'on'});
+ const sc=$('crow').querySelector('.scroll')?.scrollLeft||0;$('crow').innerHTML=row(P,s);$('crow').querySelector('.scroll').scrollLeft=sc;
+ const ids=[...Array(n).keys()].map(i=>i+1),hd=sh?[0,...ids,n+1]:[0,...ids];
+ $('arr').innerHTML=`<table><tr><th>box</th>${hd.map(i=>`<th>a[${i}]</th>`).join('')}</tr><tr><th>time heard</th>${hd.map(i=>{const e=i<1||i>n;const edge=sh&&s.w==='C'&&s.i!=null&&Math.abs(i-s.i)===1;return `<td class="${s.now.includes(i)?'now':s.read.includes(i)||edge?'read':e?'na':''}">${e?(sh?'MAX':'unused'):P[i-1]}</td>`}).join('')}</tr></table>`;
+ const R=[['gap','left gap'],['L','left earlier?'],['R','right earlier?'],['C','must clap?']];
+ $('tab').innerHTML=`<table><tr><th></th>${ids.map(i=>`<th>P${i}</th>`).join('')}</tr>${R.map(([k,t])=>`<tr><th>${t}</th>${ids.map(i=>{const v=k==='gap'&&i===1?'none':s[k][i],now=s.i===i&&(s.w===k||sh&&s.w==='C'&&k!=='gap');return `<td class="${now?'new':v==='none'||v==='·'?'na':''}">${v}</td>`}).join('')}</tr>`).join('')}</table>`;
+ const w=$('tab'),c=w.querySelector('.new');if(c)w.scrollLeft=c.offsetLeft-w.clientWidth*.6}
+const go=k=>{at=Math.max(0,Math.min(S.length-1,k));draw()};
+const unmark=()=>document.querySelectorAll('.mark').forEach(x=>x.classList.remove('mark'));
+function load(k=0){unmark();const c=who!=='s';
+ for(const b of document.querySelectorAll('#who button'))b.setAttribute('aria-pressed',b.dataset.w?b.dataset.w===who:!c&&b.dataset.m===met);
+ $('con').hidden=who!=='c';$('codes').hidden=who!=='k';$('question').hidden=who!=='q';$('steps').hidden=$('tools').hidden=c;
+ const h=c?HASH[who]:'steps-'+met;if(!location.hash.slice(1).startsWith(h))try{history.replaceState(null,'','#'+h)}catch{}
+ $('how').textContent=c?'The problem: everyone in a row says when they first heard a clap. Can it be true, and how few people clapped?':M[met].how;
+ if(c)return;last=met;$('ctitle').innerHTML=hl('concept',met,M[met].name);$('code').innerHTML=lis(met,'cpp');$('cxs').innerHTML=cx(met);$('fst').innerHTML=VARS(met);
+ S=simulate(met,P);go(k)}
+$('ffx').innerHTML=pre(FX)+'<h3 class="nd">What each step reads</h3>'+pre(READS);
+document.querySelector('[data-vars]').innerHTML=VARS('simple');document.querySelector('[data-fx]').innerHTML=pre(FX);
+$('who').innerHTML=[['q','Question'],['k','Code'],['c','Concept']].map(([k,t])=>`<button type="button" data-w="${k}">${t}</button>`).join('')+'<span class="by">Step through:</span>'+Object.keys(M).map(m=>`<button type="button" data-m="${m}">${M[m].name}</button>`).join('');
+$('who').onclick=e=>{const{w,m}=e.target.dataset;if(w){who=w;load()}else if(m){const same=m===last;who='s';met=m;load(same?at:0)}};
+$('ex').innerHTML=EX.map((a,i)=>`<option value="${i}">[${a.join(', ')}]</option>`).join('')+'<option value="own">Your own …</option>';
+function parse(t){const a=t.replace(/[\[\]]/g,' ').trim().split(/[\s,]+/).filter(Boolean);if(!a.length)throw'Enter at least one time.';if(a.some(x=>!/^\d+$/.test(x)||+x>99))throw'Use whole numbers from 0 to 99, with commas between them.';if(a.length>12)throw'Use 12 people or fewer so the drawing stays readable.';return a.map(Number)}
+const runOwn=k=>{try{P=parse($('own').value);$('err').textContent='';load(k)}catch(e){if(typeof e!=='string')throw e;$('err').textContent=e}};
+const pick=(v,k=0)=>{ex=v;$('ex').value=v;$('ownl').hidden=$('run').hidden=v!=='own';if(v==='own')runOwn(k);else{P=EX[v]||EX[0];$('err').textContent='';load(k)}};
+$('ex').onchange=e=>pick(e.target.value);$('run').onclick=()=>runOwn(0);$('own').onkeydown=e=>{if(e.key==='Enter')runOwn(0)};
+$('rs').onclick=()=>go(0);$('pv').onclick=()=>go(at-1);$('nx').onclick=()=>go(at+1);
+$('sk').onclick=()=>{let k=at+1;while(k<S.length-1&&S[k].i===S[at].i&&S[at].i!=null)k++;go(k)};
+addEventListener('keydown',e=>{if(who!=='s'||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();go(at+d)}});
+// ---------- code toggles ----------
+const one=(k,g,m,t,b)=>`<details data-k="${k}"><summary>${hl('concept',m,t)} <span>${b}</span></summary><div class="code"><div class="cp"><button type="button" data-c="${k}">Copy</button></div><div class="scroll"><ol class="src mono">${lis(k,g)}</ol></div>${cx(k)}</div></details>`;
+$('tog').innerHTML=`<details class="lang" open><summary>C++</summary><div class="kids">${one('simple','cpp','simple','Simple version','two loops, plain ifs')}${one('short','cpp','short','Short version','one loop, as in the editorial')}</div></details><details class="lang" open><summary>Python</summary><div class="kids">${one('py','py','simple','Simple version','same steps as the C++ one')}</div></details>`;
+const togs=o=>document.querySelectorAll('#tog details').forEach(d=>d.open=o);$('oa').onclick=()=>togs(true);$('ca').onclick=()=>togs(false);
+$('tog').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const code=CODE[b.dataset.c];let ok=true;try{await navigator.clipboard.writeText(code)}catch{const t=document.createElement('textarea');t.value=code;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{ok=false}t.remove()}b.textContent=ok?'Copied':'Copy blocked';setTimeout(()=>b.textContent='Copy',1500)};
+// ---------- headings are links ----------
+document.querySelectorAll('#con h2[data-m]').forEach(h=>h.innerHTML=hl('code',h.dataset.m,h.textContent));
+document.addEventListener('animationend',e=>{if(e.animationName==='mark')e.target.classList.remove('mark')});
+const readHash=()=>{const[tab,b]=location.hash.slice(1).split('-'),w=Object.keys(HASH).find(x=>HASH[x]===tab)||(tab==='steps'?'s':'');return w?{w,m:M[b]?b:b==='py'?'py':null}:null};
+function spot({w,m}){if(!m||w==='s')return;const e=w==='c'?document.querySelector(`#con h2[data-m="${m}"]`)?.closest('section'):document.querySelector(`#tog [data-k="${m}"]`);if(!e)return;if(w==='k')for(let d=e;d;d=d.parentElement.closest('details'))d.open=true;unmark();e.classList.add('mark');scrollTo({top:scrollY+e.getBoundingClientRect().top-60})}
+addEventListener('hashchange',()=>{const r=readHash();if(!r)return;const same=r.w==='s'&&(r.m||met)===last;who=r.w;if(r.w==='s'&&M[r.m])met=r.m;load(same?at:0);r.w==='s'?$('who').scrollIntoView({block:'start'}):spot(r)});
+const root=document.documentElement,dark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches,lab=()=>$('theme').textContent=dark()?'Light theme':'Dark theme';
+try{const t=localStorage.getItem('s2-theme');if(t)root.dataset.theme=t}catch{}
+$('theme').onclick=()=>{const t=dark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('s2-theme',t)}catch{}lab()};lab();
+const start=d=>{d=d||{};if(HASH[d.who]||d.who==='s')who=d.who;if(M[d.met])met=d.met;const r=readHash();if(r){who=r.w;if(r.w==='s'&&M[r.m])met=r.m}if(d.own!=null)$('own').value=d.own;pick(d.ex??'0',d.at||0);if(r&&r.m)setTimeout(()=>spot(r),60)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({who,met,ex,at,own:$('own').value}));hot?.ready?hot.ready(start):start(hot?.data);
+if(broken)$('err').textContent='Code lines not matched:'+broken;
+globalThis.__t={simulate,AT,CODE,parse,broken};
+}</script></body></html>

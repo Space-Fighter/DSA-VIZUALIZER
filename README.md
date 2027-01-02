@@ -4,7 +4,7 @@ Step through data structure and algorithm solutions one line at a time.
 
 **Open the site: https://space-fighter.github.io/DSA-VIZUALIZER/**
 
-236 visualizers, grouped like my notes and searchable by problem, topic or technique.
+237 visualizers, grouped like my notes and searchable by problem, topic or technique.
 
 ## Arrays
 
@@ -549,6 +549,14 @@ Step through data structure and algorithm solutions one line at a time.
 #### 1D DP
 
 - [Sum of Subarray Extremum Ratios III](https://space-fighter.github.io/DSA-VIZUALIZER/dynamic-programming/sum-of-subarray-extremum-ratios-iii/): The ratio is 1 only if all numbers are equal, so count the subarrays with equal numbers.
+
+## Codeforces contests
+
+### Codeforces Round 1143 (Div. 3)
+
+#### C. Who Clapped?
+
+- [Who Clapped?](https://space-fighter.github.io/DSA-VIZUALIZER/greedy/who-clapped/): Neighbours may differ by at most 1, and everyone with no earlier neighbour must have clapped.
 
 ## Adding one
 

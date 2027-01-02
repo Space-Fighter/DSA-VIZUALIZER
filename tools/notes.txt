@@ -365,3 +365,7 @@ partition-equal-subset-sum
 ## LeetCode contests
 ### 1D DP
 sum-of-subarray-extremum-ratios-iii
+# Codeforces contests
+## Codeforces Round 1143 (Div. 3)
+### C. Who Clapped?
+who-clapped
